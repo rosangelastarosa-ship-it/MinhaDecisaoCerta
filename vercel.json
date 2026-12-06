@@ -13,7 +13,12 @@
   "redirects": [
     {
       "source": "/index_antigo.html",
-      "destination": "/notebooks.html",
+      "destination": "/notebooks",
+      "permanent": true
+    },
+    {
+      "source": "/:path*.html",
+      "destination": "/:path*",
       "permanent": true
     },
     {
