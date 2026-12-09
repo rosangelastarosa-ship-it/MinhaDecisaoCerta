@@ -40,7 +40,7 @@ pages.forEach(file => {
 
   const h1Match = html.match(/<h1[^>]*>([^<]+)<\/h1>/);
   const pageTitle = h1Match ? h1Match[1].trim() : file;
-  const pageUrl = baseUrl + file;
+  const pageUrl = baseUrl + file.replace(/\.html$/, '');
 
   const cardBlocks = html.match(/<article class="product-card">[\s\S]*?<\/article>/g) || [];
 
@@ -69,7 +69,8 @@ pages.forEach(file => {
     if (image) product.image = image;
     if (offerUrl) product.url = offerUrl;
 
-    if (ratingValue) {
+    const isRatingVerified = /data-rating-verified="true"/.test(card);
+    if (ratingValue && isRatingVerified) {
       if (reviewCount) {
         product.aggregateRating = {
           '@type': 'AggregateRating',

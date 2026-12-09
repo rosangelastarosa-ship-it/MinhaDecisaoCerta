@@ -1,4 +1,4 @@
-﻿const fs = require('fs');
+const fs = require('fs');
 const path = require('path');
 
 const hubDir = path.join(__dirname, '..', 'blog', 'black-friday-2026');
@@ -93,7 +93,7 @@ const html = <!DOCTYPE html>
 
   <!-- Top Announcement Bar -->
   <div class=top-bar id=top-announcement-bar>
-    Curadoria independente de compras. Testamos o que realmente vale o seu dinheiro. <span>✓ 100% Imparcial</span>
+    Guias de compra e comparativos de produtos. Pesquisa de fichas técnicas e ofertas. <span>✓ Transparência Editorial</span>
   </div>
 
   <!-- Header Principal -->

@@ -4,7 +4,7 @@ const path = require('path');
 const rootDir = path.resolve(__dirname, '..');
 
 const topBarHtml = `<div class="top-bar" id="top-announcement-bar">
-    Curadoria independente de compras. Testamos o que realmente vale o seu dinheiro. <span>✓ 100% Imparcial</span>
+    Guias de compra e comparativos de produtos. Pesquisa de fichas técnicas e ofertas. <span>✓ Transparência Editorial</span>
 </div>`;
 
 function getCategoryNav(fileName) {

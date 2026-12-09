@@ -18,7 +18,7 @@ function createSection(id, title, productsHtml, linkUrl) {
             <div class="section-header">
                 <div>
                     <h2 class="section-title" id="${id}-title">${title}</h2>
-                    <p class="section-subtitle">Escolhas testadas por especialistas com melhores avaliações</p>
+                    <p class="section-subtitle">Comparativo de especificações e ofertas</p>
                 </div>
             </div>
             <div class="products-grid">

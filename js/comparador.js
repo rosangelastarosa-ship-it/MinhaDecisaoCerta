@@ -28,7 +28,7 @@ var PRODUCTS = [
   {
     id: 'redmi-note-13-pro', cat: 'celulares', name: 'Xiaomi Redmi Note 13 Pro 5G',
     exactModel: ['note 13 pro'],
-    rating: 4.8, ratingText: '4,8 (100 avaliações)',
+    rating: null, ratingText: null,
     price: 1449.50, store: 'Shopee', priceDate: 'Out/2026',
     shopeeQuery: 'Smartphone Xiaomi Redmi Note 13 Pro 5G',
     img: 'img/redmi_note_13_pro.jpg', tag: 'Câmera de 200 MP',
@@ -41,7 +41,7 @@ var PRODUCTS = [
   {
     id: 'galaxy-s23-fe', cat: 'celulares', name: 'Samsung Galaxy S23 FE (256GB)',
     exactModel: ['s23 fe'],
-    rating: 4.5, ratingText: '4,5 (100 avaliações)',
+    rating: null, ratingText: null,
     price: 2003.55, store: 'Shopee', priceDate: 'Out/2026',
     shopeeQuery: 'Smartphone Samsung Galaxy S23 FE',
     img: 'img/galaxy_s23_fe.jpg', tag: 'Zoom óptico',
