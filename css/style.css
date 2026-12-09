@@ -1799,3 +1799,85 @@ a:hover {
     border-top: 1px solid #e2e8f0;
     margin: 0;
 }
+
+/* ================= FAQ & GUIAS RELACIONADOS (/tvs) ================= */
+.tv-related-guides {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin-bottom: 1.5rem;
+}
+
+.tv-related-card {
+    display: block;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #1e40af;
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+    text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tv-related-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
+}
+
+.tv-related-card span {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #1e40af;
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+}
+
+.tv-related-card h3 {
+    font-size: 1rem;
+    color: #0f172a;
+    margin: 0 0 4px 0;
+    line-height: 1.35;
+}
+
+.tv-related-card p {
+    font-size: 0.85rem;
+    color: #475569;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.tv-faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.tv-faq-item {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 0.95rem 1.2rem;
+}
+
+.tv-faq-item summary {
+    font-weight: 700;
+    color: #0f172a;
+    cursor: pointer;
+    font-size: 0.96rem;
+    line-height: 1.45;
+}
+
+.tv-faq-item p {
+    margin: 0.65rem 0 0 0;
+    font-size: 0.9rem;
+    color: #334155;
+    line-height: 1.6;
+}
+
+.tv-faq-item a {
+    color: #1e40af;
+    font-weight: 600;
+    text-decoration: underline;
+}
