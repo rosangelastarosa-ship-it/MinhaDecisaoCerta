@@ -4,11 +4,18 @@
  */
 
 (function() {
-    // 1. Criar o HTML do Chatbot
+    // 1. Criar o HTML do Chatbot (ícone SVG inline — independe de Font Awesome)
     const chatbotHTML = `
         <div id="mdc-chatbot-container">
-            <div id="mdc-chatbot-button">
-                <i class="fas fa-robot"></i>
+            <div id="mdc-chatbot-button" role="button" tabindex="0" aria-label="Abrir Assistente MDC">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 8V4H8"/>
+                    <rect width="16" height="12" x="4" y="8" rx="2"/>
+                    <path d="M2 14h2"/>
+                    <path d="M20 14h2"/>
+                    <path d="M15 13v2"/>
+                    <path d="M9 13v2"/>
+                </svg>
                 <div class="mdc-notification">1</div>
             </div>
             <div id="mdc-chatbot-window">
@@ -160,13 +167,18 @@
             transition: 0.2s;
         }
         .mdc-opt:hover { background: rgba(255, 184, 0, 0.1); border-color: #ffb800; color: #fff; }
+        @media (max-width: 640px) {
+            #mdc-chatbot-container { bottom: 14px; right: 14px; }
+            #mdc-chatbot-button { width: 52px; height: 52px; }
+            #mdc-chatbot-window { width: calc(100vw - 28px); max-width: 320px; bottom: 68px; }
+        }
     `;
 
     // 3. Respostas do Robô
     const answers = {
-        notebook: "O campeão de 2026 é o <strong>Acer Aspire 5 (Ryzen 5)</strong>! Ele tem o melhor equilíbrio entre preço e potência. Quer ver o ranking completo? <a href='notebooks.html' style='color: #ffb800'>Clique aqui para ver os notebooks</a>.",
-        geladeira: "Para economizar na conta de luz, a melhor escolha é a <strong>Panasonic 387L A+++</strong> com tecnologia Inverter. Ela gasta muito pouco! Veja o ranking: <a href='geladeiras.html' style='color: #ffb800'>Ver geladeiras</a>.",
-        whatsapp: "Você pode falar diretamente com a Rosângela para tirar dúvidas personalizadas! <a href='https://wa.me/5513991145129' target='_blank' style='color: #22c55e; font-weight: bold;'>Clique aqui para abrir o WhatsApp</a>."
+        notebook: "O campeão de 2026 é o <strong>Acer Aspire 5 (Ryzen 5)</strong>! Ele tem o melhor equilíbrio entre preço e potência. Quer ver o ranking completo? <a href='/notebooks' style='color: #ffb800'>Clique aqui para ver os notebooks</a>.",
+        geladeira: "Para economizar na conta de luz, a melhor escolha é a <strong>Panasonic 387L A+++</strong> com tecnologia Inverter. Ela gasta muito pouco! Veja o ranking: <a href='/geladeiras' style='color: #ffb800'>Ver geladeiras</a>.",
+        whatsapp: "Você pode falar diretamente com a Rosângela para tirar dúvidas personalizadas! <a href='https://wa.me/5513991145129' target='_blank' rel='noopener noreferrer' style='color: #22c55e; font-weight: bold;'>Clique aqui para abrir o WhatsApp</a>."
     };
 
     // 4. Lógica de funcionamento

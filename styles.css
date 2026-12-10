@@ -29,10 +29,12 @@ body {
 
 a { color: var(--navy); }
 
-/* ---------- Header ---------- */
+/* ---------- Header (unificado com o portal) ---------- */
 .site-header {
-  background: var(--navy);
-  color: #fff;
+  background: #ffffff;
+  color: #0f172a;
+  border-bottom: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
   position: sticky;
   top: 0;
   z-index: 10;
@@ -42,7 +44,7 @@ a { color: var(--navy); }
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  min-height: 56px;
+  min-height: 60px;
   flex-wrap: wrap;
   padding-top: 8px;
   padding-bottom: 8px;
@@ -51,21 +53,26 @@ a { color: var(--navy); }
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #fff;
+  color: #0f172a;
   text-decoration: none;
   font-weight: 800;
-  font-size: 1.05rem;
+  font-size: 1.1rem;
+  letter-spacing: -0.02em;
 }
+.brand-logo { width: 30px; height: 30px; object-fit: contain; display: block; }
+.brand-highlight { color: #1e40af; }
 .brand-bee { font-size: 1.4rem; }
-.site-nav { display: flex; gap: 4px; flex-wrap: wrap; }
+.site-nav { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
 .site-nav a {
-  color: #dbe4f2;
+  color: #334155;
   text-decoration: none;
-  font-size: .9rem;
+  font-size: .88rem;
+  font-weight: 600;
   padding: 6px 10px;
   border-radius: 999px;
 }
-.site-nav a:hover { background: var(--navy-soft); color: #fff; }
+.site-nav a.nav-accent { color: #d97706; font-weight: 700; }
+.site-nav a:hover { background: #eff6ff; color: #1e40af; }
 
 /* ---------- Hero ---------- */
 .hero {

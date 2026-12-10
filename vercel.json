@@ -1,5 +1,25 @@
 {
   "cleanUrls": true,
+  "headers": [
+    {
+      "source": "/massageador-portatil",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/massageador-portatil.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ],
   "rewrites": [
     {
       "source": "/comparador",
