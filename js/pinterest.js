@@ -26,7 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const pinterestShareUrl = `https://www.pinterest.com/pin/create/button/?url=${encodedPageUrl}&media=${encodedMediaUrl}&description=${encodedDesc}`;
 
     // 1. Botão "Salvar no Pinterest" visível junto aos botões de compartilhar / no cabeçalho ou rodapé do artigo
-    const articleContainer = document.querySelector('.article-content, .article-body, article, .guide-content');
+    const articleContainer = document.querySelector('.article-content, .article-body, article:not(.product-card), .guide-content');
     const existingShareBar = document.querySelector('.share-buttons, .social-share, .article-share, .hero-meta-bar');
 
     if (existingShareBar && !existingShareBar.querySelector('.btn-pinterest-share-main')) {

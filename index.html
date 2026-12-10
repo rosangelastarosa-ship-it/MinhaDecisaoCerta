@@ -48,20 +48,22 @@
 
     <!-- Dados Estruturados Schema.org -->
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "Minha Decisão Certa",
-      "url": "https://www.minhadecisaocerta.com.br/",
-      "description": "Reviews honestos, análises detalhadas e as melhores indicações de custo-benefício em tecnologia e eletrodomésticos.",
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": "https://www.minhadecisaocerta.com.br/index.html?q={search_term_string}",
-        "query-input": "required name=search_term_string"
-      }
-    }
-    </script>
-</head>
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Minha Decisão Certa",
+  "url": "https://www.minhadecisaocerta.com.br/",
+  "description": "Reviews honestos, análises detalhadas e as melhores indicações de custo-benefício em tecnologia e eletrodomésticos.",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.minhadecisaocerta.com.br/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="675"></head>
 
 <body>
 
@@ -75,7 +77,7 @@
         <div class="container nav-container">
             <!-- Logo -->
             <a href="/" class="logo" id="logo-anchor">
-                <img src="img/favicon.png" alt="Logo Minha Decisão Certa"
+                <img width="32" height="32" src="img/favicon.png" alt="Logo Minha Decisão Certa"
                     style="width: 32px; height: 32px; object-fit: contain;">
                 <span>Minha<span class="logo-highlight">Decisão</span>Certa</span>
             </a>
@@ -125,7 +127,6 @@
             <a href="/bicicletas" class="category-link" id="cat-bicicletas">Bicicletas</a>
             <a href="/eletronicos" class="category-link" id="cat-eletronicos">Eletrônicos</a>
             <a href="/achadinhos" class="category-link" id="cat-achadinhos">Achadinhos</a>
-            <a href="/blog" class="category-link" id="cat-blog">Blog</a>
             <a href="/categorias" class="category-link" id="cat-mais"
                 style="color: var(--primary-color); font-weight: 700;">+ Todas as Categorias</a>
         </div>
@@ -187,35 +188,39 @@
         </div>
     </section>
 
-    <!-- Banner Editorial Especial Black Friday 2026 -->
-    <section class="bf-home-banner-section"
-        style="background: linear-gradient(135deg, #101828 0%, #1e293b 100%); border-top: 1px solid rgba(255,255,255,0.08); border-bottom: 3px solid #f65b00; padding: 1.75rem 0; margin-bottom: 2rem;">
+    <!-- Banner Editorial Especial Natal e Fim de Ano 2026 -->
+    <section class="natal-home-banner-section"
+        style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); border-top: 1px solid rgba(255,255,255,0.08); border-bottom: 3px solid #dc2626; padding: 1.75rem 0; margin-bottom: 2rem;">
         <div class="container"
             style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem;">
-            <div style="flex: 1 1 500px; display: flex; align-items: flex-start; gap: 1.25rem;">
+            <div style="flex: 1 1 280px; min-width: 0; display: flex; align-items: flex-start; gap: 1.25rem;">
                 <div
-                    style="background: rgba(246, 91, 0, 0.15); border: 1px solid rgba(246, 91, 0, 0.4); border-radius: 12px; width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #f65b00; font-size: 1.5rem;">
+                    style="background: rgba(220, 38, 38, 0.18); border: 1px solid rgba(248, 113, 113, 0.4); border-radius: 12px; width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #f87171; font-size: 1.5rem;">
                     <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                         stroke-linecap="round" stroke-linejoin="round">
-                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                        <polyline points="20 12 20 22 4 22 4 12"></polyline>
+                        <rect x="2" y="7" width="20" height="5"></rect>
+                        <line x1="12" y1="22" x2="12" y2="7"></line>
+                        <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
+                        <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
                     </svg>
                 </div>
                 <div>
                     <div
                         style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.35rem;">
                         <span
-                            style="background: #f65b00; color: #ffffff; font-size: 0.75rem; font-weight: 800; padding: 0.2rem 0.65rem; border-radius: 9999px; text-transform: uppercase; letter-spacing: 0.05em;">Especial
-                            2026</span>
-                        <span style="color: #94a3b8; font-size: 0.8rem; font-weight: 600;">Cobertura Editorial
-                            Independente</span>
+                            style="background: #dc2626; color: #ffffff; font-size: 0.75rem; font-weight: 800; padding: 0.2rem 0.65rem; border-radius: 9999px; text-transform: uppercase; letter-spacing: 0.05em;">Especial
+                            Natal 2026</span>
+                        <span style="color: #94a3b8; font-size: 0.8rem; font-weight: 600;">Guia de Compras de Fim de
+                            Ano</span>
                     </div>
                     <h2
                         style="color: #ffffff; font-size: 1.35rem; font-weight: 800; margin: 0 0 0.3rem 0; line-height: 1.3; font-family: var(--font-heading, inherit);">
-                        Black Friday 2026: Fuja da "Metade do Dobro" com Nossos Guias Técnicos
+                        Natal 2026: 10 Presentes até R$ 100 e Guias para Comprar Certo no Fim de Ano
                     </h2>
                     <p style="color: #cbd5e1; font-size: 0.92rem; margin: 0; line-height: 1.5;">
-                        Comparativos lado a lado, fichas técnicas reais e alertas de preço para você comprar certo e sem
-                        arrependimentos.
+                        Ideias conferidas que parecem mais caras para amigo secreto e família, além de guias técnicos
+                        para aproveitar as ofertas de fim de ano sem cair em pegadinhas.
                     </p>
                     <div style="margin-top: 0.6rem; display: flex; gap: 0.75rem; flex-wrap: wrap; font-size: 0.85rem;">
                         <a href="/blog/black-friday-2026/smart-tvs/"
@@ -228,21 +233,21 @@
                     </div>
                 </div>
             </div>
-            <div style="flex-shrink: 0; display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;">
-                <a href="/blog/black-friday-2026/"
-                    style="background: #f65b00; color: #ffffff; padding: 0.9rem 1.6rem; border-radius: 8px; font-weight: 700; font-size: 0.95rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; box-shadow: 0 4px 14px rgba(246, 91, 0, 0.35); transition: transform 0.2s, background 0.2s;">
-                    Acessar Central Black Friday 2026
+            <div class="natal-banner-actions" style="flex-shrink: 0; max-width: 100%; display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;">
+                <a href="/artigo-presentes-natal-ate-100" class="natal-banner-btn"
+                    style="background: #dc2626; color: #ffffff; padding: 0.9rem 1.6rem; border-radius: 8px; font-weight: 700; font-size: 0.95rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; box-shadow: 0 4px 14px rgba(220, 38, 38, 0.35); transition: transform 0.2s, background 0.2s;">
+                    Ver 10 Presentes até R$ 100
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                        stroke-linecap="round" stroke-linejoin="round">
+                        stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;">
                         <line x1="5" y1="12" x2="19" y2="12"></line>
                         <polyline points="12 5 19 12 12 19"></polyline>
                     </svg>
                 </a>
-                <a href="https://www.minhadecisaocerta.com.br/calculadora-desconto-real.html"
+                <a href="/calculadora-desconto-real" class="natal-banner-btn"
                     style="background: #f2b705; color: #0b1120; padding: 0.9rem 1.45rem; border-radius: 8px; font-weight: 800; font-size: 0.95rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; box-shadow: 0 4px 14px rgba(242, 183, 5, 0.3); transition: transform 0.2s, background 0.2s;">
-                    Usar a Calculadora de Desconto Real
+                    Calculadora de Desconto de Fim de Ano
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                        stroke-linecap="round" stroke-linejoin="round">
+                        stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;">
                         <line x1="5" y1="12" x2="19" y2="12"></line>
                         <polyline points="12 5 19 12 12 19"></polyline>
                     </svg>
@@ -369,42 +374,10 @@
                 </div>
                 <div class="product-review-grid">
                     <div class="product-review-image">
-                        <img src="img/macbook_air.png" alt="Apple MacBook Air M1" loading="lazy">
+                        <img width="1024" height="1024" src="img/macbook_air.png" alt="Apple MacBook Air M1" loading="lazy">
                     </div>
                     <div class="product-review-info">
                         <h3>Apple MacBook Air M1 (256GB SSD)</h3>
-                        <div class="product-review-score">
-                            <span class="product-score-badge">Nota 9.5 / 10</span>
-                            <div class="stars">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#fbbf24"
-                                    viewBox="0 0 24 24">
-                                    <path
-                                        d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
-                                </svg>
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#fbbf24"
-                                    viewBox="0 0 24 24">
-                                    <path
-                                        d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
-                                </svg>
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#fbbf24"
-                                    viewBox="0 0 24 24">
-                                    <path
-                                        d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
-                                </svg>
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#fbbf24"
-                                    viewBox="0 0 24 24">
-                                    <path
-                                        d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
-                                </svg>
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#fbbf24"
-                                    viewBox="0 0 24 24">
-                                    <path
-                                        d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
-                                </svg>
-                            </div>
-                            <span style="font-size: 0.85rem; color: var(--text-muted);">(Mais de 4.000 avaliações
-                                verificadas)</span>
-                        </div>
                         <p class="product-review-summary">
                             <strong>O veredito:</strong> Mesmo com novas gerações no mercado, o M1 continua sendo o
                             notebook com a melhor autonomia de bateria (até 15 horas reais), construção de alumínio
@@ -433,16 +406,17 @@
                         <!-- Rodapé do Card com Preço e CTA -->
                         <div class="product-review-footer">
                             <div class="product-review-price">
-                                <span class="product-price-label">Preço médio atualizado:</span>
-                                <span class="product-price-val">R$ 5.029,08</span>
+                                <span class="product-price-label">Menor preço conferido:</span>
+                                <span class="product-price-val">R$ 4.679,99</span>
                                 <span class="price-date"
                                     style="display: block; font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">Atualizado
-                                    em Out/2026</span>
+                                    em Dez/2026</span>
                             </div>
                             <div style="display: flex; gap: 12px; flex-wrap: wrap;">
                                 <a href="/review-macbook-air" class="review-btn"
                                     style="width: auto; padding: 12px 20px;">Ler Análise Detalhada</a>
-                                <a href="/review-macbook-air" class="btn-cta-review">
+                                <a href="https://s.shopee.com.br/20xelyvT57" target="_blank"
+                                    rel="nofollow sponsored noopener noreferrer" class="btn-cta-review">
                                     Conferir Menor Preço ↗
                                 </a>
                             </div>
@@ -458,10 +432,167 @@
         <div class="container">
             <h2 class="section-title">Análises e Guias Recentes</h2>
             <div class="reviews-grid">
+                <article class="review-card">
+                    <a href="/artigo-iphone-16-ou-iphone-17" style="text-decoration: none; color: inherit; display: block;">
+                        <img src="img/capas/capa-iphone-comparativo.jpg"
+                            alt="iPhone 16 ou iPhone 17: qual vale a pena comprar em 2026?"
+                            width="1200" height="675" loading="lazy"
+                            style="width: 100%; height: 180px; object-fit: cover; border-radius: 12px 12px 0 0; display: block;">
+                        <div style="padding: 1.25rem;">
+                            <span style="display: inline-block; background: #eff6ff; color: #1e40af; font-size: 0.75rem; font-weight: 700; padding: 3px 10px; border-radius: 9999px; margin-bottom: 8px;">Smartphones • Apple</span>
+                            <h3 style="margin: 0 0 8px 0; font-size: 1.1rem; line-height: 1.35; color: #0f172a;">iPhone 16 ou iPhone 17: qual vale a pena comprar em 2026?</h3>
+                            <p style="margin: 0 0 12px 0; font-size: 0.9rem; color: #475569; line-height: 1.5;">Tela 60 Hz vs 120 Hz ProMotion, chip A18 vs A19, 128 GB vs 256 GB de entrada e ofertas conferidas em 09/12/2026.</p>
+                            <span style="font-weight: 700; color: #1e40af; font-size: 0.9rem;">Ler comparativo →</span>
+                        </div>
+                    </a>
+                </article>
+
+                <!-- Review Card: Climatizador ou ventilador silencioso -->
+                <div class="review-card">
+                    <img width="1200" height="675" src="img/capas/capa-ventilador-climatizador-verao.jpg"
+                        alt="Climatizador ou ventilador silencioso: qual refresca melhor no verão?" class="review-image"
+                        style="object-fit: cover; background: #f8fafc;">
+                    <div class="review-content">
+                        <span class="badge">Climatização</span>
+                        <h3 class="review-title">Climatizador ou ventilador silencioso: qual refresca melhor no verão?</h3>
+                        <p>Entenda a diferença real em umidade do ar, consumo, ruído e manutenção — com 4 modelos
+                            conferidos hoje.</p>
+                        <a href="/artigo-climatizador-ou-ventilador-silencioso" class="review-btn">Ver Guia Completo</a>
+                    </div>
+                </div>
+
+                <!-- Review Card: LG Dual Inverter Voice vs Samsung WindFree -->
+                <div class="review-card">
+                    <img width="1200" height="675" src="img/capas/capa-ar-condicionado-verao.jpg"
+                        alt="LG Dual Inverter Voice ou Samsung WindFree" class="review-image"
+                        style="object-fit: cover; background: #f8fafc;">
+                    <div class="review-content">
+                        <span class="badge">Climatização</span>
+                        <h3 class="review-title">LG Dual Inverter Voice ou Samsung WindFree: qual vale a pena?</h3>
+                        <p>Compare consumo, ruído em dB(A), apps LG ThinQ vs SmartThings, garantia de 10 anos e preços
+                            conferidos de 9.000 e 12.000 BTUs.</p>
+                        <a href="/artigo-lg-dual-inverter-voice-vs-samsung-windfree" class="review-btn">Ver Comparativo
+                            Completo</a>
+                    </div>
+                </div>
+
+                <!-- Review Card: Notebook Acer para estudar e trabalhar -->
+                <div class="review-card">
+                    <img width="1200" height="675" src="img/capas/capa-notebook-estudo-2027.jpg"
+                        alt="Notebook Acer é bom para estudar e trabalhar em 2027?" class="review-image"
+                        style="object-fit: cover; background: #f8fafc;">
+                    <div class="review-content">
+                        <span class="badge">Notebooks</span>
+                        <h3 class="review-title">Notebook Acer é bom para estudar e trabalhar em 2027?</h3>
+                        <p>Linhas Aspire Go, Aspire 5 e Swift, o que olhar em RAM (8GB vs 16GB), SSD e tela, e ofertas
+                            reais conferidas.</p>
+                        <a href="/artigo-notebook-acer-e-bom-para-estudar" class="review-btn">Ver Guia Completo</a>
+                    </div>
+                </div>
+
+                <!-- Review Card: Melhor tablet com caneta até R$ 2.000 -->
+                <div class="review-card">
+                    <img width="1200" height="675" src="img/capas/capa-tablets-estudar-2027.jpg"
+                        alt="Melhor tablet com caneta até R$ 2.000 pra estudar em 2027" class="review-image"
+                        style="object-fit: cover; background: #f8fafc;">
+                    <div class="review-content">
+                        <span class="badge">Tablets</span>
+                        <h3 class="review-title">Melhor tablet com caneta até R$ 2.000 pra estudar em 2027</h3>
+                        <p>O que olhar na caneta (pressão e rejeição de palma) e o modelo com oferta real conferido
+                            hoje dentro do orçamento.</p>
+                        <a href="/artigo-melhor-tablet-com-caneta-ate-2000" class="review-btn">Ver Guia Completo</a>
+                    </div>
+                </div>
+
+                <!-- Review Card: Galaxy Tab S10 Lite vs Redmi Pad 2 -->
+                <div class="review-card">
+                    <img width="1200" height="675" src="img/capas/capa-tablets-estudar-2027.jpg"
+                        alt="Galaxy Tab S10 Lite ou Redmi Pad 2 para estudar em 2027" class="review-image"
+                        style="object-fit: cover; background: #f8fafc;">
+                    <div class="review-content">
+                        <span class="badge">Tablets</span>
+                        <h3 class="review-title">Galaxy Tab S10 Lite ou Redmi Pad 2: qual vale a pena pra estudar em
+                            2027?</h3>
+                        <p>Compare tela, processador, S Pen inclusa vs caneta à parte, bateria e veredito por perfil de
+                            estudo.</p>
+                        <a href="/artigo-galaxy-tab-s10-lite-vs-redmi-pad-2" class="review-btn">Ver Comparativo
+                            Completo</a>
+                    </div>
+                </div>
+
+                <!-- Review Card: Qual a marca de TV mais confiável? -->
+                <div class="review-card">
+                    <img width="1200" height="675" src="img/capas/capa-tvs-2026.jpg"
+                        alt="Qual a marca de TV mais confiável? Samsung, LG, TCL ou Philips?" class="review-image"
+                        style="object-fit: cover; background: #f8fafc;">
+                    <div class="review-content">
+                        <span class="badge">Smart TVs</span>
+                        <h3 class="review-title">Qual a marca de TV mais confiável? Samsung, LG, TCL ou Philips?</h3>
+                        <p>Compare garantia no Brasil, rede de assistência, atualizações do sistema e disponibilidade
+                            de peças antes de escolher sua próxima TV.</p>
+                        <a href="/artigo-qual-marca-tv-mais-confiavel" class="review-btn">Ver Guia Completo</a>
+                    </div>
+                </div>
+
+                <!-- Review Card: TV Hisense Q6QV -->
+                <div class="review-card">
+                    <img width="1200" height="675" src="img/capas/capa-tvs-2026.jpg"
+                        alt="TV Hisense Q6QV é boa? Vale a pena em 2026?" class="review-image"
+                        style="object-fit: cover; background: #f8fafc;">
+                    <div class="review-content">
+                        <span class="badge">Smart TVs</span>
+                        <h3 class="review-title">TV Hisense Q6QV é boa? Vale a pena em 2026?</h3>
+                        <p>Ficha técnica oficial da QLED 4K com sistema VIDAA e Dolby Vision, prós, contras e
+                            comparação com TCL 50P7L e Samsung Q7F.</p>
+                        <a href="/artigo-tv-hisense-q6qv-e-boa" class="review-btn">Ver Análise Completa</a>
+                    </div>
+                </div>
+
+                <!-- Review Card: TCL P7L vs Samsung DU8000 -->
+                <div class="review-card">
+                    <img width="1200" height="675" src="img/capas/capa-tvs-2026.jpg"
+                        alt="TCL P7L ou Samsung DU8000: qual TV 4K vale mais a pena?" class="review-image"
+                        style="object-fit: cover; background: #f8fafc;">
+                    <div class="review-content">
+                        <span class="badge">Smart TVs</span>
+                        <h3 class="review-title">TCL P7L ou Samsung DU8000: qual TV 4K vale mais a pena?</h3>
+                        <p>Compare painel QLED HVA vs Crystal UHD, Dolby Vision, Google TV vs Tizen, HDMI e preços
+                            conferidos.</p>
+                        <a href="/artigo-tcl-p7l-vs-samsung-du8000" class="review-btn">Ver Comparativo Completo</a>
+                    </div>
+                </div>
+
+                <!-- Review Card: Comparativo Celulares 2026 -->
+                <div class="review-card">
+                    <img width="1200" height="675" src="img/capas/capa-celulares-2026.jpg"
+                        alt="Galaxy A56, POCO X7 Pro, Redmi Note 14 ou Galaxy A36" class="review-image"
+                        style="object-fit: cover; background: #f8fafc;">
+                    <div class="review-content">
+                        <span class="badge">Smartphones</span>
+                        <h3 class="review-title">Galaxy A56, POCO X7 Pro, Redmi Note 14 ou Galaxy A36?</h3>
+                        <p>Compare tela, processador, câmeras, bateria, recarga e preços conferidos dos 4 celulares
+                            intermediários mais buscados de 2026.</p>
+                        <a href="/artigo-comparativo-celulares-2026" class="review-btn">Ver Comparativo Completo</a>
+                    </div>
+                </div>
+
+                <!-- Review Card 0: Ar-Condicionado Inverter (Verão 2026/2027) -->
+                <div class="review-card">
+                    <img width="1200" height="675" src="img/capas/capa-ar-condicionado-verao.jpg"
+                        alt="Melhor Ar-Condicionado Inverter 2026/2027" class="review-image"
+                        style="object-fit: cover; background: #f8fafc;">
+                    <div class="review-content">
+                        <span class="badge">Climatização</span>
+                        <h3 class="review-title">Melhor Ar-Condicionado Inverter 2026/2027: qual vale a pena?</h3>
+                        <p>Compare LG Dual Inverter Voice, Midea AI Ecomaster, Samsung WindFree e Daikin por ficha
+                            técnica, BTUs por m² e ofertas conferidas.</p>
+                        <a href="/artigo-melhor-ar-condicionado-inverter" class="review-btn">Ver Guia Completo</a>
+                    </div>
+                </div>
 
                 <!-- Review Card 1 -->
                 <div class="review-card">
-                    <img src="img/acer_aspire.png" alt="Acer Aspire 5" class="review-image"
+                    <img width="1024" height="1024" src="img/acer_aspire.png" alt="Acer Aspire 5" class="review-image"
                         style="object-fit: contain; background: #f8fafc; padding: 16px;">
                     <div class="review-content">
                         <span class="badge">Notebooks</span>
@@ -474,7 +605,7 @@
 
                 <!-- Review Card 2 -->
                 <div class="review-card">
-                    <img src="img/galaxy_s23_fe.png" alt="Samsung Galaxy" class="review-image"
+                    <img width="710" height="611" src="img/galaxy_s23_fe.png" alt="Samsung Galaxy" class="review-image"
                         style="object-fit: contain; background: #f8fafc; padding: 16px;">
                     <div class="review-content">
                         <span class="badge">Smartphones</span>
@@ -487,7 +618,7 @@
 
                 <!-- Review Card 3 -->
                 <div class="review-card">
-                    <img src="img/airfryer_mondial_12l.png" alt="Air Fryer Mondial" class="review-image"
+                    <img width="1024" height="1024" src="img/airfryer_mondial_12l.png" alt="Air Fryer Mondial" class="review-image"
                         style="object-fit: contain; background: #f8fafc; padding: 16px;">
                     <div class="review-content">
                         <span class="badge">Cozinha</span>
@@ -526,7 +657,7 @@
                         <span
                             style="position: absolute; top: 10px; left: 10px; background: #fef2f2; color: #dc2626; font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 6px; z-index: 2;">🔥
                             Campeão de Vendas</span>
-                        <img src="img/achadinhos/shopee-01.jpg" alt="Mini Processador USB" loading="lazy">
+                        <img width="800" height="800" src="img/achadinhos/shopee-01.jpg" alt="Mini Processador USB" loading="lazy">
                     </div>
                     <div class="card-body">
                                                 <h3 class="product-title">Mini Triturador e Processador Elétrico USB</h3>
@@ -541,12 +672,12 @@
                         <div class="price-section">
                             <div class="price-box">
                                 <span class="price-label">OFERTA SHOPEE</span>
-                                <span class="price-range" style="color: #ee4d2d; font-weight: 800;">R$ 24,90</span>
+                                <span class="price-range" style="color: #ee4d2d; font-weight: 800;">R$ 19,99</span>
                                 <span class="price-date"
                                     style="display: block; font-size: 0.72rem; color: #475569; margin-top: 2px;">Atualizado
-                                    em Out/2026</span>
+                                    em Dez/2026</span>
                             </div>
-                            <a href="https://s.shopee.com.br/LjgZj4DMo" target="_blank"
+                            <a href="https://s.shopee.com.br/8VB8XxqDlB" target="_blank"
                                 rel="nofollow noopener noreferrer" class="card-cta-btn" style="background: #ee4d2d;">
                                 Ver na Shopee
                             </a>
@@ -560,7 +691,7 @@
                         <span
                             style="position: absolute; top: 10px; left: 10px; background: #fef3c7; color: #b45309; font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 6px; z-index: 2;">🏆
                             Custo-Benefício</span>
-                        <img src="img/airfryer_britannia_4l.png" alt="Air Fryer 4L Inox Britânia" loading="lazy">
+                        <img width="1024" height="1024" src="img/airfryer_britannia_4l.png" alt="Air Fryer 4L Inox Britânia" loading="lazy">
                     </div>
                     <div class="card-body">
                                                 <h3 class="product-title">Air Fryer Britânia BFR21P Air Flow (4L)</h3>
@@ -575,12 +706,12 @@
                         <div class="price-section">
                             <div class="price-box">
                                 <span class="price-label">OFERTA SHOPEE</span>
-                                <span class="price-range" style="color: #ee4d2d; font-weight: 800;">R$ 421,40</span>
+                                <span class="price-range" style="color: #ee4d2d; font-weight: 800;">R$ 399,90</span>
                                 <span class="price-date"
                                     style="display: block; font-size: 0.72rem; color: #475569; margin-top: 2px;">Atualizado
-                                    em Out/2026</span>
+                                    em Dez/2026</span>
                             </div>
-                            <a href="https://s.shopee.com.br/2g7ZuLBrOy" target="_blank"
+                            <a href="https://s.shopee.com.br/50bGNXPTW8" target="_blank"
                                 rel="nofollow noopener noreferrer" class="card-cta-btn" style="background: #ee4d2d;">
                                 Ver na Shopee
                             </a>
@@ -594,7 +725,7 @@
                         <span
                             style="position: absolute; top: 10px; left: 10px; background: #e0f2fe; color: #0369a1; font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 6px; z-index: 2;">✨
                             Achadinho Shopee</span>
-                        <img src="img/achadinhos/dispenser-detergente.jpg" alt="Dispenser de Detergente 2 em 1"
+                        <img width="773" height="773" src="img/achadinhos/dispenser-detergente.jpg" alt="Dispenser de Detergente 2 em 1"
                             loading="lazy">
                     </div>
                     <div class="card-body">
@@ -610,12 +741,12 @@
                         <div class="price-section">
                             <div class="price-box">
                                 <span class="price-label">OFERTA SHOPEE</span>
-                                <span class="price-range" style="color: #ee4d2d; font-weight: 800;">R$ 14,89</span>
+                                <span class="price-range" style="color: #ee4d2d; font-weight: 800;">R$ 14,99</span>
                                 <span class="price-date"
                                     style="display: block; font-size: 0.72rem; color: #475569; margin-top: 2px;">Atualizado
-                                    em Out/2026</span>
+                                    em Dez/2026</span>
                             </div>
-                            <a href="https://s.shopee.com.br/2VsjYTQgE9" target="_blank"
+                            <a href="https://s.shopee.com.br/1157cC5Esw" target="_blank"
                                 rel="nofollow noopener noreferrer" class="card-cta-btn" style="background: #ee4d2d;">
                                 Ver na Shopee
                             </a>
