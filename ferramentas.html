@@ -91,8 +91,13 @@
     }
     .tools-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1.5rem;
+    }
+    @media (max-width: 760px) {
+      .tools-grid {
+        grid-template-columns: 1fr;
+      }
     }
     .tool-hub-card {
       background: #ffffff;
@@ -275,7 +280,7 @@
         <a href="/calculadora-marketplace" class="tool-cta">Abrir Calculadora Shopee &amp; ML →</a>
       </article>
 
-      <article class="tool-hub-card featured">
+      <article class="tool-hub-card">
         <div>
           <span class="tool-tag">📺 Novo · Guia de Compra</span>
           <h2>Calculadora de Tamanho Ideal de Smart TV</h2>
@@ -289,7 +294,7 @@
         <a href="/calculadora-tamanho-tv" class="tool-cta">Calcular Tamanho da TV →</a>
       </article>
 
-      <article class="tool-hub-card featured">
+      <article class="tool-hub-card">
         <div>
           <span class="tool-tag">❄️ Novo · Guia de Compra</span>
           <h2>Calculadora de Geladeira (Litros e Energia)</h2>
@@ -303,7 +308,7 @@
         <a href="/calculadora-geladeira" class="tool-cta">Calcular Geladeira Ideal →</a>
       </article>
 
-      <article class="tool-hub-card featured">
+      <article class="tool-hub-card">
         <div>
           <span class="tool-tag">🍟 Novo · Guia de Compra</span>
           <h2>Calculadora de Air Fryer (Litros e Energia)</h2>
@@ -317,7 +322,7 @@
         <a href="/calculadora-airfryer" class="tool-cta">Calcular Air Fryer Ideal →</a>
       </article>
 
-      <article class="tool-hub-card featured">
+      <article class="tool-hub-card">
         <div>
           <span class="tool-tag">💻 Novo · Guia de Compra</span>
           <h2>Calculadora de Notebook Ideal</h2>
@@ -331,7 +336,7 @@
         <a href="/calculadora-notebook" class="tool-cta">Descobrir Notebook Ideal →</a>
       </article>
 
-      <article class="tool-hub-card featured">
+      <article class="tool-hub-card">
         <div>
           <span class="tool-tag">🚴 Novo · Bike Fit</span>
           <h2>Calculadora de Tamanho de Bicicleta</h2>
@@ -345,7 +350,7 @@
         <a href="/calculadora-bicicleta" class="tool-cta">Calcular Meu Quadro →</a>
       </article>
 
-      <article class="tool-hub-card featured">
+      <article class="tool-hub-card">
         <div>
           <span class="tool-tag">🧺 Novo · Lavanderia</span>
           <h2>Calculadora de Máquina de Lavar e Lava e Seca</h2>
