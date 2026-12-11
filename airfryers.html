@@ -563,6 +563,242 @@
         </div>
     </section>
 
+    <!-- Seleção Amazon por Capacidade (3,6L a 12L) + Atalho Calculadora -->
+    <section class="section reveal" id="ofertas-amazon-airfryers" aria-labelledby="ofertas-amazon-airfryers-titulo" style="padding-top: 10px;">
+        <div class="container">
+            <style>
+                .amz-af-banner {
+                    background: linear-gradient(135deg, #0b1120 0%, #1e293b 100%);
+                    color: #f8fafc;
+                    border-radius: 16px;
+                    padding: 1.65rem 1.75rem;
+                    border: 1px solid rgba(242, 183, 5, 0.35);
+                    display: flex;
+                    flex-wrap: wrap;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 1.15rem;
+                    margin-bottom: 2rem;
+                }
+                .amz-af-banner h2 { color: #ffffff; font-size: clamp(1.2rem, 2.5vw, 1.55rem); margin: 0 0 0.35rem; }
+                .amz-af-banner p { color: #cbd5e1; margin: 0; font-size: 0.92rem; max-width: 640px; line-height: 1.55; }
+                .amz-af-cta-calc {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 0.45rem;
+                    background: #f2b705;
+                    color: #0b1120;
+                    font-weight: 800;
+                    font-size: 0.92rem;
+                    padding: 0.85rem 1.35rem;
+                    border-radius: 10px;
+                    text-decoration: none;
+                    white-space: nowrap;
+                }
+                .amz-af-cta-calc:hover { background: #ffd038; color: #0b1120; }
+                .amz-af-filters { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.25rem; }
+                .amz-af-fbtn {
+                    padding: 0.48rem 0.85rem; border-radius: 999px; border: 1.5px solid #cbd5e1;
+                    background: #ffffff; color: #334155; font-weight: 700; font-size: 0.84rem; cursor: pointer;
+                }
+                .amz-af-fbtn.active { background: #1e40af; border-color: #1e40af; color: #ffffff; }
+                .amz-af-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.15rem; }
+                .amz-af-card {
+                    background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 1.25rem;
+                    display: flex; flex-direction: column; justify-content: space-between; gap: 0.9rem;
+                    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+                }
+                .amz-af-card[hidden] { display: none !important; }
+                .amz-af-badges { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.55rem; }
+                .amz-af-liters { background: #0f172a; color: #f2b705; font-weight: 800; font-size: 0.76rem; padding: 0.22rem 0.6rem; border-radius: 999px; }
+                .amz-af-volt { background: #eff6ff; color: #1e40af; font-weight: 700; font-size: 0.74rem; padding: 0.22rem 0.58rem; border-radius: 999px; }
+                .amz-af-tag { background: #fef3c7; color: #92400e; font-weight: 700; font-size: 0.73rem; padding: 0.22rem 0.56rem; border-radius: 999px; }
+                .amz-af-card h3 { font-size: 1rem; font-weight: 800; color: #0f172a; line-height: 1.35; margin: 0 0 0.35rem; }
+                .amz-af-desc { font-size: 0.84rem; color: #475569; line-height: 1.5; margin: 0; }
+                .amz-af-warn { margin-top: 0.5rem; font-size: 0.77rem; font-weight: 700; color: #92400e; background: #fef3c7; border-radius: 6px; padding: 0.32rem 0.52rem; }
+                .amz-af-foot { border-top: 1px solid #e2e8f0; padding-top: 0.85rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.65rem; }
+                .amz-af-price { font-size: 1.22rem; font-weight: 800; color: #0f172a; display: block; }
+                .amz-af-sub { font-size: 0.72rem; color: #64748b; display: block; }
+                .amz-af-btn {
+                    display: inline-flex; align-items: center; background: #ea580c; color: #ffffff;
+                    font-weight: 800; font-size: 0.86rem; padding: 0.65rem 1.05rem; border-radius: 9px;
+                    text-decoration: none; white-space: nowrap;
+                }
+                .amz-af-btn:hover { background: #c2410c; color: #ffffff; }
+            </style>
+
+            <div class="amz-af-banner">
+                <div>
+                    <h2>🍟 Em dúvida entre 4L, 5L, 8,5L ou Forno Oven 12L?</h2>
+                    <p>Use nossa <strong>Calculadora de Air Fryer</strong>: informe quantas pessoas comem na casa e a voltagem da cozinha para descobrir o tamanho ideal e quanto ela gasta em reais na conta de luz.</p>
+                </div>
+                <a href="/calculadora-airfryer" class="amz-af-cta-calc">Calcular Tamanho e Energia →</a>
+            </div>
+
+            <div class="section-header" style="margin-bottom: 1rem;">
+                <div>
+                    <h2 class="section-title" id="ofertas-amazon-airfryers-titulo">10 Air Fryers na Amazon por Tamanho (3,6L a 12L)</h2>
+                    <p class="section-subtitle">Seleção conferida em estoque em 11/12/2026 com preços à vista no Pix sujeitos a alteração na loja</p>
+                </div>
+            </div>
+
+            <div class="amz-af-filters" id="amz-af-filters" role="group" aria-label="Filtrar Air Fryers da Amazon">
+                <button type="button" class="amz-af-fbtn active" data-af-filter="all">Todas (10)</button>
+                <button type="button" class="amz-af-fbtn" data-af-filter="compact">3,6L a 4,6L (3)</button>
+                <button type="button" class="amz-af-fbtn" data-af-filter="family">5L a 6,2L (4)</button>
+                <button type="button" class="amz-af-fbtn" data-af-filter="xl">8,3L a 12L · XL/Dual/Oven (3)</button>
+                <button type="button" class="amz-af-fbtn" data-af-filter="127">110V / 127V (5)</button>
+                <button type="button" class="amz-af-fbtn" data-af-filter="220">220V (5)</button>
+            </div>
+
+            <div class="amz-af-grid" id="amz-af-grid">
+                <article class="amz-af-card" data-tier="compact" data-volt="220">
+                    <div>
+                        <div class="amz-af-badges"><span class="amz-af-liters">3,6L · 1500W</span><span class="amz-af-volt">220V</span><span class="amz-af-tag">A mais barata</span></div>
+                        <h3>Air Fryer Mondial Pratic 3,6L Preto/Inox 1500W (AF-36-BI)</h3>
+                        <p class="amz-af-desc">Compacta, potente para o tamanho e a mais econômica da lista para 1 pessoa ou porções rápidas.</p>
+                    </div>
+                    <div class="amz-af-foot">
+                        <div><span class="amz-af-price">R$ 206,99</span><span class="amz-af-sub">à vista no Pix · 220V</span></div>
+                        <a href="https://www.amazon.com.br/dp/B0CLYP8JKV/?tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" class="amz-af-btn">Ver na Amazon ↗</a>
+                    </div>
+                </article>
+
+                <article class="amz-af-card" data-tier="compact" data-volt="220">
+                    <div>
+                        <div class="amz-af-badges"><span class="amz-af-liters">4,2L · RapidAir</span><span class="amz-af-volt">220V</span></div>
+                        <h3>Philips Walita Airfryer Série 1000 4,2L Preta (NA120/09)</h3>
+                        <p class="amz-af-desc">Durabilidade e cozimento uniforme Philips Walita em tamanho compacto para 1 a 2 pessoas.</p>
+                    </div>
+                    <div class="amz-af-foot">
+                        <div><span class="amz-af-price">R$ 299,90</span><span class="amz-af-sub">220V · Philips Walita</span></div>
+                        <a href="https://www.amazon.com.br/dp/B0FMDNT137/?tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" class="amz-af-btn">Ver na Amazon ↗</a>
+                    </div>
+                </article>
+
+                <article class="amz-af-card" data-tier="compact" data-volt="220">
+                    <div>
+                        <div class="amz-af-badges"><span class="amz-af-liters">4,6L · Digital</span><span class="amz-af-volt">220V</span><span class="amz-af-tag">Com visor</span></div>
+                        <h3>Fritadeira Digital Clear Oster 4,6L com Visor Transparente</h3>
+                        <p class="amz-af-desc">Painel digital com visor transparente para acompanhar o ponto da comida sem abrir o cesto.</p>
+                    </div>
+                    <div class="amz-af-foot">
+                        <div><span class="amz-af-price">R$ 579,70</span><span class="amz-af-sub">à vista no Pix · 220V</span></div>
+                        <a href="https://www.amazon.com.br/dp/B0BSNWT78Y/?tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" class="amz-af-btn">Ver na Amazon ↗</a>
+                    </div>
+                </article>
+
+                <article class="amz-af-card" data-tier="family" data-volt="127">
+                    <div>
+                        <div class="amz-af-badges"><span class="amz-af-liters">5L · 1900W</span><span class="amz-af-volt">127V</span><span class="amz-af-tag">Queridinha Custo-Benefício</span></div>
+                        <h3>Mondial Grand Family Inox 5L Preto 1900W (AFN-50-BI)</h3>
+                        <p class="amz-af-desc">Cesto quadrado espaçoso e 1900W de potência — a queridinha em custo-benefício para família.</p>
+                    </div>
+                    <div class="amz-af-foot">
+                        <div><span class="amz-af-price">R$ 261,25</span><span class="amz-af-sub">à vista no Pix · 127V</span></div>
+                        <a href="https://www.amazon.com.br/dp/B08HZBX16R/?tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" class="amz-af-btn">Ver na Amazon ↗</a>
+                    </div>
+                </article>
+
+                <article class="amz-af-card" data-tier="family" data-volt="127">
+                    <div>
+                        <div class="amz-af-badges"><span class="amz-af-liters">5,5L · 1500W</span><span class="amz-af-volt">127V</span><span class="amz-af-tag">Redstone</span></div>
+                        <h3>Fritadeira Air Fryer Britânia 5,5L 1500W Redstone (BFR50)</h3>
+                        <p class="amz-af-desc">5,5L com revestimento antiaderente Redstone fácil de limpar para 2 a 4 pessoas.</p>
+                    </div>
+                    <div class="amz-af-foot">
+                        <div><span class="amz-af-price">R$ 290,91</span><span class="amz-af-sub">à vista no Pix · 127V</span></div>
+                        <a href="https://www.amazon.com.br/dp/B0CRBGL2VY/?tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" class="amz-af-btn">Ver na Amazon ↗</a>
+                    </div>
+                </article>
+
+                <article class="amz-af-card" data-tier="family" data-volt="220">
+                    <div>
+                        <div class="amz-af-badges"><span class="amz-af-liters">5,8L · 1400W</span><span class="amz-af-volt">220V</span><span class="amz-af-tag">Rita Lobo</span></div>
+                        <h3>Electrolux Air Fryer 5,8L 1400W Cinza | Rita Lobo (EAF40)</h3>
+                        <p class="amz-af-desc">Design caprichado da linha Electrolux Rita Lobo em cinza com ótimo preço no Pix.</p>
+                        <div class="amz-af-warn">⚠️ Atenção: cesto útil de 4L (5,8L capacidade total).</div>
+                    </div>
+                    <div class="amz-af-foot">
+                        <div><span class="amz-af-price">R$ 279,90</span><span class="amz-af-sub">à vista no Pix · 220V</span></div>
+                        <a href="https://www.amazon.com.br/dp/B0DWH8KNVY/?tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" class="amz-af-btn">Ver na Amazon ↗</a>
+                    </div>
+                </article>
+
+                <article class="amz-af-card" data-tier="family" data-volt="220">
+                    <div>
+                        <div class="amz-af-badges"><span class="amz-af-liters">6,2L · XL</span><span class="amz-af-volt">220V</span><span class="amz-af-tag">Família grande</span></div>
+                        <h3>Philips Walita Airfryer Série 1000 XL 6,2L Preta (NA130/09)</h3>
+                        <p class="amz-af-desc">Cesto XL de 6,2L com a confiabilidade Philips Walita para famílias de 3 a 5 pessoas.</p>
+                    </div>
+                    <div class="amz-af-foot">
+                        <div><span class="amz-af-price">R$ 341,99</span><span class="amz-af-sub">à vista no Pix · 220V</span></div>
+                        <a href="https://www.amazon.com.br/dp/B0D98VXWXB/?tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" class="amz-af-btn">Ver na Amazon ↗</a>
+                    </div>
+                </article>
+
+                <article class="amz-af-card" data-tier="xl" data-volt="127">
+                    <div>
+                        <div class="amz-af-badges"><span class="amz-af-liters">8,3L · 1800W</span><span class="amz-af-volt">110V</span><span class="amz-af-tag">Dois cestos</span></div>
+                        <h3>Air Fryer Arno Dual 8,3L 1800W Cestos Duplos (AFD2)</h3>
+                        <p class="amz-af-desc">Dois cestos independentes para preparar duas receitas simultâneas sem misturar sabores.</p>
+                    </div>
+                    <div class="amz-af-foot">
+                        <div><span class="amz-af-price">R$ 719,09</span><span class="amz-af-sub">à vista no Pix · 110V</span></div>
+                        <a href="https://www.amazon.com.br/dp/B0D749ZYKX/?tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" class="amz-af-btn">Ver na Amazon ↗</a>
+                    </div>
+                </article>
+
+                <article class="amz-af-card" data-tier="xl" data-volt="127">
+                    <div>
+                        <div class="amz-af-badges"><span class="amz-af-liters">8,5L · 1900W</span><span class="amz-af-volt">110V</span><span class="amz-af-tag">Maior cesto único</span></div>
+                        <h3>Fritadeira Midea Air Fryer 8,5L 1900W (FWM85P1)</h3>
+                        <p class="amz-af-desc">O maior cesto único da seleção (8,5L) com 1900W por um preço muito competitivo.</p>
+                    </div>
+                    <div class="amz-af-foot">
+                        <div><span class="amz-af-price">R$ 377,91</span><span class="amz-af-sub">à vista no Pix · 110V</span></div>
+                        <a href="https://www.amazon.com.br/dp/B0F3QJKFS7/?tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" class="amz-af-btn">Ver na Amazon ↗</a>
+                    </div>
+                </article>
+
+                <article class="amz-af-card" data-tier="xl" data-volt="127">
+                    <div>
+                        <div class="amz-af-badges"><span class="amz-af-liters">12L · 2000W</span><span class="amz-af-volt">110V</span><span class="amz-af-tag">Tipo Forno Oven</span></div>
+                        <h3>Mondial Air Fryer Forno Oven 12L Preto/Inox 2000W (AFON-12L-BI)</h3>
+                        <p class="amz-af-desc">12 litros com assadeiras e cesto, 2000W — funciona como mini forno + Air Fryer para famílias grandes.</p>
+                    </div>
+                    <div class="amz-af-foot">
+                        <div><span class="amz-af-price">R$ 499,89</span><span class="amz-af-sub">à vista no Pix · 110V</span></div>
+                        <a href="https://www.amazon.com.br/dp/B0BZJDLT6Z/?tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" class="amz-af-btn">Ver na Amazon ↗</a>
+                    </div>
+                </article>
+            </div>
+
+            <p style="margin-top: 1.15rem; font-size: 0.8rem; color: #64748b; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 14px; line-height: 1.5;">
+                <strong>Aviso de publicidade (Associados Amazon):</strong> Os links acima contêm código de afiliado da Amazon Brasil. Comprando por eles, você apoia o Minha Decisão Certa sem pagar nada a mais. Preços e estoque conferidos em 11/12/2026; confirme sempre o valor atualizado e a voltagem (110V/127V ou 220V) na página da Amazon.
+            </p>
+
+            <script>
+                (function () {
+                    const btns = document.querySelectorAll('#amz-af-filters .amz-af-fbtn');
+                    const cards = document.querySelectorAll('#amz-af-grid .amz-af-card');
+                    btns.forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            btns.forEach(b => b.classList.remove('active'));
+                            btn.classList.add('active');
+                            const f = btn.dataset.afFilter;
+                            cards.forEach(card => {
+                                if (f === 'all') card.hidden = false;
+                                else if (f === '127' || f === '220') card.hidden = card.dataset.volt !== f;
+                                else card.hidden = card.dataset.tier !== f;
+                            });
+                        });
+                    });
+                })();
+            </script>
+        </div>
+    </section>
+
     <!-- Social Proof and Trust Banner Section -->
     <section class="section reveal" id="prova-social">
         <div class="container">
