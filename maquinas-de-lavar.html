@@ -353,23 +353,232 @@
         </div>
     </section>
 
-    <!-- Google Sandbox Tool Promo Banner -->
-    <section class="section reveal" style="padding-top: 10px; padding-bottom: 30px;">
+    <!-- Seleção Amazon de Máquinas de Lavar e Lava e Seca (11kg a 17kg) + Atalho Calculadora -->
+    <section class="section reveal" id="ofertas-amazon-lavadoras" aria-labelledby="ofertas-amazon-lavadoras-titulo" style="padding-top: 10px; padding-bottom: 30px;">
         <div class="container">
-            <div style="background: linear-gradient(135deg, var(--bg-dark), var(--primary-light)); color: var(--text-white); padding: 40px; border-radius: var(--radius-md); position: relative; overflow: hidden; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px; box-shadow: var(--shadow-lg);">
-                <div style="position: absolute; top: -50%; right: -10%; width: 300px; height: 300px; background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%); pointer-events: none;"></div>
-                <div style="max-width: 650px; z-index: 1;">
-                    <span style="background: var(--accent); color: var(--text-white); font-size: 0.75rem; font-weight: 700; padding: 4px 12px; border-radius: var(--radius-full); text-transform: uppercase; letter-spacing: 0.05em; display: inline-block; margin-bottom: 12px;">NOVIDADE</span>
-                    <h3 style="font-size: 1.8rem; font-family: var(--font-heading); font-weight: 800; margin-bottom: 10px;">Tem um Site Novo e Não Consegue Visitas?</h3>
-                    <p style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.6;">Use nosso <strong>Planejador de Backlinks Interativo de 12 semanas</strong> para sair da "geladeira" do Google Sandbox e destravar suas visitas orgânicas rapidamente!</p>
+            <style>
+                .amz-wm-banner {
+                    background: linear-gradient(135deg, #0b1120 0%, #1e293b 100%);
+                    color: #f8fafc;
+                    border-radius: 16px;
+                    padding: 1.65rem 1.75rem;
+                    border: 1px solid rgba(242, 183, 5, 0.35);
+                    display: flex;
+                    flex-wrap: wrap;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 1.15rem;
+                    margin-bottom: 2rem;
+                }
+                .amz-wm-banner h2 { color: #ffffff; font-size: clamp(1.2rem, 2.5vw, 1.55rem); margin: 0 0 0.35rem; }
+                .amz-wm-banner p { color: #cbd5e1; margin: 0; font-size: 0.92rem; max-width: 640px; line-height: 1.55; }
+                .amz-wm-cta-calc {
+                    display: inline-flex; align-items: center; gap: 0.45rem;
+                    background: #f2b705; color: #0b1120; font-weight: 800; font-size: 0.92rem;
+                    padding: 0.85rem 1.35rem; border-radius: 10px; text-decoration: none; white-space: nowrap;
+                }
+                .amz-wm-cta-calc:hover { background: #ffd038; color: #0b1120; }
+                .amz-wm-filters { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.25rem; }
+                .amz-wm-fbtn {
+                    padding: 0.48rem 0.85rem; border-radius: 999px; border: 1.5px solid #cbd5e1;
+                    background: #ffffff; color: #334155; font-weight: 700; font-size: 0.84rem; cursor: pointer;
+                }
+                .amz-wm-fbtn.active { background: #1e40af; border-color: #1e40af; color: #ffffff; }
+                .amz-wm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.15rem; }
+                .amz-wm-card {
+                    background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 1.25rem;
+                    display: flex; flex-direction: column; justify-content: space-between; gap: 0.9rem;
+                    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+                }
+                .amz-wm-card[hidden] { display: none !important; }
+                .amz-wm-badges { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.55rem; }
+                .amz-wm-kg { background: #0f172a; color: #f2b705; font-weight: 800; font-size: 0.75rem; padding: 0.22rem 0.58rem; border-radius: 999px; }
+                .amz-wm-volt { background: #eff6ff; color: #1e40af; font-weight: 700; font-size: 0.74rem; padding: 0.22rem 0.56rem; border-radius: 999px; }
+                .amz-wm-ls { background: #f3e8ff; color: #6b21a8; font-weight: 700; font-size: 0.74rem; padding: 0.22rem 0.56rem; border-radius: 999px; }
+                .amz-wm-card h3 { font-size: 1rem; font-weight: 800; color: #0f172a; line-height: 1.35; margin: 0 0 0.35rem; }
+                .amz-wm-desc { font-size: 0.84rem; color: #475569; line-height: 1.5; margin: 0; }
+                .amz-wm-warn { margin-top: 0.5rem; font-size: 0.77rem; font-weight: 700; color: #92400e; background: #fef3c7; border-radius: 6px; padding: 0.32rem 0.52rem; }
+                .amz-wm-foot { border-top: 1px solid #e2e8f0; padding-top: 0.85rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.65rem; }
+                .amz-wm-price { font-size: 1.22rem; font-weight: 800; color: #0f172a; display: block; }
+                .amz-wm-sub { font-size: 0.72rem; color: #64748b; display: block; }
+                .amz-wm-btn {
+                    display: inline-flex; align-items: center; background: #ea580c; color: #ffffff;
+                    font-weight: 800; font-size: 0.86rem; padding: 0.65rem 1.05rem; border-radius: 9px;
+                    text-decoration: none; white-space: nowrap;
+                }
+                .amz-wm-btn:hover { background: #c2410c; color: #ffffff; }
+            </style>
+
+            <div class="amz-wm-banner">
+                <div>
+                    <h2>🧺 Em dúvida entre 11kg, 15kg, 17kg ou Lava e Seca?</h2>
+                    <p>Use nossa <strong>Calculadora de Máquina de Lavar</strong>: informe o nº de pessoas, tamanho do seu edredom e a voltagem da lavanderia para acertar nos quilos e ver o gasto mensal de energia.</p>
                 </div>
-                <div style="z-index: 1;">
-                    <a href="/categorias" class="card-cta-btn" style="background: var(--text-white); color: var(--primary); font-weight: 700; padding: 14px 28px; border-radius: var(--radius-sm); border: none; box-shadow: var(--shadow-md); display: inline-flex; align-items: center; gap: 8px; transition: var(--transition);">
-                        Acessar Planejador
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-                    </a>
+                <a href="/calculadora-lavadora" class="amz-wm-cta-calc">Calcular Quilos Ideais →</a>
+            </div>
+
+            <div class="section-header" style="margin-bottom: 1rem;">
+                <div>
+                    <h2 class="section-title" id="ofertas-amazon-lavadoras-titulo">10 Máquinas de Lavar e Lava e Seca na Amazon (11kg a 17kg)</h2>
+                    <p class="section-subtitle">Modelos conferidos em estoque em 11/12/2026 com preços à vista (Pix) sujeitos a alteração na loja</p>
                 </div>
             </div>
+
+            <div class="amz-wm-filters" id="amz-wm-filters" role="group" aria-label="Filtrar lavadoras da Amazon">
+                <button type="button" class="amz-wm-fbtn active" data-wm-filter="all">Todas (10)</button>
+                <button type="button" class="amz-wm-fbtn" data-wm-filter="11a14">11kg a 14kg (3)</button>
+                <button type="button" class="amz-wm-fbtn" data-wm-filter="15a17">15kg a 17kg (4)</button>
+                <button type="button" class="amz-wm-fbtn" data-wm-filter="lavaeseca">✨ Lava e Seca (3)</button>
+                <button type="button" class="amz-wm-fbtn" data-wm-filter="127">110V / 127V (8)</button>
+                <button type="button" class="amz-wm-fbtn" data-wm-filter="220">220V (2)</button>
+            </div>
+
+            <div class="amz-wm-grid" id="amz-wm-grid">
+                <article class="amz-wm-card" data-tier="11a14" data-volt="127">
+                    <div>
+                        <div class="amz-wm-badges"><span class="amz-wm-kg">11kg</span><span class="amz-wm-volt">127V</span></div>
+                        <h3>Máquina de Lavar Electrolux 11kg Essential Care Easy Clean (LES11)</h3>
+                        <p class="amz-wm-desc">Compacta com filtro de fiapos e Easy Clean, ótima para 1 a 2 pessoas em lavanderias menores.</p>
+                    </div>
+                    <div class="amz-wm-foot">
+                        <div><span class="amz-wm-price">R$ 1.649,00</span><span class="amz-wm-sub">127V · Electrolux</span></div>
+                        <a href="https://www.amazon.com.br/dp/B084R94R4S/?tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" class="amz-wm-btn">Ver na Amazon ↗</a>
+                    </div>
+                </article>
+
+                <article class="amz-wm-card" data-tier="11a14" data-volt="127">
+                    <div>
+                        <div class="amz-wm-badges"><span class="amz-wm-kg">13kg</span><span class="amz-wm-volt">110V</span></div>
+                        <h3>Máquina de Lavar Consul 13kg Branca Dosagem Econômica (CWH13AB)</h3>
+                        <p class="amz-wm-desc">A mais barata da seleção já com 13kg e copo dosador para economizar sabão em pó.</p>
+                        <div class="amz-wm-warn">⚠️ Atenção ao valor do frete e ao prazo de entrega na Amazon.</div>
+                    </div>
+                    <div class="amz-wm-foot">
+                        <div><span class="amz-wm-price">R$ 1.639,00</span><span class="amz-wm-sub">à vista no Pix · 110V</span></div>
+                        <a href="https://www.amazon.com.br/dp/B0GVGR4K7Q/?tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" class="amz-wm-btn">Ver na Amazon ↗</a>
+                    </div>
+                </article>
+
+                <article class="amz-wm-card" data-tier="11a14" data-volt="127">
+                    <div>
+                        <div class="amz-wm-badges"><span class="amz-wm-kg">14kg</span><span class="amz-wm-volt">110V</span></div>
+                        <h3>Máquina de Lavar Brastemp 14kg Cinza Platinum Smart Sensor (BWJ14A9)</h3>
+                        <p class="amz-wm-desc">Acabamento Cinza Platinum moderno com Smart Sensor e função Reduzir Tempo.</p>
+                    </div>
+                    <div class="amz-wm-foot">
+                        <div><span class="amz-wm-price">R$ 1.770,21</span><span class="amz-wm-sub">à vista no Pix · 110V</span></div>
+                        <a href="https://www.amazon.com.br/dp/B0G4WSTVHR/?tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" class="amz-wm-btn">Ver na Amazon ↗</a>
+                    </div>
+                </article>
+
+                <article class="amz-wm-card" data-tier="15a17" data-volt="127">
+                    <div>
+                        <div class="amz-wm-badges"><span class="amz-wm-kg">15kg</span><span class="amz-wm-volt">127V</span></div>
+                        <h3>Máquina de Lavar Electrolux 15kg Essential Care Cesto Inox Jet&amp;Clean (LED15)</h3>
+                        <p class="amz-wm-desc">A mais vendida e melhor custo-benefício: 15kg com cesto inox e Jet&amp;Clean para edredom Queen.</p>
+                    </div>
+                    <div class="amz-wm-foot">
+                        <div><span class="amz-wm-price">R$ 1.804,05</span><span class="amz-wm-sub">à vista no Pix · Mais vendida</span></div>
+                        <a href="https://www.amazon.com.br/dp/B09B8W3KQP/?tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" class="amz-wm-btn">Ver na Amazon ↗</a>
+                    </div>
+                </article>
+
+                <article class="amz-wm-card" data-tier="15a17" data-volt="127">
+                    <div>
+                        <div class="amz-wm-badges"><span class="amz-wm-kg">15kg</span><span class="amz-wm-volt">127V</span></div>
+                        <h3>Máquina de Lavar Panasonic 15kg Branca Função Vanish (NA-F150B1W)</h3>
+                        <p class="amz-wm-desc">15kg sem agitador central (cuida melhor dos tecidos) com Função Vanish e baixo consumo de água.</p>
+                    </div>
+                    <div class="amz-wm-foot">
+                        <div><span class="amz-wm-price">R$ 1.804,06</span><span class="amz-wm-sub">à vista no Pix · 127V</span></div>
+                        <a href="https://www.amazon.com.br/dp/B00HGNXC8Q/?tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" class="amz-wm-btn">Ver na Amazon ↗</a>
+                    </div>
+                </article>
+
+                <article class="amz-wm-card" data-tier="15a17" data-volt="127">
+                    <div>
+                        <div class="amz-wm-badges"><span class="amz-wm-kg">16kg</span><span class="amz-wm-volt">110V</span></div>
+                        <h3>Máquina de Lavar Brastemp 16kg Branca Tira Manchas Advanced (BWF16AB)</h3>
+                        <p class="amz-wm-desc">16kg com Smart Sensor e ciclo Tira Manchas Advanced para famílias maiores e edredons grandes.</p>
+                    </div>
+                    <div class="amz-wm-foot">
+                        <div><span class="amz-wm-price">R$ 1.979,10</span><span class="amz-wm-sub">à vista no Pix · 110V</span></div>
+                        <a href="https://www.amazon.com.br/dp/B0GX2Q8MKK/?tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" class="amz-wm-btn">Ver na Amazon ↗</a>
+                    </div>
+                </article>
+
+                <article class="amz-wm-card" data-tier="15a17" data-volt="220">
+                    <div>
+                        <div class="amz-wm-badges"><span class="amz-wm-kg">17kg · Maior</span><span class="amz-wm-volt">220V</span></div>
+                        <h3>Máquina de Lavar Electrolux 17kg Essential Care Cesto Inox Ultra Filter (LED17)</h3>
+                        <p class="amz-wm-desc">A maior da seleção (17kg) com cesto inox e Jet&amp;Clean — encara edredom King e grandes cargas.</p>
+                    </div>
+                    <div class="amz-wm-foot">
+                        <div><span class="amz-wm-price">R$ 1.999,00</span><span class="amz-wm-sub">220V · 17kg Electrolux</span></div>
+                        <a href="https://www.amazon.com.br/dp/B09B929QDL/?tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" class="amz-wm-btn">Ver na Amazon ↗</a>
+                    </div>
+                </article>
+
+                <article class="amz-wm-card" data-tier="lavaeseca" data-volt="220">
+                    <div>
+                        <div class="amz-wm-badges"><span class="amz-wm-kg">11kg</span><span class="amz-wm-volt">220V</span><span class="amz-wm-ls">✨ Lava e Seca</span></div>
+                        <h3>Lava e Seca Frontal Midea 11kg HealthGuard Smart Titanium</h3>
+                        <p class="amz-wm-desc">A Lava e Seca mais barata da lista, acabamento Titanium com funções Smart e HealthGuard.</p>
+                        <div class="amz-wm-warn">⚠️ Apenas 4 unidades em estoque na conferência.</div>
+                    </div>
+                    <div class="amz-wm-foot">
+                        <div><span class="amz-wm-price">R$ 3.324,05</span><span class="amz-wm-sub">à vista no Pix · 220V</span></div>
+                        <a href="https://www.amazon.com.br/dp/B09Y973Y39/?tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" class="amz-wm-btn">Ver na Amazon ↗</a>
+                    </div>
+                </article>
+
+                <article class="amz-wm-card" data-tier="lavaeseca" data-volt="127">
+                    <div>
+                        <div class="amz-wm-badges"><span class="amz-wm-kg">12kg</span><span class="amz-wm-volt">127V</span><span class="amz-wm-ls">✨ Lava e Seca</span></div>
+                        <h3>Lava e Seca LG 12kg Smart AI DD Branca VC4 (CV5012WC4)</h3>
+                        <p class="amz-wm-desc">12kg com inteligência artificial AI DD que protege os tecidos e motor Direct Drive silencioso.</p>
+                    </div>
+                    <div class="amz-wm-foot">
+                        <div><span class="amz-wm-price">R$ 3.766,42</span><span class="amz-wm-sub">à vista no Pix · 127V</span></div>
+                        <a href="https://www.amazon.com.br/dp/B0D3RXG7FC/?tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" class="amz-wm-btn">Ver na Amazon ↗</a>
+                    </div>
+                </article>
+
+                <article class="amz-wm-card" data-tier="lavaeseca" data-volt="127">
+                    <div>
+                        <div class="amz-wm-badges"><span class="amz-wm-kg">11/7kg</span><span class="amz-wm-volt">127V</span><span class="amz-wm-ls">✨ Lava e Seca</span></div>
+                        <h3>Lava e Seca Samsung WD11A 11/7kg Ecobubble Inox Look (WD11A4453BX)</h3>
+                        <p class="amz-wm-desc">Tecnologia Ecobubble em inox look: lava até 11kg e seca até 7kg sem precisar de varal.</p>
+                    </div>
+                    <div class="amz-wm-foot">
+                        <div><span class="amz-wm-price">R$ 3.933,00</span><span class="amz-wm-sub">à vista no Pix · 127V</span></div>
+                        <a href="https://www.amazon.com.br/dp/B0B4SZRPM3/?tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" class="amz-wm-btn">Ver na Amazon ↗</a>
+                    </div>
+                </article>
+            </div>
+
+            <p style="margin-top: 1.15rem; font-size: 0.8rem; color: #64748b; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 14px; line-height: 1.5;">
+                <strong>Aviso de publicidade (Associados Amazon):</strong> Os links acima contêm código de afiliado da Amazon Brasil. Comprando por eles, você apoia o Minha Decisão Certa sem pagar nada a mais. Preços, estoque e frete foram conferidos em 11/12/2026; confirme sempre o valor atualizado e a voltagem (110V/127V ou 220V) na Amazon.
+            </p>
+
+            <script>
+                (function () {
+                    const btns = document.querySelectorAll('#amz-wm-filters .amz-wm-fbtn');
+                    const cards = document.querySelectorAll('#amz-wm-grid .amz-wm-card');
+                    btns.forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            btns.forEach(b => b.classList.remove('active'));
+                            btn.classList.add('active');
+                            const f = btn.dataset.wmFilter;
+                            cards.forEach(card => {
+                                if (f === 'all') card.hidden = false;
+                                else if (f === '127' || f === '220') card.hidden = card.dataset.volt !== f;
+                                else card.hidden = card.dataset.tier !== f;
+                            });
+                        });
+                    });
+                })();
+            </script>
         </div>
     </section>
 
