@@ -735,6 +735,249 @@
         </div>
     </section>
 
+    <!-- Seleção Amazon de Notebooks (SSD + 8GB/16GB RAM) + Atalho Calculadora -->
+    <section class="section reveal" id="ofertas-amazon-notebooks" aria-labelledby="ofertas-amazon-notebooks-titulo" style="padding-top: 10px;">
+        <div class="container">
+            <style>
+                .amz-nb-banner {
+                    background: linear-gradient(135deg, #0b1120 0%, #1e293b 100%);
+                    color: #f8fafc;
+                    border-radius: 16px;
+                    padding: 1.65rem 1.75rem;
+                    border: 1px solid rgba(242, 183, 5, 0.35);
+                    display: flex;
+                    flex-wrap: wrap;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 1.15rem;
+                    margin-bottom: 2rem;
+                }
+                .amz-nb-banner h2 { color: #ffffff; font-size: clamp(1.2rem, 2.5vw, 1.55rem); margin: 0 0 0.35rem; }
+                .amz-nb-banner p { color: #cbd5e1; margin: 0; font-size: 0.92rem; max-width: 640px; line-height: 1.55; }
+                .amz-nb-cta-calc {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 0.45rem;
+                    background: #f2b705;
+                    color: #0b1120;
+                    font-weight: 800;
+                    font-size: 0.92rem;
+                    padding: 0.85rem 1.35rem;
+                    border-radius: 10px;
+                    text-decoration: none;
+                    white-space: nowrap;
+                }
+                .amz-nb-cta-calc:hover { background: #ffd038; color: #0b1120; }
+                .amz-nb-filters { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.25rem; }
+                .amz-nb-fbtn {
+                    padding: 0.48rem 0.85rem; border-radius: 999px; border: 1.5px solid #cbd5e1;
+                    background: #ffffff; color: #334155; font-weight: 700; font-size: 0.84rem; cursor: pointer;
+                }
+                .amz-nb-fbtn.active { background: #1e40af; border-color: #1e40af; color: #ffffff; }
+                .amz-nb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(285px, 1fr)); gap: 1.15rem; }
+                .amz-nb-card {
+                    background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 1.25rem;
+                    display: flex; flex-direction: column; justify-content: space-between; gap: 0.9rem;
+                    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+                }
+                .amz-nb-card[hidden] { display: none !important; }
+                .amz-nb-badges { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.55rem; }
+                .amz-nb-spec { background: #0f172a; color: #f2b705; font-weight: 800; font-size: 0.75rem; padding: 0.22rem 0.58rem; border-radius: 999px; }
+                .amz-nb-os { background: #eff6ff; color: #1e40af; font-weight: 700; font-size: 0.74rem; padding: 0.22rem 0.56rem; border-radius: 999px; }
+                .amz-nb-os.linux { background: #fef3c7; color: #92400e; }
+                .amz-nb-os.mac { background: #f3e8ff; color: #6b21a8; }
+                .amz-nb-card h3 { font-size: 1rem; font-weight: 800; color: #0f172a; line-height: 1.35; margin: 0 0 0.35rem; }
+                .amz-nb-desc { font-size: 0.84rem; color: #475569; line-height: 1.5; margin: 0; }
+                .amz-nb-warn { margin-top: 0.5rem; font-size: 0.77rem; font-weight: 700; color: #92400e; background: #fef3c7; border-radius: 6px; padding: 0.32rem 0.52rem; }
+                .amz-nb-foot { border-top: 1px solid #e2e8f0; padding-top: 0.85rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.65rem; }
+                .amz-nb-price { font-size: 1.22rem; font-weight: 800; color: #0f172a; display: block; }
+                .amz-nb-sub { font-size: 0.72rem; color: #64748b; display: block; }
+                .amz-nb-btn {
+                    display: inline-flex; align-items: center; background: #ea580c; color: #ffffff;
+                    font-weight: 800; font-size: 0.86rem; padding: 0.65rem 1.05rem; border-radius: 9px;
+                    text-decoration: none; white-space: nowrap;
+                }
+                .amz-nb-btn:hover { background: #c2410c; color: #ffffff; }
+            </style>
+
+            <div class="amz-nb-banner">
+                <div>
+                    <h2>💻 Em dúvida entre 8GB ou 16GB, Windows ou Linux, Core i5 ou Gamer?</h2>
+                    <p>Use nossa <strong>Calculadora de Notebook Ideal</strong>: escolha seu perfil de uso e orçamento para ver na hora qual configuração não vai travar e quais modelos combinam com você.</p>
+                </div>
+                <a href="/calculadora-notebook" class="amz-nb-cta-calc">Descobrir Notebook Ideal →</a>
+            </div>
+
+            <div class="section-header" style="margin-bottom: 1rem;">
+                <div>
+                    <h2 class="section-title" id="ofertas-amazon-notebooks-titulo">10 Notebooks Conferidos na Amazon (Todos com SSD e 8GB+ RAM)</h2>
+                    <p class="section-subtitle">Seleção conferida em estoque em 11/12/2026 com preços à vista (Pix) sujeitos a alteração na loja</p>
+                </div>
+            </div>
+
+            <div class="amz-nb-filters" id="amz-nb-filters" role="group" aria-label="Filtrar notebooks da Amazon">
+                <button type="button" class="amz-nb-fbtn active" data-nb-filter="all">Todos (10)</button>
+                <button type="button" class="amz-nb-fbtn" data-nb-filter="upto4k">Até R$ 4.100 (4)</button>
+                <button type="button" class="amz-nb-fbtn" data-nb-filter="16gb">16GB de RAM (5)</button>
+                <button type="button" class="amz-nb-fbtn" data-nb-filter="windows">Windows 11 pronto (7)</button>
+                <button type="button" class="amz-nb-fbtn" data-nb-filter="pro">Gamer / i7 / MacBook (3)</button>
+            </div>
+
+            <div class="amz-nb-grid" id="amz-nb-grid">
+                <article class="amz-nb-card" data-ram="8" data-os="windows" data-price="2991.54" data-pro="no">
+                    <div>
+                        <div class="amz-nb-badges"><span class="amz-nb-spec">8GB · 256GB SSD</span><span class="amz-nb-os">Windows 11</span></div>
+                        <h3>Lenovo IdeaPad Slim 3 15.3" — Intel Core 3 100U (Luna Grey)</h3>
+                        <p class="amz-nb-desc">O mais barato da seleção já pronto com Windows 11, SSD rápido e acabamento fino para estudos e Office.</p>
+                    </div>
+                    <div class="amz-nb-foot">
+                        <div><span class="amz-nb-price">R$ 2.991,54</span><span class="amz-nb-sub">à vista no Pix · Win 11</span></div>
+                        <a href="https://www.amazon.com.br/dp/B0G3CY35DN/?tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" class="amz-nb-btn">Ver na Amazon ↗</a>
+                    </div>
+                </article>
+
+                <article class="amz-nb-card" data-ram="8" data-os="linux" data-price="3363.00" data-pro="no">
+                    <div>
+                        <div class="amz-nb-badges"><span class="amz-nb-spec">8GB · 256GB SSD</span><span class="amz-nb-os linux">Linux</span></div>
+                        <h3>Acer Aspire 5 15.6" FHD IPS — AMD Ryzen 5 5500U (A515-45-R1AC)</h3>
+                        <p class="amz-nb-desc">Tela IPS Full HD e Ryzen 5 ágil para estudos e rotina diária.</p>
+                        <div class="amz-nb-warn">⚠️ Atenção: vem com Linux (sem Windows instalado).</div>
+                    </div>
+                    <div class="amz-nb-foot">
+                        <div><span class="amz-nb-price">R$ 3.363,00</span><span class="amz-nb-sub">à vista no Pix · Linux</span></div>
+                        <a href="https://www.amazon.com.br/dp/B082Y9DXG4/?tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" class="amz-nb-btn">Ver na Amazon ↗</a>
+                    </div>
+                </article>
+
+                <article class="amz-nb-card" data-ram="8" data-os="windows" data-price="3799.00" data-pro="no">
+                    <div>
+                        <div class="amz-nb-badges"><span class="amz-nb-spec">8GB · 512GB SSD</span><span class="amz-nb-os">Windows 11</span></div>
+                        <h3>Dell Inspiron 15 (I15-I1300-A30P) — Core i5 13ª Gen Preto Carbono</h3>
+                        <p class="amz-nb-desc">O mais vendido da categoria: Core i5 13ª geração, 512GB SSD e Windows 11 pronto.</p>
+                        <div class="amz-nb-warn">⚠️ Entrega exibida para 28/dez na conferência.</div>
+                    </div>
+                    <div class="amz-nb-foot">
+                        <div><span class="amz-nb-price">R$ 3.799,00</span><span class="amz-nb-sub">O mais vendido · Win 11</span></div>
+                        <a href="https://www.amazon.com.br/dp/B0FHCHBRGF/?tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" class="amz-nb-btn">Ver na Amazon ↗</a>
+                    </div>
+                </article>
+
+                <article class="amz-nb-card" data-ram="8" data-os="windows" data-price="4028.99" data-pro="no">
+                    <div>
+                        <div class="amz-nb-badges"><span class="amz-nb-spec">8GB · 512GB SSD</span><span class="amz-nb-os">Windows 11</span></div>
+                        <h3>Samsung Galaxy Book4 15.6" — Intel Core i5-1335U, Iris Xe</h3>
+                        <p class="amz-nb-desc">Fino e leve para carregar todo dia na mochila com 512GB SSD e Windows 11 Home.</p>
+                    </div>
+                    <div class="amz-nb-foot">
+                        <div><span class="amz-nb-price">R$ 4.028,99</span><span class="amz-nb-sub">Leve p/ carregar · Win 11</span></div>
+                        <a href="https://www.amazon.com.br/dp/B0D4NRBBMR/?tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" class="amz-nb-btn">Ver na Amazon ↗</a>
+                    </div>
+                </article>
+
+                <article class="amz-nb-card" data-ram="16" data-os="windows" data-price="4799.00" data-pro="no">
+                    <div>
+                        <div class="amz-nb-badges"><span class="amz-nb-spec">16GB · 1TB SSD</span><span class="amz-nb-os">Windows 11</span></div>
+                        <h3>Dell Inspiron 15 (I15-I1300-A60P) — Core i5 13ª Gen, 16GB, 1TB</h3>
+                        <p class="amz-nb-desc">16GB de RAM e 1TB de SSD direto de fábrica para trabalhar com folga por muitos anos.</p>
+                    </div>
+                    <div class="amz-nb-foot">
+                        <div><span class="amz-nb-price">R$ 4.799,00</span><span class="amz-nb-sub">16GB + 1TB · Win 11</span></div>
+                        <a href="https://www.amazon.com.br/dp/B0FHCY7WLF/?tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" class="amz-nb-btn">Ver na Amazon ↗</a>
+                    </div>
+                </article>
+
+                <article class="amz-nb-card" data-ram="16" data-os="windows" data-price="4859.10" data-pro="no">
+                    <div>
+                        <div class="amz-nb-badges"><span class="amz-nb-spec">16GB · 512GB SSD</span><span class="amz-nb-os">Windows 11</span></div>
+                        <h3>VAIO FE16 16" IPS WUXGA — AMD Ryzen 7-5825U, 16GB RAM</h3>
+                        <p class="amz-nb-desc">Tela maior de 16" IPS WUXGA (ótima para planilhas e produtividade) com Ryzen 7 e 16GB.</p>
+                    </div>
+                    <div class="amz-nb-foot">
+                        <div><span class="amz-nb-price">R$ 4.859,10</span><span class="amz-nb-sub">à vista no Pix · Tela 16"</span></div>
+                        <a href="https://www.amazon.com.br/dp/B0F68W3N1L/?tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" class="amz-nb-btn">Ver na Amazon ↗</a>
+                    </div>
+                </article>
+
+                <article class="amz-nb-card" data-ram="8" data-os="linux" data-price="5159.14" data-pro="yes">
+                    <div>
+                        <div class="amz-nb-badges"><span class="amz-nb-spec">RTX 3050 · 144Hz</span><span class="amz-nb-os linux">Linux</span></div>
+                        <h3>Lenovo LOQ IRX9 Gamer 15.6" — Core i5-13450HX, 8GB, 512GB, RTX 3050 6GB</h3>
+                        <p class="amz-nb-desc">Notebook gamer com placa dedicada RTX 3050 6GB e tela 144Hz para jogos, edição e 3D.</p>
+                        <div class="amz-nb-warn">⚠️ Atenção: vem com Linux (sem Windows instalado).</div>
+                    </div>
+                    <div class="amz-nb-foot">
+                        <div><span class="amz-nb-price">R$ 5.159,14</span><span class="amz-nb-sub">à vista no Pix · Gamer</span></div>
+                        <a href="https://www.amazon.com.br/dp/B0GQJM9NJK/?tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" class="amz-nb-btn">Ver na Amazon ↗</a>
+                    </div>
+                </article>
+
+                <article class="amz-nb-card" data-ram="16" data-os="windows" data-price="5220.08" data-pro="no">
+                    <div>
+                        <div class="amz-nb-badges"><span class="amz-nb-spec">16GB · 512GB SSD</span><span class="amz-nb-os">Windows 11</span></div>
+                        <h3>ASUS Vivobook 15 (X1504VA-NJ1745W) — Core i5, 16GB, Quiet Blue</h3>
+                        <p class="amz-nb-desc">16GB de RAM, 512GB SSD e Windows 11 Home com acabamento elegante Quiet Blue.</p>
+                    </div>
+                    <div class="amz-nb-foot">
+                        <div><span class="amz-nb-price">R$ 5.220,08</span><span class="amz-nb-sub">16GB RAM · Win 11</span></div>
+                        <a href="https://www.amazon.com.br/dp/B0F4M66XWL/?tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" class="amz-nb-btn">Ver na Amazon ↗</a>
+                    </div>
+                </article>
+
+                <article class="amz-nb-card" data-ram="16" data-os="windows" data-price="6199.00" data-pro="yes">
+                    <div>
+                        <div class="amz-nb-badges"><span class="amz-nb-spec">Core i7 · 16GB</span><span class="amz-nb-os">Windows 11</span></div>
+                        <h3>Samsung Galaxy Book4 15.6" — Intel Core i7-1355U, 16GB, 512GB SSD</h3>
+                        <p class="amz-nb-desc">Potência executiva com Core i7 e 16GB de RAM em um chassi fino, leve e elegante.</p>
+                    </div>
+                    <div class="amz-nb-foot">
+                        <div><span class="amz-nb-price">R$ 6.199,00</span><span class="amz-nb-sub">Core i7 + 16GB · Win 11</span></div>
+                        <a href="https://www.amazon.com.br/dp/B0D4NR66ZL/?tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" class="amz-nb-btn">Ver na Amazon ↗</a>
+                    </div>
+                </article>
+
+                <article class="amz-nb-card" data-ram="16" data-os="macos" data-price="12999.00" data-pro="yes">
+                    <div>
+                        <div class="amz-nb-badges"><span class="amz-nb-spec">Apple M4 · 16GB</span><span class="amz-nb-os mac">macOS</span></div>
+                        <h3>Apple MacBook Air 13" (2025) — Chip M4, 16GB Unificada, 256GB SSD</h3>
+                        <p class="amz-nb-desc">Máxima autonomia de bateria, leveza e desempenho silencioso com o chip Apple M4.</p>
+                        <div class="amz-nb-warn">⚠️ Atenção: estoque muito limitado (apenas 1 un. na conferência).</div>
+                    </div>
+                    <div class="amz-nb-foot">
+                        <div><span class="amz-nb-price">R$ 12.999,00</span><span class="amz-nb-sub">Meia-noite · Chip M4</span></div>
+                        <a href="https://www.amazon.com.br/dp/B0DZLJVDBR/?tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" class="amz-nb-btn">Ver na Amazon ↗</a>
+                    </div>
+                </article>
+            </div>
+
+            <p style="margin-top: 1.15rem; font-size: 0.8rem; color: #64748b; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 14px; line-height: 1.5;">
+                <strong>Aviso de publicidade (Associados Amazon):</strong> Os links acima contêm código de afiliado da Amazon Brasil. Comprando por eles, você apoia o Minha Decisão Certa sem pagar nada a mais. Preços, prazos e estoque conferidos em 11/12/2026; confirme sempre o valor atualizado na página da Amazon.
+            </p>
+
+            <script>
+                (function () {
+                    const btns = document.querySelectorAll('#amz-nb-filters .amz-nb-fbtn');
+                    const cards = document.querySelectorAll('#amz-nb-grid .amz-nb-card');
+                    btns.forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            btns.forEach(b => b.classList.remove('active'));
+                            btn.classList.add('active');
+                            const f = btn.dataset.nbFilter;
+                            cards.forEach(card => {
+                                const price = parseFloat(card.dataset.price);
+                                const ram = parseInt(card.dataset.ram, 10);
+                                if (f === 'all') card.hidden = false;
+                                else if (f === 'upto4k') card.hidden = price > 4100;
+                                else if (f === '16gb') card.hidden = ram < 16;
+                                else if (f === 'windows') card.hidden = card.dataset.os !== 'windows';
+                                else if (f === 'pro') card.hidden = card.dataset.pro !== 'yes';
+                            });
+                        });
+                    });
+                })();
+            </script>
+        </div>
+    </section>
+
     <!-- Social Proof and Trust Banner Section -->
     <section class="section reveal" id="prova-social">
         <div class="container">
