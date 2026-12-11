@@ -894,6 +894,280 @@
         </div>
     </section>
 
+    <!-- Seleção Amazon por Polegada (32" a 75") + Atalho Calculadora -->
+    <section class="section reveal" id="ofertas-amazon-tvs" aria-labelledby="ofertas-amazon-tvs-titulo" style="padding-top: 10px;">
+        <div class="container">
+            <style>
+                .amz-tv-banner {
+                    background: linear-gradient(135deg, #0b1120 0%, #1e293b 100%);
+                    color: #f8fafc;
+                    border-radius: 16px;
+                    padding: 1.65rem 1.75rem;
+                    border: 1px solid rgba(242, 183, 5, 0.35);
+                    display: flex;
+                    flex-wrap: wrap;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 1.15rem;
+                    margin-bottom: 2rem;
+                }
+                .amz-tv-banner h2 { color: #ffffff; font-size: clamp(1.2rem, 2.5vw, 1.55rem); margin: 0 0 0.35rem; }
+                .amz-tv-banner p { color: #cbd5e1; margin: 0; font-size: 0.92rem; max-width: 620px; line-height: 1.55; }
+                .amz-tv-cta-calc {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 0.45rem;
+                    background: #f2b705;
+                    color: #0b1120;
+                    font-weight: 800;
+                    font-size: 0.92rem;
+                    padding: 0.85rem 1.35rem;
+                    border-radius: 10px;
+                    text-decoration: none;
+                    white-space: nowrap;
+                }
+                .amz-tv-cta-calc:hover { background: #ffd038; color: #0b1120; }
+                .amz-filter-row {
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 0.45rem;
+                    margin-bottom: 1.25rem;
+                }
+                .amz-filter-btn {
+                    padding: 0.48rem 0.85rem;
+                    border-radius: 999px;
+                    border: 1.5px solid #cbd5e1;
+                    background: #ffffff;
+                    color: #334155;
+                    font-weight: 700;
+                    font-size: 0.84rem;
+                    cursor: pointer;
+                }
+                .amz-filter-btn.active {
+                    background: #1e40af;
+                    border-color: #1e40af;
+                    color: #ffffff;
+                }
+                .amz-tv-grid {
+                    display: grid;
+                    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                    gap: 1.15rem;
+                }
+                .amz-tv-card {
+                    background: #ffffff;
+                    border: 1px solid #e2e8f0;
+                    border-radius: 14px;
+                    padding: 1.25rem;
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: space-between;
+                    gap: 0.9rem;
+                    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+                }
+                .amz-tv-card[hidden] { display: none !important; }
+                .amz-tv-badges { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.55rem; }
+                .amz-badge-size { background: #0f172a; color: #f2b705; font-weight: 800; font-size: 0.76rem; padding: 0.22rem 0.6rem; border-radius: 999px; }
+                .amz-badge-info { background: #eff6ff; color: #1e40af; font-weight: 700; font-size: 0.74rem; padding: 0.22rem 0.58rem; border-radius: 999px; }
+                .amz-badge-combo { background: #fef3c7; color: #92400e; }
+                .amz-tv-card h3 { font-size: 1rem; font-weight: 800; color: #0f172a; line-height: 1.35; margin: 0 0 0.35rem; }
+                .amz-tv-desc { font-size: 0.84rem; color: #475569; line-height: 1.5; margin: 0; }
+                .amz-tv-foot {
+                    border-top: 1px solid #e2e8f0;
+                    padding-top: 0.85rem;
+                    display: flex;
+                    flex-wrap: wrap;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 0.65rem;
+                }
+                .amz-price { font-size: 1.22rem; font-weight: 800; color: #0f172a; display: block; }
+                .amz-price-sub { font-size: 0.72rem; color: #64748b; display: block; }
+                .amz-btn {
+                    display: inline-flex;
+                    align-items: center;
+                    background: #ea580c;
+                    color: #ffffff;
+                    font-weight: 800;
+                    font-size: 0.86rem;
+                    padding: 0.65rem 1.05rem;
+                    border-radius: 9px;
+                    text-decoration: none;
+                    white-space: nowrap;
+                }
+                .amz-btn:hover { background: #c2410c; color: #ffffff; }
+            </style>
+
+            <div class="amz-tv-banner">
+                <div>
+                    <h2>📐 Em dúvida entre 43", 50", 55" ou 65"?</h2>
+                    <p>Use nossa <strong>Calculadora de Tamanho Ideal de Smart TV</strong>: informe a distância do sofá e a largura do seu rack para descobrir a polegada certa antes de comprar.</p>
+                </div>
+                <a href="/calculadora-tamanho-tv" class="amz-tv-cta-calc">Calcular Tamanho Ideal →</a>
+            </div>
+
+            <div class="section-header" style="margin-bottom: 1rem;">
+                <div>
+                    <h2 class="section-title" id="ofertas-amazon-tvs-titulo">10 Smart TVs na Amazon por Polegada (32" a 75")</h2>
+                    <p class="section-subtitle">Seleção conferida em estoque em 11/12/2026 com preços à vista (Pix/boleto) sujeitos a alteração na loja</p>
+                </div>
+            </div>
+
+            <div class="amz-filter-row" id="amz-tv-filters" role="group" aria-label="Filtrar TVs da Amazon por polegada">
+                <button type="button" class="amz-filter-btn active" data-amz-size="all">Todas (10)</button>
+                <button type="button" class="amz-filter-btn" data-amz-size="32">32"</button>
+                <button type="button" class="amz-filter-btn" data-amz-size="40">40"</button>
+                <button type="button" class="amz-filter-btn" data-amz-size="43">43"</button>
+                <button type="button" class="amz-filter-btn" data-amz-size="50">50"</button>
+                <button type="button" class="amz-filter-btn" data-amz-size="55">55"</button>
+                <button type="button" class="amz-filter-btn" data-amz-size="65">65"</button>
+                <button type="button" class="amz-filter-btn" data-amz-size="75">75"</button>
+            </div>
+
+            <div class="amz-tv-grid" id="amz-tv-grid">
+                <article class="amz-tv-card" data-size="32">
+                    <div>
+                        <div class="amz-tv-badges"><span class="amz-badge-size">32" · Full HD</span><span class="amz-badge-info">QLED · Google TV</span></div>
+                        <h3>Smart TV TCL 32" QLED Full HD S5K WiFi Bluetooth (32S5K)</h3>
+                        <p class="amz-tv-desc">Painel QLED Full HD com Google TV — ótima opção compacta e acessível para quartos e escritórios.</p>
+                    </div>
+                    <div class="amz-tv-foot">
+                        <div><span class="amz-price">R$ 989,10</span><span class="amz-price-sub">à vista (Pix/boleto)</span></div>
+                        <a href="https://www.amazon.com.br/dp/B0FTGL2XBC/?tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" class="amz-btn">Ver na Amazon ↗</a>
+                    </div>
+                </article>
+
+                <article class="amz-tv-card" data-size="40">
+                    <div>
+                        <div class="amz-tv-badges"><span class="amz-badge-size">40" · Full HD</span><span class="amz-badge-info">HDR10 · DTS Virtual X</span></div>
+                        <h3>Hisense Smart TV FHD 40" 40A4NV HDR10 DTS Virtual X</h3>
+                        <p class="amz-tv-desc">Tamanho intermediário de 40" com HDR10 e áudio DTS Virtual X, ideal para quartos médios.</p>
+                    </div>
+                    <div class="amz-tv-foot">
+                        <div><span class="amz-price">R$ 1.469,53</span><span class="amz-price-sub">à vista (Pix/boleto)</span></div>
+                        <a href="https://www.amazon.com.br/dp/B0FNYPP9BW/?tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" class="amz-btn">Ver na Amazon ↗</a>
+                    </div>
+                </article>
+
+                <article class="amz-tv-card" data-size="43">
+                    <div>
+                        <div class="amz-tv-badges"><span class="amz-badge-size">43" · Full HD</span><span class="amz-badge-info">Roku TV · Econômica</span></div>
+                        <h3>TV AOC Smart 43" Roku TV Full HD (43S5155/78G)</h3>
+                        <p class="amz-tv-desc">Sistema Roku TV leve e direto ao ponto para quem busca 43 polegadas gastando pouco.</p>
+                    </div>
+                    <div class="amz-tv-foot">
+                        <div><span class="amz-price">R$ 1.291,05</span><span class="amz-price-sub">à vista (Pix/boleto)</span></div>
+                        <a href="https://www.amazon.com.br/dp/B0FQXRJMK3/?tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" class="amz-btn">Ver na Amazon ↗</a>
+                    </div>
+                </article>
+
+                <article class="amz-tv-card" data-size="43">
+                    <div>
+                        <div class="amz-tv-badges"><span class="amz-badge-size">43" · 4K UHD</span><span class="amz-badge-info">NanoCell AI · 2026</span></div>
+                        <h3>Smart TV LG NANO UHD AI 4K NU850 43" (2026)</h3>
+                        <p class="amz-tv-desc">Linha 2026 da LG com painel NanoCell 4K e recursos de IA — salto de nitidez e cor em 43".</p>
+                    </div>
+                    <div class="amz-tv-foot">
+                        <div><span class="amz-price">R$ 1.756,55</span><span class="amz-price-sub">à vista (Pix/boleto)</span></div>
+                        <a href="https://www.amazon.com.br/dp/B0H4HP8NZ4/?tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" class="amz-btn">Ver na Amazon ↗</a>
+                    </div>
+                </article>
+
+                <article class="amz-tv-card" data-size="50">
+                    <div>
+                        <div class="amz-tv-badges"><span class="amz-badge-size">50" · 4K UHD</span><span class="amz-badge-info">Crystal UHD 2025</span></div>
+                        <h3>Samsung Smart TV 50" Crystal UHD 4K U8600F (2025)</h3>
+                        <p class="amz-tv-desc">Uma das 50" 4K mais equilibradas da Samsung para salas médias abaixo de R$ 2.000.</p>
+                    </div>
+                    <div class="amz-tv-foot">
+                        <div><span class="amz-price">R$ 1.994,05</span><span class="amz-price-sub">à vista (Pix/boleto)</span></div>
+                        <a href="https://www.amazon.com.br/dp/B0F5X4LL89/?tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" class="amz-btn">Ver na Amazon ↗</a>
+                    </div>
+                </article>
+
+                <article class="amz-tv-card" data-size="55">
+                    <div>
+                        <div class="amz-tv-badges"><span class="amz-badge-size">55" · 4K UHD</span><span class="amz-badge-info">QNED · webOS</span></div>
+                        <h3>Smart TV 4K LG QNED73 55"</h3>
+                        <p class="amz-tv-desc">Painel QNED da LG com cores vivas e ótimo upscaling 4K para salas de estar padrão.</p>
+                    </div>
+                    <div class="amz-tv-foot">
+                        <div><span class="amz-price">R$ 2.754,05</span><span class="amz-price-sub">à vista (Pix/boleto)</span></div>
+                        <a href="https://www.amazon.com.br/dp/B0GL9BNY9W/?tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" class="amz-btn">Ver na Amazon ↗</a>
+                    </div>
+                </article>
+
+                <article class="amz-tv-card" data-size="55">
+                    <div>
+                        <div class="amz-tv-badges"><span class="amz-badge-size">55" · 4K UHD</span><span class="amz-badge-info amz-badge-combo">Combo c/ Soundbar</span></div>
+                        <h3>Philips Smart TV Ambilight 55" 4K (55PUG8100/78) + Soundbar TAB4000</h3>
+                        <p class="amz-tv-desc">Atenção: combo completo com Soundbar Philips TAB4000 inclusa + LEDs Ambilight atrás da tela.</p>
+                    </div>
+                    <div class="amz-tv-foot">
+                        <div><span class="amz-price">R$ 2.921,87</span><span class="amz-price-sub">combo TV + Soundbar</span></div>
+                        <a href="https://www.amazon.com.br/dp/B0H6W3NJXL/?tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" class="amz-btn">Ver na Amazon ↗</a>
+                    </div>
+                </article>
+
+                <article class="amz-tv-card" data-size="55">
+                    <div>
+                        <div class="amz-tv-badges"><span class="amz-badge-size">55" · 4K UHD</span><span class="amz-badge-info">QD-Mini LED · 144Hz</span></div>
+                        <h3>Smart TV TCL 55" QD-Mini LED 4K C6K 144Hz (55C6K)</h3>
+                        <p class="amz-tv-desc">Brilho forte com Mini LED e 144Hz nativos — destaque para filmes HDR, PS5 e Xbox Series X.</p>
+                    </div>
+                    <div class="amz-tv-foot">
+                        <div><span class="amz-price">R$ 3.768,65</span><span class="amz-price-sub">à vista no Pix</span></div>
+                        <a href="https://www.amazon.com.br/dp/B0F7JZMVKF/?tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" class="amz-btn">Ver na Amazon ↗</a>
+                    </div>
+                </article>
+
+                <article class="amz-tv-card" data-size="65">
+                    <div>
+                        <div class="amz-tv-badges"><span class="amz-badge-size">65" · 4K UHD</span><span class="amz-badge-info">Ambilight · Titan OS</span></div>
+                        <h3>Philips Smart TV Ambilight 65" 4K Titan OS (65PUG8100/78)</h3>
+                        <p class="amz-tv-desc">Tela gigante de 65" 4K com Ambilight por um dos menores preços da categoria para salas amplas.</p>
+                    </div>
+                    <div class="amz-tv-foot">
+                        <div><span class="amz-price">R$ 3.067,55</span><span class="amz-price-sub">à vista (Pix/boleto)</span></div>
+                        <a href="https://www.amazon.com.br/dp/B0FPBPDWZQ/?tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" class="amz-btn">Ver na Amazon ↗</a>
+                    </div>
+                </article>
+
+                <article class="amz-tv-card" data-size="75">
+                    <div>
+                        <div class="amz-tv-badges"><span class="amz-badge-size">75" · 4K UHD</span><span class="amz-badge-info">Cinema · webOS 25</span></div>
+                        <h3>Smart TV 4K LG 75UA85 75" webOS 25</h3>
+                        <p class="amz-tv-desc">Tela de cinema com 75 polegadas, upscaling 4K e webOS 25 para salas grandes acima de 3 metros.</p>
+                    </div>
+                    <div class="amz-tv-foot">
+                        <div><span class="amz-price">R$ 7.566,20</span><span class="amz-price-sub">conferido na Amazon</span></div>
+                        <a href="https://www.amazon.com.br/dp/B0F5WZC7XF/?tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" class="amz-btn">Ver na Amazon ↗</a>
+                    </div>
+                </article>
+            </div>
+
+            <p style="margin-top: 1.15rem; font-size: 0.8rem; color: #64748b; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 14px; line-height: 1.5;">
+                <strong>Aviso de publicidade (Associados Amazon):</strong> Os links acima contêm código de afiliado da Amazon Brasil. Comprando por eles, você apoia o Minha Decisão Certa sem pagar nada a mais. Preços e estoque conferidos em 11/12/2026; confirme sempre o valor atualizado na página da Amazon.
+            </p>
+
+            <script>
+                (function () {
+                    const btns = document.querySelectorAll('#amz-tv-filters .amz-filter-btn');
+                    const cards = document.querySelectorAll('#amz-tv-grid .amz-tv-card');
+                    btns.forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            btns.forEach(b => b.classList.remove('active'));
+                            btn.classList.add('active');
+                            const size = btn.dataset.amzSize;
+                            cards.forEach(card => {
+                                card.hidden = (size !== 'all' && card.dataset.size !== size);
+                            });
+                        });
+                    });
+                })();
+            </script>
+        </div>
+    </section>
+
     <!-- Guias Relacionados e FAQ (baseado nas principais dúvidas de busca) -->
     <section class="section reveal" id="faq-tvs" aria-labelledby="faq-tvs-titulo" style="padding-top: 10px;">
         <div class="container">
