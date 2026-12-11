@@ -601,23 +601,235 @@
         </div>
     </section>
 
-    <!-- Google Sandbox Tool Promo Banner -->
-    <section class="section reveal" style="padding-top: 10px; padding-bottom: 30px;">
+    <!-- Seleção Amazon de Bicicletas (Urbana, Aro 29 e Elétrica) + Atalho Calculadora -->
+    <section class="section reveal" id="ofertas-amazon-bicicletas" aria-labelledby="ofertas-amazon-bicicletas-titulo" style="padding-top: 10px; padding-bottom: 30px;">
         <div class="container">
-            <div style="background: linear-gradient(135deg, var(--bg-dark), var(--primary-light)); color: var(--text-white); padding: 40px; border-radius: var(--radius-md); position: relative; overflow: hidden; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px; box-shadow: var(--shadow-lg);">
-                <div style="position: absolute; top: -50%; right: -10%; width: 300px; height: 300px; background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%); pointer-events: none;"></div>
-                <div style="max-width: 650px; z-index: 1;">
-                    <span style="background: var(--accent); color: var(--text-white); font-size: 0.75rem; font-weight: 700; padding: 4px 12px; border-radius: var(--radius-full); text-transform: uppercase; letter-spacing: 0.05em; display: inline-block; margin-bottom: 12px;">NOVIDADE</span>
-                    <h3 style="font-size: 1.8rem; font-family: var(--font-heading); font-weight: 800; margin-bottom: 10px;">Tem um Site Novo e Não Consegue Visitas?</h3>
-                    <p style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.6;">Use nosso <strong>Planejador de Backlinks Interativo de 12 semanas</strong> para sair da "geladeira" do Google Sandbox e destravar suas visitas orgânicas rapidamente!</p>
+            <style>
+                .amz-bk-banner {
+                    background: linear-gradient(135deg, #0b1120 0%, #1e293b 100%);
+                    color: #f8fafc;
+                    border-radius: 16px;
+                    padding: 1.65rem 1.75rem;
+                    border: 1px solid rgba(242, 183, 5, 0.35);
+                    display: flex;
+                    flex-wrap: wrap;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 1.15rem;
+                    margin-bottom: 2rem;
+                }
+                .amz-bk-banner h2 { color: #ffffff; font-size: clamp(1.2rem, 2.5vw, 1.55rem); margin: 0 0 0.35rem; }
+                .amz-bk-banner p { color: #cbd5e1; margin: 0; font-size: 0.92rem; max-width: 640px; line-height: 1.55; }
+                .amz-bk-cta-calc {
+                    display: inline-flex; align-items: center; gap: 0.45rem;
+                    background: #f2b705; color: #0b1120; font-weight: 800; font-size: 0.92rem;
+                    padding: 0.85rem 1.35rem; border-radius: 10px; text-decoration: none; white-space: nowrap;
+                }
+                .amz-bk-cta-calc:hover { background: #ffd038; color: #0b1120; }
+                .amz-bk-filters { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.25rem; }
+                .amz-bk-fbtn {
+                    padding: 0.48rem 0.85rem; border-radius: 999px; border: 1.5px solid #cbd5e1;
+                    background: #ffffff; color: #334155; font-weight: 700; font-size: 0.84rem; cursor: pointer;
+                }
+                .amz-bk-fbtn.active { background: #1e40af; border-color: #1e40af; color: #ffffff; }
+                .amz-bk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.15rem; }
+                .amz-bk-card {
+                    background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 1.25rem;
+                    display: flex; flex-direction: column; justify-content: space-between; gap: 0.9rem;
+                    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+                }
+                .amz-bk-card[hidden] { display: none !important; }
+                .amz-bk-badges { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.55rem; }
+                .amz-bk-aro { background: #0f172a; color: #f2b705; font-weight: 800; font-size: 0.75rem; padding: 0.22rem 0.58rem; border-radius: 999px; }
+                .amz-bk-brake { background: #eff6ff; color: #1e40af; font-weight: 700; font-size: 0.74rem; padding: 0.22rem 0.56rem; border-radius: 999px; }
+                .amz-bk-brake.hydro { background: #dcfce7; color: #166534; }
+                .amz-bk-brake.ebike { background: #f3e8ff; color: #6b21a8; }
+                .amz-bk-card h3 { font-size: 1rem; font-weight: 800; color: #0f172a; line-height: 1.35; margin: 0 0 0.35rem; }
+                .amz-bk-desc { font-size: 0.84rem; color: #475569; line-height: 1.5; margin: 0; }
+                .amz-bk-warn { margin-top: 0.5rem; font-size: 0.77rem; font-weight: 700; color: #92400e; background: #fef3c7; border-radius: 6px; padding: 0.32rem 0.52rem; }
+                .amz-bk-foot { border-top: 1px solid #e2e8f0; padding-top: 0.85rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.65rem; }
+                .amz-bk-price { font-size: 1.22rem; font-weight: 800; color: #0f172a; display: block; }
+                .amz-bk-sub { font-size: 0.72rem; color: #64748b; display: block; }
+                .amz-bk-btn {
+                    display: inline-flex; align-items: center; background: #ea580c; color: #ffffff;
+                    font-weight: 800; font-size: 0.86rem; padding: 0.65rem 1.05rem; border-radius: 9px;
+                    text-decoration: none; white-space: nowrap;
+                }
+                .amz-bk-btn:hover { background: #c2410c; color: #ffffff; }
+            </style>
+
+            <div class="amz-bk-banner">
+                <div>
+                    <h2>🚴 Não sabe qual tamanho de quadro (15", 17", 19" ou 21") comprar?</h2>
+                    <p>Use nossa <strong>Calculadora de Tamanho de Bicicleta</strong>: informe sua altura e cavalo para descobrir o quadro certo, a altura do selim e o aro ideal para seu pedal.</p>
                 </div>
-                <div style="z-index: 1;">
-                    <a href="/categorias" class="card-cta-btn" style="background: var(--text-white); color: var(--primary); font-weight: 700; padding: 14px 28px; border-radius: var(--radius-sm); border: none; box-shadow: var(--shadow-md); display: inline-flex; align-items: center; gap: 8px; transition: var(--transition);">
-                        Acessar Planejador
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-                    </a>
+                <a href="/calculadora-bicicleta" class="amz-bk-cta-calc">Calcular Meu Quadro →</a>
+            </div>
+
+            <div class="section-header" style="margin-bottom: 1rem;">
+                <div>
+                    <h2 class="section-title" id="ofertas-amazon-bicicletas-titulo">10 Bicicletas na Amazon para Cidade, Passeio e Trilha</h2>
+                    <p class="section-subtitle">Seleção conferida em estoque em 11/12/2026 (R$ 830 até elétrica) — confira quadro e frete pelo CEP na loja</p>
                 </div>
             </div>
+
+            <div class="amz-bk-filters" id="amz-bk-filters" role="group" aria-label="Filtrar bicicletas da Amazon">
+                <button type="button" class="amz-bk-fbtn active" data-bk-filter="all">Todas (10)</button>
+                <button type="button" class="amz-bk-fbtn" data-bk-filter="aro26">Aro 26 · Passeio (2)</button>
+                <button type="button" class="amz-bk-fbtn" data-bk-filter="aro29">Aro 29 · MTB (7)</button>
+                <button type="button" class="amz-bk-fbtn" data-bk-filter="hydro">Freio Hidráulico (3)</button>
+                <button type="button" class="amz-bk-fbtn" data-bk-filter="ebike">Elétrica (1)</button>
+            </div>
+
+            <div class="amz-bk-grid" id="amz-bk-grid">
+                <article class="amz-bk-card" data-aro="aro26" data-hydro="no" data-ebike="no">
+                    <div>
+                        <div class="amz-bk-badges"><span class="amz-bk-aro">Aro 26 · Retrô</span><span class="amz-bk-brake">V-Brake</span></div>
+                        <h3>Bicicleta Ultra Bikes Summer Vintage Retrô Line Aro 26 (Marrom/Bege)</h3>
+                        <p class="amz-bk-desc">A mais barata da seleção — visual vintage charmoso para passeios tranquilos na cidade.</p>
+                        <div class="amz-bk-warn">⚠️ Apenas 4 unidades em estoque na conferência.</div>
+                    </div>
+                    <div class="amz-bk-foot">
+                        <div><span class="amz-bk-price">R$ 830,00</span><span class="amz-bk-sub">A mais barata · Passeio</span></div>
+                        <a href="https://www.amazon.com.br/dp/B07YCVJQV5/?tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" class="amz-bk-btn">Ver na Amazon ↗</a>
+                    </div>
+                </article>
+
+                <article class="amz-bk-card" data-aro="aro29" data-hydro="no" data-ebike="no">
+                    <div>
+                        <div class="amz-bk-badges"><span class="amz-bk-aro">Aro 29 · Alumínio</span><span class="amz-bk-brake">Disco Mecânico</span></div>
+                        <h3>Bicicleta Caloi Montana Aro 29, 21 Marchas Shimano, Alumínio 6061</h3>
+                        <p class="amz-bk-desc">Melhor custo-benefício: aro 29 em alumínio 6061, Shimano 21V e freio a disco abaixo de R$ 900.</p>
+                    </div>
+                    <div class="amz-bk-foot">
+                        <div><span class="amz-bk-price">R$ 899,90</span><span class="amz-bk-sub">Melhor custo-benefício</span></div>
+                        <a href="https://www.amazon.com.br/dp/B0DQR76LN6/?tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" class="amz-bk-btn">Ver na Amazon ↗</a>
+                    </div>
+                </article>
+
+                <article class="amz-bk-card" data-aro="aro26" data-hydro="no" data-ebike="no">
+                    <div>
+                        <div class="amz-bk-badges"><span class="amz-bk-aro">Aro 26 · Dupla Susp.</span><span class="amz-bk-brake">V-Brake</span></div>
+                        <h3>Bicicleta Colli GPS Aro 26 com Dupla Suspensão, 21 Marchas</h3>
+                        <p class="amz-bk-desc">Dupla suspensão e 21 marchas voltadas para conforto em passeios urbanos.</p>
+                        <div class="amz-bk-warn">⚠️ Atenção ao valor do frete para o seu CEP.</div>
+                    </div>
+                    <div class="amz-bk-foot">
+                        <div><span class="amz-bk-price">R$ 1.012,98</span><span class="amz-bk-sub">à vista no Pix</span></div>
+                        <a href="https://www.amazon.com.br/dp/B07BRBNGPD/?tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" class="amz-bk-btn">Ver na Amazon ↗</a>
+                    </div>
+                </article>
+
+                <article class="amz-bk-card" data-aro="aro29" data-hydro="no" data-ebike="no">
+                    <div>
+                        <div class="amz-bk-badges"><span class="amz-bk-aro">Aro 29 · 21V</span><span class="amz-bk-brake">Disco Mecânico</span></div>
+                        <h3>Bicicleta Colli Athena Aro 29, 21 Marchas, Suspensão Dianteira</h3>
+                        <p class="amz-bk-desc">Aro 29 de entrada com freios a disco e suspensão dianteira para cidade e lazer.</p>
+                        <div class="amz-bk-warn">⚠️ Apenas 2 unidades em estoque na conferência.</div>
+                    </div>
+                    <div class="amz-bk-foot">
+                        <div><span class="amz-bk-price">R$ 1.199,90</span><span class="amz-bk-sub">Aro 29 · 21 marchas</span></div>
+                        <a href="https://www.amazon.com.br/dp/B0DXHQWF3L/?tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" class="amz-bk-btn">Ver na Amazon ↗</a>
+                    </div>
+                </article>
+
+                <article class="amz-bk-card" data-aro="aro29" data-hydro="yes" data-ebike="no">
+                    <div>
+                        <div class="amz-bk-badges"><span class="amz-bk-aro">Aro 29 · Quadro 17"</span><span class="amz-bk-brake hydro">Freio Hidráulico</span></div>
+                        <h3>Bicicleta KSW Aro 29, 24 Velocidades, Freio Hidráulico (Preto/Laranja)</h3>
+                        <p class="amz-bk-desc">Excelente preço de entrada já entregando freio a disco hidráulico e 24 velocidades.</p>
+                    </div>
+                    <div class="amz-bk-foot">
+                        <div><span class="amz-bk-price">R$ 1.234,05</span><span class="amz-bk-sub">à vista no Pix · 24V</span></div>
+                        <a href="https://www.amazon.com.br/dp/B08QDQFQHW/?tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" class="amz-bk-btn">Ver na Amazon ↗</a>
+                    </div>
+                </article>
+
+                <article class="amz-bk-card" data-aro="aro29" data-hydro="yes" data-ebike="no">
+                    <div>
+                        <div class="amz-bk-badges"><span class="amz-bk-aro">Aro 29 · Shimano 24V</span><span class="amz-bk-brake hydro">Freio Hidráulico</span></div>
+                        <h3>Bicicleta Caloi Aspen Aro 29, 24 Marchas Shimano, Alumínio 6061</h3>
+                        <p class="amz-bk-desc">Destaque para cidade e trilha leve: freio hidráulico, Shimano 24V e quadro alumínio 6061.</p>
+                    </div>
+                    <div class="amz-bk-foot">
+                        <div><span class="amz-bk-price">R$ 1.399,90</span><span class="amz-bk-sub">Cidade e trilha leve</span></div>
+                        <a href="https://www.amazon.com.br/dp/B0GYZSMR2T/?tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" class="amz-bk-btn">Ver na Amazon ↗</a>
+                    </div>
+                </article>
+
+                <article class="amz-bk-card" data-aro="aro29" data-hydro="no" data-ebike="no">
+                    <div>
+                        <div class="amz-bk-badges"><span class="amz-bk-aro">Aro 29 · Tam. M</span><span class="amz-bk-brake">Disco Mecânico</span></div>
+                        <h3>Mountain Bike Caloi 29 Sport, 21 Marchas Shimano, Alumínio 6061 (M)</h3>
+                        <p class="amz-bk-desc">Caloi 29 Sport em alumínio 6061 tamanho M com câmbios Shimano 21V.</p>
+                    </div>
+                    <div class="amz-bk-foot">
+                        <div><span class="amz-bk-price">R$ 1.499,90</span><span class="amz-bk-sub">Tamanho M · Shimano</span></div>
+                        <a href="https://www.amazon.com.br/dp/B0GXL2QR76/?tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" class="amz-bk-btn">Ver na Amazon ↗</a>
+                    </div>
+                </article>
+
+                <article class="amz-bk-card" data-aro="aro29" data-hydro="yes" data-ebike="no">
+                    <div>
+                        <div class="amz-bk-badges"><span class="amz-bk-aro">Aro 29 · Tam. M</span><span class="amz-bk-brake hydro">Freio Hidráulico</span></div>
+                        <h3>Mountain Bike Caloi 29 Comp, 24 Marchas Shimano, Alumínio 6061 (M)</h3>
+                        <p class="amz-bk-desc">Acabamento superior na linha Caloi 29, com 24 marchas Shimano e freio a disco hidráulico.</p>
+                    </div>
+                    <div class="amz-bk-foot">
+                        <div><span class="amz-bk-price">R$ 2.090,00</span><span class="amz-bk-sub">Tamanho M · Hidráulico</span></div>
+                        <a href="https://www.amazon.com.br/dp/B0GXL57X18/?tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" class="amz-bk-btn">Ver na Amazon ↗</a>
+                    </div>
+                </article>
+
+                <article class="amz-bk-card" data-aro="aro29" data-hydro="no" data-ebike="no">
+                    <div>
+                        <div class="amz-bk-badges"><span class="amz-bk-aro">Aro 29 · Quadro 17"</span><span class="amz-bk-brake">Marca Premium</span></div>
+                        <h3>Bicicleta Oggi Hacker Sport 21V Aro 29 Grafite/Verde/Preto (17 · 2023)</h3>
+                        <p class="amz-bk-desc">Marca muito respeitada em trilhas no Brasil, com ótima geometria no quadro 17".</p>
+                        <div class="amz-bk-warn">⚠️ Apenas 1 unidade em estoque na conferência.</div>
+                    </div>
+                    <div class="amz-bk-foot">
+                        <div><span class="amz-bk-price">R$ 2.367,74</span><span class="amz-bk-sub">Oggi · Quadro 17"</span></div>
+                        <a href="https://www.amazon.com.br/dp/B0F7J3RDXZ/?tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" class="amz-bk-btn">Ver na Amazon ↗</a>
+                    </div>
+                </article>
+
+                <article class="amz-bk-card" data-aro="eletrica" data-hydro="no" data-ebike="yes">
+                    <div>
+                        <div class="amz-bk-badges"><span class="amz-bk-aro">Aro 700 · Tam. M</span><span class="amz-bk-brake ebike">⚡ Elétrica 250W</span></div>
+                        <h3>Bicicleta Elétrica Caloi E-Vibe Rush Aro 700, Bateria Removível 36V, Shimano 7V</h3>
+                        <p class="amz-bk-desc">Chegue ao trabalho sem suar: motor 250W assistido, bateria removível 36V e Shimano 7V.</p>
+                    </div>
+                    <div class="amz-bk-foot">
+                        <div><span class="amz-bk-price">R$ 4.274,90</span><span class="amz-bk-sub">à vista no Pix · Elétrica</span></div>
+                        <a href="https://www.amazon.com.br/dp/B0FSCJ1GLH/?tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" class="amz-bk-btn">Ver na Amazon ↗</a>
+                    </div>
+                </article>
+            </div>
+
+            <p style="margin-top: 1.15rem; font-size: 0.8rem; color: #64748b; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 14px; line-height: 1.5;">
+                <strong>Aviso de publicidade (Associados Amazon):</strong> Os links acima contêm código de afiliado da Amazon Brasil. Comprando por eles, você apoia o Minha Decisão Certa sem pagar nada a mais. Preços, estoque e frete foram conferidos em 11/12/2026; confirme sempre o tamanho do quadro e a montagem antes de finalizar.
+            </p>
+
+            <script>
+                (function () {
+                    const btns = document.querySelectorAll('#amz-bk-filters .amz-bk-fbtn');
+                    const cards = document.querySelectorAll('#amz-bk-grid .amz-bk-card');
+                    btns.forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            btns.forEach(b => b.classList.remove('active'));
+                            btn.classList.add('active');
+                            const f = btn.dataset.bkFilter;
+                            cards.forEach(card => {
+                                if (f === 'all') card.hidden = false;
+                                else if (f === 'hydro') card.hidden = card.dataset.hydro !== 'yes';
+                                else if (f === 'ebike') card.hidden = card.dataset.ebike !== 'yes';
+                                else card.hidden = card.dataset.aro !== f;
+                            });
+                        });
+                    });
+                })();
+            </script>
         </div>
     </section>
 
