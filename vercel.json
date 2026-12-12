@@ -32,6 +32,16 @@
   ],
   "redirects": [
     {
+      "source": "/review",
+      "destination": "/review-acer-aspire-5",
+      "permanent": true
+    },
+    {
+      "source": "/review.html",
+      "destination": "/review-acer-aspire-5",
+      "permanent": true
+    },
+    {
       "source": "/index_antigo.html",
       "destination": "/notebooks",
       "permanent": true
