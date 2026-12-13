@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de BTUs para Ar-Condicionado (m², Sol e Pessoas) | Minha Decisão Certa</title>
+  <meta name="description" content="Calcule os BTUs ideais do seu ar-condicionado Split ou Inverter pelo tamanho do quarto ou sala, incidência de sol, pessoas e eletrônicos — com estimativa de gasto na conta de luz.">
+  <meta name="google-site-verification" content="HD6C01fIjD6g9HzuyVJbt-RWDHEgVG-8IicQsOv3Idw" />
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://www.minhadecisaocerta.com.br/calculadora-btus-ar-condicionado">
+  <link rel="icon" type="image/png" href="/img/favicon.png">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.minhadecisaocerta.com.br/calculadora-btus-ar-condicionado">
+  <meta property="og:title" content="Calculadora de BTUs para Ar-Condicionado | Minha Decisão Certa">
+  <meta property="og:description" content="Informe os m², sol, pessoas e eletrônicos para descobrir quantos BTUs escolher (9.000 a 30.000) e ver os melhores modelos Inverter.">
+  <meta property="og:site_name" content="Minha Decisão Certa">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:image" content="https://www.minhadecisaocerta.com.br/img/capas/capa-ar-condicionado-verao.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Calculadora de BTUs para Ar-Condicionado | Minha Decisão Certa">
+  <meta name="twitter:description" content="Descubra os BTUs certos para seu quarto ou sala e estime o gasto mensal na conta de luz.">
+  <meta name="twitter:image" content="https://www.minhadecisaocerta.com.br/img/capas/capa-ar-condicionado-verao.jpg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- CSS Principal -->
+  <link rel="stylesheet" href="/css/style.css">
+
+  <!-- JSON-LD: WebApplication + FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Calculadora de BTUs para Ar-Condicionado — Minha Decisão Certa",
+        "url": "https://www.minhadecisaocerta.com.br/calculadora-btus-ar-condicionado",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "pt-BR",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" },
+        "description": "Calculadora gratuita que calcula os BTUs ideais para ar-condicionado Split ou Inverter considerando área em m², sol, número de pessoas, eletrônicos e estima o consumo na conta de luz."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Como calcular quantos BTUs preciso para meu quarto?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A regra padrão usa 600 BTUs por metro quadrado para ambientes sem sol forte da tarde, ou 800 BTUs por m² quando há incidência direta de sol à tarde. Depois, soma-se 600 BTUs (ou 800 BTUs com sol) para cada pessoa adicional além da primeira e 600 BTUs para cada eletrônico que gera calor, como TV ou computador."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Ar-condicionado de 9.000 BTUs atende até quantos metros quadrados?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Um modelo de 9.000 BTUs costuma atender bem ambientes de até 12 m² a 15 m² sem sol forte da tarde e com 1 a 2 pessoas. Se o quarto pega sol poente ou tem vários eletrônicos, vale subir para 12.000 BTUs."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Se o cálculo der 9.600 BTUs, devo comprar 9.000 ou 12.000 BTUs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sempre arredonde para cima: 12.000 BTUs. Um aparelho subdimensionado trabalha no máximo o tempo todo, demora para gelar, faz mais barulho e gasta mais energia elétrica."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Ar-condicionado Inverter realmente economiza energia?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sim. Em uso contínuo (como dormir 8 horas por noite ou trabalhar em home office), um Split Inverter moderno com gás R-32 e selo A do Inmetro pode economizar cerca de 30% a 50% de energia em relação a modelos convencionais liga/desliga."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    .btucalc-page {
+      font-family: 'Inter', sans-serif;
+      color: #0f172a;
+      background: #f8fafc;
+    }
+    .btucalc-page h1,
+    .btucalc-page h2,
+    .btucalc-page h3,
+    .btucalc-page h4 {
+      font-family: 'Archivo', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Hero */
+    .btucalc-hero {
+      background: radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.22) 0%, rgba(15, 23, 42, 0) 48%), linear-gradient(135deg, #0b1120 0%, #0f172a 55%, #1e3a5f 100%);
+      color: #f8fafc;
+      padding: 3.1rem 1.25rem 2.9rem;
+      border-bottom: 4px solid #38bdf8;
+    }
+    .btucalc-hero-inner { max-width: 1100px; margin: 0 auto; }
+    .btucalc-breadcrumb {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem;
+      font-size: 0.84rem; color: #94a3b8; margin-bottom: 1rem;
+    }
+    .btucalc-breadcrumb a { color: #cbd5e1; text-decoration: none; }
+    .btucalc-breadcrumb a:hover { color: #38bdf8; }
+    .btucalc-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #7dd3fc; font-weight: 700; font-size: 0.84rem;
+      padding: 0.38rem 0.9rem; border-radius: 999px; margin-bottom: 1.05rem;
+    }
+    .btucalc-hero h1 {
+      font-size: clamp(1.85rem, 4.2vw, 2.95rem); font-weight: 800; line-height: 1.14;
+      color: #ffffff; margin: 0 0 0.9rem; max-width: 860px;
+    }
+    .btucalc-hero-lead {
+      font-size: 1.05rem; line-height: 1.62; color: #cbd5e1; max-width: 760px; margin: 0;
+    }
+
+    /* Main section */
+    .btucalc-section { max-width: 1120px; margin: 0 auto; padding: 2.5rem 1.25rem; }
+    .calc-grid {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: 1.5rem; align-items: start;
+    }
+    @media (max-width: 920px) { .calc-grid { grid-template-columns: minmax(0, 1fr); } }
+    .calc-card {
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px;
+      padding: 1.65rem; box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
+    }
+    @media (max-width: 480px) { .calc-card { padding: 1.25rem; } }
+    .calc-card-title { font-size: 1.25rem; font-weight: 800; color: #0f172a; margin: 0 0 0.35rem; }
+    .calc-card-sub { font-size: 0.9rem; color: #475569; margin: 0 0 1.35rem; line-height: 1.5; }
+
+    /* Slider destaque */
+    .area-box {
+      background: #f0f9ff; border: 1.5px solid #bae6fd; border-radius: 14px;
+      padding: 1.1rem 1.2rem; margin-bottom: 1.2rem;
+    }
+    .area-head {
+      display: flex; justify-content: space-between; align-items: baseline;
+      gap: 0.75rem; margin-bottom: 0.6rem;
+    }
+    .area-head label { font-weight: 800; font-size: 0.95rem; color: #0f172a; }
+    .area-value-pill {
+      font-family: 'Archivo', sans-serif; font-size: 1.45rem; font-weight: 800; color: #0369a1;
+    }
+    .area-slider { width: 100%; accent-color: #0284c7; height: 8px; cursor: pointer; }
+    .area-marks {
+      display: flex; justify-content: space-between; font-size: 0.76rem;
+      color: #64748b; margin-top: 0.35rem; font-weight: 600;
+    }
+    .dim-helper {
+      margin-top: 0.9rem; padding-top: 0.85rem; border-top: 1px dashed #7dd3fc;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;
+    }
+    .dim-helper label { font-size: 0.78rem; font-weight: 700; color: #334155; display: block; margin-bottom: 0.25rem; }
+    .dim-helper input {
+      width: 100%; padding: 0.5rem 0.65rem; border: 1px solid #cbd5e1;
+      border-radius: 8px; font-size: 0.92rem; background: #ffffff;
+    }
+
+    /* Fields */
+    .field-group { margin-bottom: 1.15rem; }
+    .field-group > label {
+      display: block; font-weight: 700; font-size: 0.88rem; color: #0f172a; margin-bottom: 0.45rem;
+    }
+    .toggle-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; }
+    @media (max-width: 480px) { .toggle-row { grid-template-columns: 1fr; } }
+    .toggle-btn {
+      padding: 0.75rem 0.85rem; border: 1.5px solid #cbd5e1; border-radius: 10px;
+      background: #ffffff; color: #334155; font-weight: 700; font-size: 0.86rem;
+      cursor: pointer; text-align: left; transition: all 0.15s ease;
+    }
+    .toggle-btn small { display: block; font-weight: 500; font-size: 0.77rem; color: #64748b; margin-top: 2px; }
+    .toggle-btn.active {
+      border-color: #0284c7; background: #e0f2fe; color: #0c4a6e;
+    }
+    .toggle-btn.active small { color: #0369a1; }
+
+    .stepper-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+    @media (max-width: 480px) { .stepper-grid { grid-template-columns: 1fr; } }
+    .stepper-box {
+      display: flex; align-items: center; justify-content: space-between;
+      border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 0.4rem 0.5rem; background: #ffffff;
+    }
+    .stepper-btn {
+      width: 34px; height: 34px; border: none; border-radius: 8px;
+      background: #f1f5f9; color: #0f172a; font-size: 1.15rem; font-weight: 800; cursor: pointer;
+    }
+    .stepper-btn:hover { background: #e2e8f0; }
+    .stepper-val { font-family: 'Archivo', sans-serif; font-size: 1.15rem; font-weight: 800; color: #0f172a; }
+
+    .check-option {
+      display: flex; align-items: flex-start; gap: 0.6rem;
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
+      padding: 0.75rem 0.9rem; cursor: pointer; font-size: 0.88rem; color: #334155;
+    }
+    .check-option input { margin-top: 3px; accent-color: #0284c7; width: 16px; height: 16px; }
+
+    .energy-inputs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem;
+      margin-top: 0.5rem;
+    }
+    .energy-inputs input {
+      width: 100%; padding: 0.6rem 0.75rem; border: 1.5px solid #cbd5e1;
+      border-radius: 10px; font-size: 0.94rem; font-weight: 600;
+    }
+
+    /* Result panel */
+    .result-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%);
+      color: #ffffff; border-radius: 14px; padding: 1.5rem; text-align: center; margin-bottom: 1.25rem;
+    }
+    .result-label {
+      font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em;
+      color: #bae6fd; font-weight: 700; margin-bottom: 0.35rem;
+    }
+    .result-btus {
+      font-family: 'Archivo', sans-serif; font-size: clamp(2.1rem, 5vw, 2.85rem);
+      font-weight: 800; color: #ffffff; line-height: 1.1; margin: 0;
+    }
+    .result-sub { font-size: 0.9rem; color: #e0f2fe; margin-top: 0.45rem; }
+
+    .breakdown-list {
+      list-style: none; padding: 0; margin: 0 0 1.25rem;
+      display: grid; gap: 0.45rem; font-size: 0.89rem; color: #334155;
+    }
+    .breakdown-list li {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.5rem 0.75rem; background: #f8fafc; border-radius: 8px; border: 1px solid #e2e8f0;
+    }
+
+    .tip-alert {
+      background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid #f59e0b;
+      border-radius: 10px; padding: 0.9rem 1rem; font-size: 0.88rem; color: #78350f;
+      line-height: 1.55; margin-bottom: 1.25rem;
+    }
+
+    .energy-box {
+      background: #ecfdf5; border: 1.5px solid #a7f3d0; border-radius: 14px;
+      padding: 1.15rem; margin-bottom: 1.25rem;
+    }
+    .energy-box h3 { margin: 0 0 0.7rem; font-size: 1rem; color: #065f46; }
+    .energy-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .energy-pill {
+      background: #ffffff; border: 1px solid #d1fae5; border-radius: 10px; padding: 0.75rem; text-align: center;
+    }
+    .energy-pill small { display: block; font-size: 0.76rem; color: #475569; font-weight: 600; }
+    .energy-pill strong { font-family: 'Archivo', sans-serif; font-size: 1.2rem; color: #0f172a; }
+    .energy-pill.inverter strong { color: #047857; }
+    .energy-saving {
+      margin: 0.75rem 0 0; font-size: 0.84rem; color: #065f46; font-weight: 600; text-align: center;
+    }
+
+    .cta-stack { display: grid; gap: 0.7rem; }
+    .btn-primary-mdc {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      background: #f2b705; color: #0b1120; font-weight: 800; font-size: 0.95rem;
+      padding: 0.9rem 1.2rem; border-radius: 10px; text-decoration: none; border: none; cursor: pointer;
+    }
+    .btn-primary-mdc:hover { background: #ffd038; }
+    .btn-secondary-mdc {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      background: #0f172a; color: #ffffff; font-weight: 700; font-size: 0.92rem;
+      padding: 0.85rem 1.2rem; border-radius: 10px; text-decoration: none; border: none; cursor: pointer;
+    }
+    .btn-secondary-mdc:hover { background: #1e40af; }
+    .btn-outline-mdc {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      background: #ffffff; color: #0f172a; font-weight: 700; font-size: 0.88rem;
+      padding: 0.75rem 1rem; border-radius: 10px; border: 1.5px solid #cbd5e1; cursor: pointer;
+    }
+    .btn-outline-mdc:hover { border-color: #0284c7; color: #0369a1; }
+
+    /* Content below */
+    .ref-table-wrap { overflow-x: auto; border-radius: 14px; border: 1px solid #e2e8f0; background: #ffffff; margin-top: 1.2rem; }
+    .ref-table { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
+    .ref-table th { background: #0f172a; color: #ffffff; text-align: left; padding: 0.85rem 1rem; }
+    .ref-table td { padding: 0.85rem 1rem; border-bottom: 1px solid #e2e8f0; }
+    .ref-table tr:last-child td { border-bottom: none; }
+
+    .related-reviews-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; margin-top: 1.2rem;
+    }
+    @media (max-width: 820px) { .related-reviews-grid { grid-template-columns: 1fr; } }
+    .related-review-card {
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 1.35rem;
+      display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+    }
+    .related-review-card h3 { margin: 0 0 0.5rem; font-size: 1.08rem; color: #0f172a; }
+    .related-review-card p { font-size: 0.9rem; color: #475569; margin: 0 0 1rem; line-height: 1.55; }
+    .related-review-card a { font-weight: 700; color: #1e40af; text-decoration: none; font-size: 0.92rem; }
+    .related-review-card a:hover { text-decoration: underline; }
+
+    .faq-grid { display: grid; gap: 0.9rem; margin-top: 1.2rem; }
+    .faq-box {
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.15rem 1.35rem;
+    }
+    .faq-box h3 { margin: 0 0 0.4rem; font-size: 1.02rem; }
+    .faq-box p { margin: 0; font-size: 0.93rem; color: #475569; line-height: 1.6; }
+  </style>
+</head>
+<body class="btucalc-page">
+
+  <div class="top-bar" id="top-announcement-bar">
+    Guias e comparativos imparciais. Podemos receber comissão por links, sem custo extra e sem alterar nossas recomendações. <a href="/divulgacao-afiliados" style="color: inherit; text-decoration: underline; font-weight: 700; margin-left: 6px;">✓ Transparência</a>
+  </div>
+
+  <header id="main-header">
+    <div class="container nav-container">
+      <a href="/" class="logo" id="logo-anchor">
+        <img width="32" height="32" src="/img/favicon.png" alt="Logo Minha Decisão Certa" style="width: 32px; height: 32px; object-fit: contain;">
+        <span>Minha<span class="logo-highlight">Decisão</span>Certa</span>
+      </a>
+      <div class="search-container" id="nav-search-bar">
+        <form class="search-input-wrapper" onsubmit="return false;">
+          <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input type="text" class="search-input-field" placeholder="Pesquisar produtos" id="search-input-main" aria-label="Pesquisar produtos">
+          <button class="search-btn search-trigger-btn" type="submit" id="search-button-main">Buscar</button>
+        </form>
+      </div>
+      <div style="display: flex; gap: 16px; align-items: center;" class="header-quick-links">
+        <a href="/ferramentas" style="font-family: var(--font-heading); font-weight: 700; font-size: 0.9rem; color: #1e40af;">🧮 Ferramentas</a>
+        <a href="/comparador" style="font-family: var(--font-heading); font-weight: 700; font-size: 0.9rem; color: #d97706;">⚖️ Comparador</a>
+        <a href="/blog" style="font-family: var(--font-heading); font-weight: 600; font-size: 0.9rem; color: var(--text-main);">Blog</a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="category-nav-bar" id="category-navigation" aria-label="Categorias e ferramentas">
+    <div class="category-nav-links">
+      <a href="/" class="category-link">Início</a>
+      <a href="/ferramentas" class="category-link active" style="color: #1e40af; font-weight: 700;">🧮 Ferramentas</a>
+      <a href="/comparador" class="category-link" style="color: #d97706; font-weight: 700;">⚖️ Comparador</a>
+      <a href="/notebooks" class="category-link">Notebooks</a>
+      <a href="/celulares" class="category-link">Smartphones</a>
+      <a href="/tvs" class="category-link">Smart TVs</a>
+      <a href="/airfryers" class="category-link">Air Fryers</a>
+      <a href="/geladeiras" class="category-link">Geladeiras</a>
+      <a href="/maquinas-de-lavar" class="category-link">Máquinas de Lavar</a>
+      <a href="/achadinhos" class="category-link">Achadinhos</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="btucalc-hero">
+    <div class="btucalc-hero-inner">
+      <nav class="btucalc-breadcrumb" aria-label="Navegação estrutural">
+        <a href="/">Início</a> <span>›</span>
+        <a href="/ferramentas">Ferramentas</a> <span>›</span>
+        <span>Calculadora de BTUs</span>
+      </nav>
+      <div class="btucalc-badge">❄️ Ferramenta Gratuita · Split &amp; Inverter</div>
+      <h1>Calculadora de BTUs para Ar-Condicionado</h1>
+      <p class="btucalc-hero-lead">Informe o tamanho do quarto ou sala, se bate sol à tarde, quantas pessoas ficam no ambiente e os eletrônicos ligados — descubra na hora a potência exata em BTUs e quanto gasta na conta de luz.</p>
+    </div>
+  </section>
+
+  <!-- Calculadora -->
+  <main class="btucalc-section">
+    <div class="calc-grid">
+      <!-- Entrada -->
+      <section class="calc-card" aria-label="Dados do ambiente">
+        <h2 class="calc-card-title">1. Informe os dados do ambiente</h2>
+        <p class="calc-card-sub">O cálculo atualiza automaticamente conforme você ajusta os campos abaixo.</p>
+
+        <div class="area-box">
+          <div class="area-head">
+            <label for="area-slider">Área do ambiente (m²)</label>
+            <span class="area-value-pill" id="area-display">15 m²</span>
+          </div>
+          <input type="range" id="area-slider" class="area-slider" min="6" max="60" step="1" value="15">
+          <div class="area-marks">
+            <span>6 m²</span>
+            <span>15 m²</span>
+            <span>30 m²</span>
+            <span>45 m²</span>
+            <span>60 m²</span>
+          </div>
+          <div class="dim-helper">
+            <div>
+              <label for="largura-input">Ou informe largura (m)</label>
+              <input type="number" id="largura-input" min="1" max="20" step="0.1" placeholder="Ex.: 3,5">
+            </div>
+            <div>
+              <label for="comprimento-input">Comprimento (m)</label>
+              <input type="number" id="comprimento-input" min="1" max="20" step="0.1" placeholder="Ex.: 4,2">
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Incidência de sol no ambiente</label>
+          <div class="toggle-row">
+            <button type="button" class="toggle-btn active" id="sol-baixo" data-sol="600">
+              🌤️ Sol só de manhã / sombra
+              <small>Base: 600 BTUs por m²</small>
+            </button>
+            <button type="button" class="toggle-btn" id="sol-forte" data-sol="800">
+              ☀️ Sol forte à tarde (poente)
+              <small>Base: 800 BTUs por m²</small>
+            </button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <div class="stepper-grid">
+            <div>
+              <label style="display:block;font-weight:700;font-size:0.86rem;margin-bottom:0.4rem;">Pessoas no local</label>
+              <div class="stepper-box">
+                <button type="button" class="stepper-btn" id="pessoas-menos" aria-label="Diminuir pessoas">−</button>
+                <span class="stepper-val" id="pessoas-val">2</span>
+                <button type="button" class="stepper-btn" id="pessoas-mais" aria-label="Aumentar pessoas">+</button>
+              </div>
+              <small style="display:block;font-size:0.75rem;color:#64748b;margin-top:4px;">1ª pessoa inclusa na base</small>
+            </div>
+            <div>
+              <label style="display:block;font-weight:700;font-size:0.86rem;margin-bottom:0.4rem;">Eletrônicos (TV, PC...)</label>
+              <div class="stepper-box">
+                <button type="button" class="stepper-btn" id="eletronicos-menos" aria-label="Diminuir eletrônicos">−</button>
+                <span class="stepper-val" id="eletronicos-val">1</span>
+                <button type="button" class="stepper-btn" id="eletronicos-mais" aria-label="Aumentar eletrônicos">+</button>
+              </div>
+              <small style="display:block;font-size:0.75rem;color:#64748b;margin-top:4px;">+600 BTUs por aparelho</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="check-option">
+            <input type="checkbox" id="calor-extra">
+            <span><strong>Ambiente muito quente</strong> (último andar sob telhado sem forro térmico, cozinha integrada ou janelas grandes sem blecaute) — adiciona <strong>+10%</strong> de folga.</span>
+          </label>
+        </div>
+
+        <div class="field-group" style="margin-bottom: 0;">
+          <label>Simulação de conta de luz (opcional)</label>
+          <div class="energy-inputs">
+            <div>
+              <label for="horas-dia" style="font-size:0.78rem;color:#475569;font-weight:600;display:block;margin-bottom:4px;">Horas ligado por dia</label>
+              <input type="number" id="horas-dia" min="1" max="24" step="1" value="8">
+            </div>
+            <div>
+              <label for="tarifa-kwh" style="font-size:0.78rem;color:#475569;font-weight:600;display:block;margin-bottom:4px;">Tarifa de energia (R$/kWh)</label>
+              <input type="number" id="tarifa-kwh" min="0.30" max="2.50" step="0.05" value="0.95">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Resultado -->
+      <section class="calc-card" aria-label="Resultado do cálculo">
+        <h2 class="calc-card-title">2. Potência ideal recomendada</h2>
+        <p class="calc-card-sub">Capacidade comercial indicada para gelar rápido sem forçar o compressor.</p>
+
+        <div class="result-hero">
+          <div class="result-label">Ar-condicionado recomendado</div>
+          <p class="result-btus" id="resultado-comercial">12.000 BTUs</p>
+          <div class="result-sub" id="resultado-exato">Carga térmica estimada: 10.200 BTUs</div>
+        </div>
+
+        <ul class="breakdown-list" id="breakdown-list">
+          <li><span>Base da área (15 m² × 600)</span><strong>9.000 BTUs</strong></li>
+          <li><span>Pessoas adicionais (+1)</span><strong>+600 BTUs</strong></li>
+          <li><span>Eletrônicos (1 aparelho)</span><strong>+600 BTUs</strong></li>
+        </ul>
+
+        <div class="tip-alert" id="resultado-dica">
+          <strong>Dica prática:</strong> como seu cálculo ficou em 10.200 BTUs, escolha <strong>12.000 BTUs</strong>. Antes de comprar, confira se o ponto de instalação é <strong>220V</strong> (padrão da maioria dos Splits Inverter).
+        </div>
+
+        <div class="energy-box">
+          <h3>⚡ Estimativa mensal na conta de luz (<span id="energy-hours-label">8h/dia</span>)</h3>
+          <div class="energy-compare">
+            <div class="energy-pill inverter">
+              <small>Split Inverter (Selo A)</small>
+              <strong id="custo-inverter">R$ 134/mês</strong>
+            </div>
+            <div class="energy-pill">
+              <small>Split Convencional</small>
+              <strong id="custo-convencional">R$ 215/mês</strong>
+            </div>
+          </div>
+          <p class="energy-saving" id="economia-anual">Economia estimada com Inverter: ~R$ 972/ano</p>
+        </div>
+
+        <div class="cta-stack">
+          <a href="/artigo-melhor-ar-condicionado-inverter" class="btn-primary-mdc">
+            Ver melhores Ar-Condicionados Inverter 2026 →
+          </a>
+          <a href="/artigo-lg-dual-inverter-voice-vs-samsung-windfree" class="btn-secondary-mdc">
+            Comparativo: LG Dual Inverter vs Samsung WindFree →
+          </a>
+          <button type="button" class="btn-outline-mdc" id="copiar-resumo-btn">
+            📋 Copiar resultado para WhatsApp
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Tabela de referência -->
+    <section style="margin-top: 3rem;">
+      <h2 style="font-size: 1.55rem; font-weight: 800; margin: 0 0 0.5rem;">Tabela rápida de BTUs por m²</h2>
+      <p style="color: #475569; margin: 0;">Referência prática considerando 2 pessoas e 1 eletrônico no ambiente:</p>
+      <div class="ref-table-wrap">
+        <table class="ref-table">
+          <thead>
+            <tr>
+              <th>Tamanho do ambiente</th>
+              <th>Sem sol forte (manhã/sombra)</th>
+              <th>Com sol forte à tarde (poente)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Até 12 m² (quarto pequeno / escritório)</td><td><strong>9.000 BTUs</strong></td><td><strong>12.000 BTUs</strong></td></tr>
+            <tr><td>De 13 a 16 m² (quarto de casal padrão)</td><td><strong>12.000 BTUs</strong></td><td><strong>12.000 a 18.000 BTUs</strong></td></tr>
+            <tr><td>De 17 a 25 m² (sala média / suíte grande)</td><td><strong>18.000 BTUs</strong></td><td><strong>18.000 a 24.000 BTUs</strong></td></tr>
+            <tr><td>De 26 a 35 m² (sala ampla integrada)</td><td><strong>24.000 BTUs</strong></td><td><strong>24.000 a 30.000 BTUs</strong></td></tr>
+            <tr><td>De 36 a 48 m² (salão / ambiente comercial)</td><td><strong>30.000 BTUs</strong></td><td><strong>30.000 BTUs ou 2 aparelhos</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Reviews relacionados -->
+    <section style="margin-top: 3rem;">
+      <h2 style="font-size: 1.55rem; font-weight: 800; margin: 0 0 0.5rem;">Próximo passo: escolha o modelo certo</h2>
+      <p style="color: #475569; margin: 0;">Agora que você já sabe a potência em BTUs, compare os aparelhos que realmente valem a pena em 2026:</p>
+      <div class="related-reviews-grid">
+        <article class="related-review-card">
+          <div>
+            <h3>Melhor Ar-Condicionado Inverter 2026</h3>
+            <p>Comparativo direto entre Midea AI Ecomaster, LG Dual Inverter Voice, Samsung WindFree e Daikin (todos com gás R-32 e Selo A).</p>
+          </div>
+          <a href="/artigo-melhor-ar-condicionado-inverter">Ler comparativo completo →</a>
+        </article>
+        <article class="related-review-card">
+          <div>
+            <h3>LG Dual Inverter vs Samsung WindFree</h3>
+            <p>Duelo entre os dois modelos mais buscados do Brasil: ruído, modo sem vento, app e qual compensa mais no preço.</p>
+          </div>
+          <a href="/artigo-lg-dual-inverter-voice-vs-samsung-windfree">Ver duelo completo →</a>
+        </article>
+        <article class="related-review-card">
+          <div>
+            <h3>Climatizador ou Ventilador Silencioso?</h3>
+            <p>Não pode furar parede ou quer gastar menos na conta de luz? Veja quando um climatizador ou ventilador resolve.</p>
+          </div>
+          <a href="/artigo-climatizador-ou-ventilador-silencioso">Ver guia alternativo →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section style="margin-top: 3rem;">
+      <h2 style="font-size: 1.55rem; font-weight: 800; margin: 0 0 0.5rem;">Perguntas frequentes sobre BTUs</h2>
+      <div class="faq-grid">
+        <div class="faq-box">
+          <h3>Como calcular quantos BTUs preciso para meu quarto?</h3>
+          <p>Multiplique a área em m² por 600 BTUs (sem sol forte à tarde) ou 800 BTUs (com sol poente). Depois some 600 BTUs (ou 800 com sol) para cada pessoa além da primeira e 600 BTUs para cada eletrônico que gera calor.</p>
+        </div>
+        <div class="faq-box">
+          <h3>Se o cálculo der 9.600 BTUs, devo comprar 9.000 ou 12.000 BTUs?</h3>
+          <p>Sempre escolha o modelo imediatamente acima (12.000 BTUs). Um aparelho fraco demais para o cômodo trabalha no limite, gasta mais energia e tem menor vida útil.</p>
+        </div>
+        <div class="faq-box">
+          <h3>Ar-condicionado Inverter realmente economiza na conta de luz?</h3>
+          <p>Sim. Como o compressor Inverter ajusta a velocidade em vez de ficar ligando e desligando no pico, a economia costuma variar entre 30% e 50% em uso diário contínuo, especialmente nos modelos com gás R-32 e selo A do Inmetro.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Padrão do Site -->
+  <footer id="footer-section">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2026 Minha Decisão Certa — por Rosangela Santa Rosa. Todos os direitos reservados.</p>
+        <div class="footer-legal-links">
+          <a href="/ferramentas">Ferramentas</a>
+          <a href="/divulgacao-afiliados">Afiliados</a>
+          <a href="/privacidade">Privacidade</a>
+          <a href="/termos">Termos</a>
+          <a href="/contato">Contato</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const areaSlider = document.getElementById('area-slider');
+      const areaDisplay = document.getElementById('area-display');
+      const larguraInput = document.getElementById('largura-input');
+      const comprimentoInput = document.getElementById('comprimento-input');
+      const solBtns = document.querySelectorAll('[data-sol]');
+      const pessoasValEl = document.getElementById('pessoas-val');
+      const eletronicosValEl = document.getElementById('eletronicos-val');
+      const calorExtraEl = document.getElementById('calor-extra');
+      const horasDiaEl = document.getElementById('horas-dia');
+      const tarifaKwhEl = document.getElementById('tarifa-kwh');
+
+      const resultadoComercialEl = document.getElementById('resultado-comercial');
+      const resultadoExatoEl = document.getElementById('resultado-exato');
+      const breakdownListEl = document.getElementById('breakdown-list');
+      const resultadoDicaEl = document.getElementById('resultado-dica');
+      const energyHoursLabel = document.getElementById('energy-hours-label');
+      const custoInverterEl = document.getElementById('custo-inverter');
+      const custoConvencionalEl = document.getElementById('custo-convencional');
+      const economiaAnualEl = document.getElementById('economia-anual');
+      const copiarBtn = document.getElementById('copiar-resumo-btn');
+
+      let state = {
+        area: 15,
+        btuPorM2: 600,
+        pessoas: 2,
+        eletronicos: 1,
+        calorExtra: false,
+        horasDia: 8,
+        tarifa: 0.95
+      };
+
+      const CAPACIDADES = [
+        { btus: 9000, label: '9.000 BTUs', kwhHoraInv: 0.42, kwhHoraConv: 0.70 },
+        { btus: 12000, label: '12.000 BTUs', kwhHoraInv: 0.56, kwhHoraConv: 0.92 },
+        { btus: 18000, label: '18.000 BTUs', kwhHoraInv: 0.84, kwhHoraConv: 1.38 },
+        { btus: 24000, label: '24.000 BTUs', kwhHoraInv: 1.12, kwhHoraConv: 1.85 },
+        { btus: 30000, label: '30.000 BTUs', kwhHoraInv: 1.40, kwhHoraConv: 2.30 }
+      ];
+
+      function fmtNum(n) {
+        return Math.round(n).toLocaleString('pt-BR');
+      }
+
+      function fmtBRL(n) {
+        return n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+      }
+
+      function calcular() {
+        const baseArea = state.area * state.btuPorM2;
+        const pessoasExtras = Math.max(0, state.pessoas - 1);
+        const btuPessoas = pessoasExtras * state.btuPorM2;
+        const btuEletronicos = state.eletronicos * 600;
+        const subtotal = baseArea + btuPessoas + btuEletronicos;
+        const extra = state.calorExtra ? subtotal * 0.10 : 0;
+        const totalBtus = Math.round(subtotal + extra);
+
+        let escolhido = CAPACIDADES.find(c => c.btus >= totalBtus);
+        let textoComercial = '';
+        let kwhInv = 1.65;
+        let kwhConv = 2.65;
+
+        if (escolhido) {
+          textoComercial = escolhido.label;
+          kwhInv = escolhido.kwhHoraInv;
+          kwhConv = escolhido.kwhHoraConv;
+        } else {
+          textoComercial = '30.000+ BTUs (ou 2 aparelhos)';
+        }
+
+        areaDisplay.textContent = state.area + ' m²';
+        resultadoComercialEl.textContent = textoComercial;
+        resultadoExatoEl.textContent = 'Carga térmica estimada: ' + fmtNum(totalBtus) + ' BTUs';
+
+        let itemsHtml = `
+          <li><span>Área (${state.area} m² × ${state.btuPorM2} BTUs)</span><strong>${fmtNum(baseArea)} BTUs</strong></li>
+          <li><span>Pessoas adicionais (+${pessoasExtras})</span><strong>+${fmtNum(btuPessoas)} BTUs</strong></li>
+          <li><span>Eletrônicos (${state.eletronicos} ${state.eletronicos === 1 ? 'aparelho' : 'aparelhos'})</span><strong>+${fmtNum(btuEletronicos)} BTUs</strong></li>
+        `;
+        if (state.calorExtra) {
+          itemsHtml += `<li><span>Folga para calor extra (+10%)</span><strong>+${fmtNum(extra)} BTUs</strong></li>`;
+        }
+        breakdownListEl.innerHTML = itemsHtml;
+
+        if (!escolhido) {
+          resultadoDicaEl.innerHTML = `<strong>Ambiente amplo (${fmtNum(totalBtus)} BTUs):</strong> acima de 30.000 BTUs, muitas vezes vale mais a pena instalar <strong>dois Splits Inverter</strong> (por exemplo, dois de 18.000 BTUs) para distribuir melhor o ar frio e economizar energia.`;
+        } else {
+          resultadoDicaEl.innerHTML = `<strong>Dica prática:</strong> como a carga estimada ficou em <strong>${fmtNum(totalBtus)} BTUs</strong>, o ideal é escolher um modelo de <strong>${escolhido.label}</strong> (Inverter com gás R-32 e Selo A). Confira se o ponto elétrico do local é <strong>220V</strong>.`;
+        }
+
+        const horas = Math.min(24, Math.max(1, state.horasDia || 8));
+        const tarifa = Math.min(3, Math.max(0.2, state.tarifa || 0.95));
+        const mensalInv = kwhInv * horas * 30 * tarifa;
+        const mensalConv = kwhConv * horas * 30 * tarifa;
+        const economiaAno = Math.max(0, (mensalConv - mensalInv) * 12);
+
+        energyHoursLabel.textContent = horas + 'h/dia';
+        custoInverterEl.textContent = fmtBRL(mensalInv) + '/mês';
+        custoConvencionalEl.textContent = fmtBRL(mensalConv) + '/mês';
+        economiaAnualEl.textContent = 'Economia estimada com Inverter: ~' + fmtBRL(economiaAno) + '/ano';
+
+        state.lastSummary = `Calculadora de BTUs (Minha Decisão Certa): ambiente de ${state.area} m², ${state.btuPorM2 === 800 ? 'sol forte à tarde' : 'sombra/sol manhã'}, ${state.pessoas} pessoa(s) e ${state.eletronicos} eletrônico(s) -> Carga estimada: ${fmtNum(totalBtus)} BTUs | Recomendado: ${textoComercial}. Gasto estimado (${horas}h/dia): ${fmtBRL(mensalInv)}/mês no Inverter. Calcule em https://www.minhadecisaocerta.com.br/calculadora-btus-ar-condicionado`;
+      }
+
+      areaSlider.addEventListener('input', function () {
+        state.area = parseInt(this.value, 10) || 15;
+        larguraInput.value = '';
+        comprimentoInput.value = '';
+        calcular();
+      });
+
+      function atualizarPorDimensoes() {
+        const l = parseFloat(larguraInput.value);
+        const c = parseFloat(comprimentoInput.value);
+        if (l > 0 && c > 0) {
+          const areaCalc = Math.max(6, Math.min(60, Math.round(l * c)));
+          state.area = areaCalc;
+          areaSlider.value = areaCalc;
+          calcular();
+        }
+      }
+      larguraInput.addEventListener('input', atualizarPorDimensoes);
+      comprimentoInput.addEventListener('input', atualizarPorDimensoes);
+
+      solBtns.forEach(btn => {
+        btn.addEventListener('click', function () {
+          solBtns.forEach(b => b.classList.remove('active'));
+          this.classList.add('active');
+          state.btuPorM2 = parseInt(this.dataset.sol, 10);
+          calcular();
+        });
+      });
+
+      document.getElementById('pessoas-menos').addEventListener('click', function () {
+        state.pessoas = Math.max(1, state.pessoas - 1);
+        pessoasValEl.textContent = state.pessoas;
+        calcular();
+      });
+      document.getElementById('pessoas-mais').addEventListener('click', function () {
+        state.pessoas = Math.min(15, state.pessoas + 1);
+        pessoasValEl.textContent = state.pessoas;
+        calcular();
+      });
+      document.getElementById('eletronicos-menos').addEventListener('click', function () {
+        state.eletronicos = Math.max(0, state.eletronicos - 1);
+        eletronicosValEl.textContent = state.eletronicos;
+        calcular();
+      });
+      document.getElementById('eletronicos-mais').addEventListener('click', function () {
+        state.eletronicos = Math.min(12, state.eletronicos + 1);
+        eletronicosValEl.textContent = state.eletronicos;
+        calcular();
+      });
+
+      calorExtraEl.addEventListener('change', function () {
+        state.calorExtra = this.checked;
+        calcular();
+      });
+
+      horasDiaEl.addEventListener('input', function () {
+        state.horasDia = parseFloat(this.value) || 8;
+        calcular();
+      });
+      tarifaKwhEl.addEventListener('input', function () {
+        state.tarifa = parseFloat(this.value) || 0.95;
+        calcular();
+      });
+
+      copiarBtn.addEventListener('click', function () {
+        if (navigator.clipboard && state.lastSummary) {
+          navigator.clipboard.writeText(state.lastSummary).then(function () {
+            const orig = copiarBtn.textContent;
+            copiarBtn.textContent = '✓ Resumo copiado! Cole no WhatsApp';
+            setTimeout(() => { copiarBtn.textContent = orig; }, 2400);
+          });
+        }
+      });
+
+      calcular();
+    })();
+  </script>
+  <script src="/js/search.js"></script>
+  <script src="/js/chatbot.js"></script>
+</body>
+</html>

@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Consumo de Energia (kWh e R$ na Conta de Luz) | Minha Decisão Certa</title>
+  <meta name="description" content="Calcule quanto gasta em kWh e em reais na conta de luz sua Air Fryer, geladeira, ar-condicionado, chuveiro ou Smart TV — some vários aparelhos e veja quanto um modelo econômico poupa.">
+  <meta name="google-site-verification" content="HD6C01fIjD6g9HzuyVJbt-RWDHEgVG-8IicQsOv3Idw" />
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://www.minhadecisaocerta.com.br/calculadora-consumo-energia">
+  <link rel="icon" type="image/png" href="/img/favicon.png">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.minhadecisaocerta.com.br/calculadora-consumo-energia">
+  <meta property="og:title" content="Calculadora de Consumo de Energia (kWh / R$) | Minha Decisão Certa">
+  <meta property="og:description" content="Descubra quanto cada eletrodoméstico pesa na sua conta de luz (Air Fryer, ar-condicionado, geladeira, chuveiro e TV) em segundos.">
+  <meta property="og:site_name" content="Minha Decisão Certa">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:image" content="https://www.minhadecisaocerta.com.br/img/capa-seo.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Calculadora de Consumo de Energia (kWh / R$) | Minha Decisão Certa">
+  <meta name="twitter:description" content="Simule o gasto mensal em kWh e reais de qualquer eletrodoméstico na sua conta de luz.">
+  <meta name="twitter:image" content="https://www.minhadecisaocerta.com.br/img/capa-seo.jpg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- CSS Principal -->
+  <link rel="stylesheet" href="/css/style.css">
+
+  <!-- JSON-LD: WebApplication + FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Calculadora de Consumo de Energia (kWh e R$) — Minha Decisão Certa",
+        "url": "https://www.minhadecisaocerta.com.br/calculadora-consumo-energia",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "pt-BR",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" },
+        "description": "Calculadora gratuita para estimar o consumo mensal em kWh e o valor em reais na conta de luz de eletrodomésticos como Air Fryer, geladeira, ar-condicionado, chuveiro elétrico e Smart TV."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Como calcular o consumo de energia em kWh de um aparelho?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A fórmula é simples: (Potência em Watts × Horas de uso por dia × Dias no mês) ÷ 1.000 = consumo em kWh por mês. Depois, basta multiplicar esse número pela tarifa de kWh da sua conta de luz."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Air Fryer gasta muita energia na conta de luz?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Não tanto quanto parece. Apesar de ter potência alta (cerca de 1.500 W), ela fica ligada por pouco tempo (20 a 30 minutos por preparo). Usando 30 minutos por dia durante 30 dias, uma Air Fryer de 1.500 W consome cerca de 22,5 kWh no mês — em torno de R$ 21 na tarifa média de R$ 0,95/kWh."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Onde encontro o valor da tarifa de kWh na minha conta de luz?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Na sua fatura de energia, procure a seção 'Itens de Fatura' ou 'Descrição do Faturamento' e divida o valor total pago pelo total de kWh consumidos no mês. Isso já inclui impostos (ICMS, PIS/COFINS) e eventuais bandeiras tarifárias."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    .energy-page {
+      font-family: 'Inter', sans-serif;
+      color: #0f172a;
+      background: #f8fafc;
+    }
+    .energy-page h1,
+    .energy-page h2,
+    .energy-page h3,
+    .energy-page h4 {
+      font-family: 'Archivo', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Hero */
+    .energy-hero {
+      background: radial-gradient(circle at 85% 15%, rgba(16, 185, 129, 0.22) 0%, rgba(15, 23, 42, 0) 48%), linear-gradient(135deg, #0b1120 0%, #0f172a 55%, #064e3b 100%);
+      color: #f8fafc;
+      padding: 3.1rem 1.25rem 2.9rem;
+      border-bottom: 4px solid #10b981;
+    }
+    .energy-hero-inner { max-width: 1100px; margin: 0 auto; }
+    .energy-breadcrumb {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem;
+      font-size: 0.84rem; color: #94a3b8; margin-bottom: 1rem;
+    }
+    .energy-breadcrumb a { color: #cbd5e1; text-decoration: none; }
+    .energy-breadcrumb a:hover { color: #34d399; }
+    .energy-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #6ee7b7; font-weight: 700; font-size: 0.84rem;
+      padding: 0.38rem 0.9rem; border-radius: 999px; margin-bottom: 1.05rem;
+    }
+    .energy-hero h1 {
+      font-size: clamp(1.85rem, 4.2vw, 2.95rem); font-weight: 800; line-height: 1.14;
+      color: #ffffff; margin: 0 0 0.9rem; max-width: 860px;
+    }
+    .energy-hero-lead {
+      font-size: 1.05rem; line-height: 1.62; color: #cbd5e1; max-width: 760px; margin: 0;
+    }
+
+    /* Main */
+    .energy-section { max-width: 1120px; margin: 0 auto; padding: 2.5rem 1.25rem; }
+    .calc-grid {
+      display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: 1.5rem; align-items: start;
+    }
+    @media (max-width: 920px) { .calc-grid { grid-template-columns: minmax(0, 1fr); } }
+    .calc-card {
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px;
+      padding: 1.65rem; box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
+    }
+    @media (max-width: 480px) { .calc-card { padding: 1.25rem; } }
+    .calc-card-title { font-size: 1.25rem; font-weight: 800; color: #0f172a; margin: 0 0 0.35rem; }
+    .calc-card-sub { font-size: 0.9rem; color: #475569; margin: 0 0 1.2rem; line-height: 1.5; }
+
+    /* Presets */
+    .preset-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.55rem; margin-bottom: 1.3rem;
+    }
+    @media (max-width: 560px) { .preset-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .preset-btn {
+      padding: 0.65rem 0.5rem; border: 1.5px solid #cbd5e1; border-radius: 10px;
+      background: #ffffff; color: #334155; font-weight: 700; font-size: 0.8rem;
+      cursor: pointer; text-align: center; transition: all 0.15s ease;
+    }
+    .preset-btn span { display: block; font-size: 1.15rem; margin-bottom: 2px; }
+    .preset-btn.active {
+      border-color: #059669; background: #ecfdf5; color: #065f46;
+    }
+
+    /* Inputs */
+    .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin-bottom: 1rem; }
+    @media (max-width: 480px) { .field-grid { grid-template-columns: 1fr; } }
+    .field-item label {
+      display: block; font-weight: 700; font-size: 0.85rem; color: #0f172a; margin-bottom: 0.35rem;
+    }
+    .field-item input {
+      width: 100%; padding: 0.7rem 0.8rem; border: 1.5px solid #cbd5e1;
+      border-radius: 10px; font-size: 1rem; font-weight: 700; color: #0f172a;
+    }
+    .field-item input:focus { outline: none; border-color: #059669; }
+    .field-item small { display: block; font-size: 0.75rem; color: #64748b; margin-top: 4px; }
+
+    .bandeira-row {
+      display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.45rem;
+    }
+    .bandeira-chip {
+      padding: 0.32rem 0.65rem; border-radius: 999px; border: 1px solid #cbd5e1;
+      background: #f8fafc; font-size: 0.75rem; font-weight: 700; cursor: pointer; color: #334155;
+    }
+    .bandeira-chip:hover { border-color: #059669; color: #065f46; }
+
+    /* Result */
+    .result-hero {
+      background: linear-gradient(135deg, #064e3b 0%, #059669 100%);
+      color: #ffffff; border-radius: 14px; padding: 1.5rem; text-align: center; margin-bottom: 1.2rem;
+    }
+    .result-label {
+      font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em;
+      color: #a7f3d0; font-weight: 700; margin-bottom: 0.3rem;
+    }
+    .result-money {
+      font-family: 'Archivo', sans-serif; font-size: clamp(2.1rem, 5vw, 2.9rem);
+      font-weight: 800; color: #ffffff; line-height: 1.1; margin: 0;
+    }
+    .result-kwh { font-size: 0.95rem; color: #d1fae5; margin-top: 0.4rem; font-weight: 600; }
+
+    .metrics-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1.15rem;
+    }
+    .metric-pill {
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.8rem; text-align: center;
+    }
+    .metric-pill small { display: block; font-size: 0.76rem; color: #64748b; font-weight: 600; }
+    .metric-pill strong { font-family: 'Archivo', sans-serif; font-size: 1.18rem; color: #0f172a; }
+
+    .saving-box {
+      background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid #f59e0b;
+      border-radius: 10px; padding: 0.9rem 1rem; font-size: 0.88rem; color: #78350f;
+      line-height: 1.55; margin-bottom: 1.15rem;
+    }
+
+    .cta-stack { display: grid; gap: 0.65rem; }
+    .btn-add-list {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      background: #0f172a; color: #ffffff; font-weight: 800; font-size: 0.92rem;
+      padding: 0.85rem 1.1rem; border-radius: 10px; border: none; cursor: pointer;
+    }
+    .btn-add-list:hover { background: #1e40af; }
+    .btn-review-mdc {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      background: #f2b705; color: #0b1120; font-weight: 800; font-size: 0.94rem;
+      padding: 0.88rem 1.15rem; border-radius: 10px; text-decoration: none;
+    }
+    .btn-review-mdc:hover { background: #ffd038; }
+    .btn-outline-mdc {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      background: #ffffff; color: #0f172a; font-weight: 700; font-size: 0.88rem;
+      padding: 0.75rem 1rem; border-radius: 10px; border: 1.5px solid #cbd5e1; cursor: pointer;
+    }
+
+    /* Lista somada */
+    .house-list-card {
+      margin-top: 1.6rem; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px;
+      padding: 1.5rem; box-shadow: 0 8px 22px rgba(15, 23, 42, 0.04);
+    }
+    .house-list-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .house-items { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.55rem; }
+    .house-items li {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem;
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.7rem 0.9rem; font-size: 0.9rem;
+    }
+    .remove-item-btn {
+      background: #fee2e2; color: #991b1b; border: none; border-radius: 6px;
+      padding: 4px 9px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+    }
+    .house-total-bar {
+      margin-top: 1rem; padding: 1rem 1.2rem; border-radius: 12px;
+      background: #ecfdf5; border: 1.5px solid #a7f3d0;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem;
+      font-weight: 800; color: #065f46;
+    }
+
+    /* Guides & FAQ */
+    .guides-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-top: 1.2rem;
+    }
+    @media (max-width: 900px) { .guides-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 540px) { .guides-grid { grid-template-columns: 1fr; } }
+    .guide-card {
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 1.25rem;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .guide-card h3 { margin: 0 0 0.45rem; font-size: 1.02rem; }
+    .guide-card p { margin: 0 0 0.9rem; font-size: 0.88rem; color: #475569; line-height: 1.5; }
+    .guide-card a { font-weight: 700; color: #1e40af; text-decoration: none; font-size: 0.9rem; }
+    .guide-card a:hover { text-decoration: underline; }
+
+    .faq-grid { display: grid; gap: 0.9rem; margin-top: 1.2rem; }
+    .faq-box {
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.15rem 1.35rem;
+    }
+    .faq-box h3 { margin: 0 0 0.4rem; font-size: 1.02rem; }
+    .faq-box p { margin: 0; font-size: 0.93rem; color: #475569; line-height: 1.6; }
+  </style>
+</head>
+<body class="energy-page">
+
+  <div class="top-bar" id="top-announcement-bar">
+    Guias e comparativos imparciais. Podemos receber comissão por links, sem custo extra e sem alterar nossas recomendações. <a href="/divulgacao-afiliados" style="color: inherit; text-decoration: underline; font-weight: 700; margin-left: 6px;">✓ Transparência</a>
+  </div>
+
+  <header id="main-header">
+    <div class="container nav-container">
+      <a href="/" class="logo" id="logo-anchor">
+        <img width="32" height="32" src="/img/favicon.png" alt="Logo Minha Decisão Certa" style="width: 32px; height: 32px; object-fit: contain;">
+        <span>Minha<span class="logo-highlight">Decisão</span>Certa</span>
+      </a>
+      <div class="search-container" id="nav-search-bar">
+        <form class="search-input-wrapper" onsubmit="return false;">
+          <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input type="text" class="search-input-field" placeholder="Pesquisar produtos" id="search-input-main" aria-label="Pesquisar produtos">
+          <button class="search-btn search-trigger-btn" type="submit" id="search-button-main">Buscar</button>
+        </form>
+      </div>
+      <div style="display: flex; gap: 16px; align-items: center;" class="header-quick-links">
+        <a href="/ferramentas" style="font-family: var(--font-heading); font-weight: 700; font-size: 0.9rem; color: #1e40af;">🧮 Ferramentas</a>
+        <a href="/comparador" style="font-family: var(--font-heading); font-weight: 700; font-size: 0.9rem; color: #d97706;">⚖️ Comparador</a>
+        <a href="/blog" style="font-family: var(--font-heading); font-weight: 600; font-size: 0.9rem; color: var(--text-main);">Blog</a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="category-nav-bar" id="category-navigation" aria-label="Categorias e ferramentas">
+    <div class="category-nav-links">
+      <a href="/" class="category-link">Início</a>
+      <a href="/ferramentas" class="category-link active" style="color: #1e40af; font-weight: 700;">🧮 Ferramentas</a>
+      <a href="/comparador" class="category-link" style="color: #d97706; font-weight: 700;">⚖️ Comparador</a>
+      <a href="/notebooks" class="category-link">Notebooks</a>
+      <a href="/celulares" class="category-link">Smartphones</a>
+      <a href="/tvs" class="category-link">Smart TVs</a>
+      <a href="/airfryers" class="category-link">Air Fryers</a>
+      <a href="/geladeiras" class="category-link">Geladeiras</a>
+      <a href="/maquinas-de-lavar" class="category-link">Máquinas de Lavar</a>
+      <a href="/achadinhos" class="category-link">Achadinhos</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="energy-hero">
+    <div class="energy-hero-inner">
+      <nav class="energy-breadcrumb" aria-label="Navegação estrutural">
+        <a href="/">Início</a> <span>›</span>
+        <a href="/ferramentas">Ferramentas</a> <span>›</span>
+        <span>Calculadora de Consumo de Energia</span>
+      </nav>
+      <div class="energy-badge">⚡ Ferramenta Gratuita · Conta de Luz (kWh e R$)</div>
+      <h1>Calculadora de Consumo de Energia</h1>
+      <p class="energy-hero-lead">Descubra em segundos quantos kWh e quantos reais na conta de luz consome sua Air Fryer, geladeira, ar-condicionado, chuveiro ou Smart TV — e some vários aparelhos da casa.</p>
+    </div>
+  </section>
+
+  <main class="energy-section">
+    <div class="calc-grid">
+      <!-- Entrada -->
+      <section class="calc-card" aria-label="Configuração do aparelho">
+        <h2 class="calc-card-title">1. Escolha um aparelho ou informe os Watts</h2>
+        <p class="calc-card-sub">Toque em um atalho pronto abaixo ou personalize a potência da etiqueta do seu aparelho.</p>
+
+        <div class="preset-grid" id="preset-grid">
+          <button type="button" class="preset-btn active" data-name="Air Fryer" data-watts="1500" data-hours="0.5" data-days="30" data-link="/artigo-airfryer" data-cta="Ver Air Fryers econômicas →"><span>🍟</span>Air Fryer</button>
+          <button type="button" class="preset-btn" data-name="Ar-Condicionado Inverter 12k" data-watts="560" data-hours="8" data-days="30" data-link="/artigo-melhor-ar-condicionado-inverter" data-cta="Ver Ar-Condicionados Inverter →"><span>❄️</span>Ar Inverter</button>
+          <button type="button" class="preset-btn" data-name="Geladeira Inverter (média real)" data-watts="50" data-hours="24" data-days="30" data-link="/artigo-geladeira" data-cta="Ver Geladeiras econômicas →"><span>🧊</span>Geladeira</button>
+          <button type="button" class="preset-btn" data-name="Chuveiro Elétrico" data-watts="5500" data-hours="0.5" data-days="30" data-link="/ferramentas" data-cta="Ver todas as calculadoras →"><span>🚿</span>Chuveiro</button>
+          <button type="button" class="preset-btn" data-name="Smart TV 55&quot; 4K" data-watts="120" data-hours="5" data-days="30" data-link="/tvs" data-cta="Ver comparativo de Smart TVs →"><span>📺</span>Smart TV</button>
+          <button type="button" class="preset-btn" data-name="Máquina de Lavar" data-watts="500" data-hours="1" data-days="16" data-link="/maquinas-de-lavar" data-cta="Ver Lavadoras econômicas →"><span>🧺</span>Lavadora</button>
+          <button type="button" class="preset-btn" data-name="Notebook" data-watts="65" data-hours="8" data-days="22" data-link="/notebooks" data-cta="Ver guia de Notebooks →"><span>💻</span>Notebook</button>
+          <button type="button" class="preset-btn" data-name="Outro aparelho" data-watts="1000" data-hours="2" data-days="30" data-link="/ferramentas" data-cta="Explorar guias econômicos →"><span>⚙️</span>Outro</button>
+        </div>
+
+        <div class="field-grid">
+          <div class="field-item">
+            <label for="nome-aparelho">Nome do aparelho</label>
+            <input type="text" id="nome-aparelho" value="Air Fryer">
+            <small>Usado para somar na lista da casa</small>
+          </div>
+          <div class="field-item">
+            <label for="potencia-watts">Potência (Watts)</label>
+            <input type="number" id="potencia-watts" min="1" max="20000" step="10" value="1500">
+            <small>Veja na etiqueta ou manual (ex.: 1500 W)</small>
+          </div>
+        </div>
+
+        <div class="field-grid">
+          <div class="field-item">
+            <label for="horas-dia">Uso por dia (horas)</label>
+            <input type="number" id="horas-dia" min="0.1" max="24" step="0.1" value="0.5">
+            <small>Ex.: 0,5 = 30 min · 1,5 = 1h30</small>
+          </div>
+          <div class="field-item">
+            <label for="dias-mes">Dias por mês</label>
+            <input type="number" id="dias-mes" min="1" max="31" step="1" value="30">
+            <small>Normalmente 30 (ou 22 em dias úteis)</small>
+          </div>
+        </div>
+
+        <div class="field-item">
+          <label for="tarifa-kwh">Tarifa de energia (R$ por kWh)</label>
+          <input type="number" id="tarifa-kwh" min="0.20" max="3.00" step="0.01" value="0.95">
+          <div class="bandeira-row">
+            <button type="button" class="bandeira-chip" data-tarifa="0.85">🟢 Verde (~R$ 0,85)</button>
+            <button type="button" class="bandeira-chip" data-tarifa="0.95">🟡 Média BR (~R$ 0,95)</button>
+            <button type="button" class="bandeira-chip" data-tarifa="1.10">🔴 Vermelha (~R$ 1,10)</button>
+          </div>
+          <small>Dica: para geladeira, usamos a potência média real (o motor não fica em pico 24h).</small>
+        </div>
+      </section>
+
+      <!-- Resultado -->
+      <section class="calc-card" aria-label="Resultado do consumo">
+        <h2 class="calc-card-title">2. Gasto estimado na conta de luz</h2>
+        <p class="calc-card-sub">Fórmula oficial: <code>(Watts × Horas × Dias) ÷ 1.000 × Tarifa</code>.</p>
+
+        <div class="result-hero">
+          <div class="result-label">Custo mensal estimado</div>
+          <p class="result-money" id="custo-mes">R$ 21,38</p>
+          <div class="result-kwh" id="kwh-mes">22,5 kWh por mês</div>
+        </div>
+
+        <div class="metrics-row">
+          <div class="metric-pill">
+            <small>Custo por dia de uso</small>
+            <strong id="custo-dia">R$ 0,71</strong>
+          </div>
+          <div class="metric-pill">
+            <small>Custo em 1 ano (12 meses)</small>
+            <strong id="custo-ano">R$ 256,50</strong>
+          </div>
+        </div>
+
+        <div class="saving-box" id="saving-box">
+          <strong>💡 Economia com modelo Selo A / Inverter:</strong> reduzir 30% do consumo deste aparelho economizaria cerca de <strong>R$ 76,95 por ano</strong> na conta de luz.
+        </div>
+
+        <div class="cta-stack">
+          <button type="button" class="btn-add-list" id="btn-adicionar-lista">
+            + Somar este aparelho na conta da casa
+          </button>
+          <a href="/artigo-airfryer" class="btn-review-mdc" id="cta-review-link">
+            Ver Air Fryers econômicas →
+          </a>
+          <button type="button" class="btn-outline-mdc" id="btn-copiar-resumo">
+            📋 Copiar resultado para WhatsApp
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Somador da casa -->
+    <section class="house-list-card" id="house-list-section" style="display: none;">
+      <div class="house-list-head">
+        <div>
+          <h2 style="margin:0; font-size:1.3rem;">🏠 Aparelhos somados na sua simulação</h2>
+          <p style="margin:4px 0 0; font-size:0.88rem; color:#475569;">Adicione quantos equipamentos quiser para estimar o peso combinado na fatura.</p>
+        </div>
+        <button type="button" class="remove-item-btn" id="btn-limpar-lista">Limpar lista</button>
+      </div>
+      <ul class="house-items" id="house-items"></ul>
+      <div class="house-total-bar">
+        <span id="house-total-kwh">Total: 0 kWh/mês</span>
+        <span id="house-total-reais" style="font-size:1.25rem;">R$ 0,00/mês</span>
+      </div>
+    </section>
+
+    <!-- Guias de modelos econômicos -->
+    <section style="margin-top: 3rem;">
+      <h2 style="font-size: 1.55rem; font-weight: 800; margin: 0 0 0.5rem;">Quer baixar a conta de luz? Veja os modelos mais econômicos</h2>
+      <p style="color: #475569; margin: 0;">Compare os eletrodomésticos com melhor eficiência energética (Selo A / Inverter) analisados no Minha Decisão Certa:</p>
+      <div class="guides-grid">
+        <article class="guide-card">
+          <div>
+            <h3>❄️ Ar-Condicionado Inverter</h3>
+            <p>Modelos com gás R-32 e Selo A que chegam a economizar até 40–50% frente ao Split comum.</p>
+          </div>
+          <a href="/artigo-melhor-ar-condicionado-inverter">Ver melhores Inverter →</a>
+        </article>
+        <article class="guide-card">
+          <div>
+            <h3>🧊 Geladeiras Inverter</h3>
+            <p>Como a geladeira fica ligada 24h, trocar um modelo antigo por Inverter dá retorno rápido.</p>
+          </div>
+          <a href="/artigo-geladeira">Ver guia de Geladeiras →</a>
+        </article>
+        <article class="guide-card">
+          <div>
+            <h3>🍟 Air Fryers</h3>
+            <p>Assam mais rápido que o forno elétrico e ajudam a economizar gás e energia no dia a dia.</p>
+          </div>
+          <a href="/artigo-airfryer">Ver guia de Air Fryers →</a>
+        </article>
+        <article class="guide-card">
+          <div>
+            <h3>🧮 Calculadora de BTUs</h3>
+            <p>Comprar ar-condicionado fraco demais faz ele gastar mais luz. Calcule os BTUs certos antes.</p>
+          </div>
+          <a href="/calculadora-btus-ar-condicionado">Calcular BTUs ideais →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section style="margin-top: 3rem;">
+      <h2 style="font-size: 1.55rem; font-weight: 800; margin: 0 0 0.5rem;">Perguntas frequentes</h2>
+      <div class="faq-grid">
+        <div class="faq-box">
+          <h3>Como calcular o consumo em kWh de qualquer aparelho?</h3>
+          <p>Multiplique a potência em Watts pelas horas de uso diário e pelos dias do mês, depois divida por 1.000. O resultado é o consumo mensal em kWh — basta multiplicar pela tarifa da sua conta de luz.</p>
+        </div>
+        <div class="faq-box">
+          <h3>Air Fryer gasta muita energia na conta de luz?</h3>
+          <p>Não. Mesmo tendo 1.500 W de potência, ela fica ligada por pouco tempo (20 a 30 minutos). Usando 30 minutos por dia durante todo o mês, o consumo fica em torno de 22,5 kWh (cerca de R$ 21/mês na tarifa média).</p>
+        </div>
+        <div class="faq-box">
+          <h3>Como achar o valor exato do kWh na minha conta?</h3>
+          <p>Pegue o valor total da sua última fatura e divida pelo total de kWh consumidos no mês. Esse valor já embute impostos (ICMS, PIS/COFINS) e bandeira tarifária, deixando o cálculo muito mais realista.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer-section">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2026 Minha Decisão Certa — por Rosangela Santa Rosa. Todos os direitos reservados.</p>
+        <div class="footer-legal-links">
+          <a href="/ferramentas">Ferramentas</a>
+          <a href="/divulgacao-afiliados">Afiliados</a>
+          <a href="/privacidade">Privacidade</a>
+          <a href="/termos">Termos</a>
+          <a href="/contato">Contato</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const presetBtns = document.querySelectorAll('.preset-btn');
+      const bandeiraBtns = document.querySelectorAll('.bandeira-chip');
+      const nomeInput = document.getElementById('nome-aparelho');
+      const wattsInput = document.getElementById('potencia-watts');
+      const horasInput = document.getElementById('horas-dia');
+      const diasInput = document.getElementById('dias-mes');
+      const tarifaInput = document.getElementById('tarifa-kwh');
+
+      const custoMesEl = document.getElementById('custo-mes');
+      const kwhMesEl = document.getElementById('kwh-mes');
+      const custoDiaEl = document.getElementById('custo-dia');
+      const custoAnoEl = document.getElementById('custo-ano');
+      const savingBoxEl = document.getElementById('saving-box');
+      const ctaReviewLink = document.getElementById('cta-review-link');
+      const btnAddList = document.getElementById('btn-adicionar-lista');
+      const btnCopy = document.getElementById('btn-copiar-resumo');
+      const btnClear = document.getElementById('btn-limpar-lista');
+
+      const houseSection = document.getElementById('house-list-section');
+      const houseItemsEl = document.getElementById('house-items');
+      const houseTotalKwh = document.getElementById('house-total-kwh');
+      const houseTotalReais = document.getElementById('house-total-reais');
+
+      let savedItems = [];
+      let lastCalc = {};
+
+      function fmtBRL(v) {
+        return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+      }
+
+      function calcular() {
+        const nome = (nomeInput.value || 'Aparelho').trim();
+        const watts = Math.max(0, parseFloat(wattsInput.value) || 0);
+        const horas = Math.min(24, Math.max(0, parseFloat(horasInput.value) || 0));
+        const dias = Math.min(31, Math.max(1, parseFloat(diasInput.value) || 30));
+        const tarifa = Math.max(0.05, parseFloat(tarifaInput.value) || 0.95);
+
+        const kwhMes = (watts * horas * dias) / 1000;
+        const custoMes = kwhMes * tarifa;
+        const custoDia = dias > 0 ? custoMes / dias : 0;
+        const custoAno = custoMes * 12;
+        const economia30 = custoAno * 0.30;
+
+        custoMesEl.textContent = fmtBRL(custoMes);
+        kwhMesEl.textContent = kwhMes.toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' kWh por mês';
+        custoDiaEl.textContent = fmtBRL(custoDia);
+        custoAnoEl.textContent = fmtBRL(custoAno);
+        savingBoxEl.innerHTML = `<strong>💡 Economia com modelo Selo A / Inverter:</strong> reduzir 30% do consumo de <em>${nome}</em> pouparia cerca de <strong>${fmtBRL(economia30)} por ano</strong> na conta de luz.`;
+
+        lastCalc = { nome, watts, horas, dias, tarifa, kwhMes, custoMes };
+      }
+
+      function renderHouseList() {
+        if (savedItems.length === 0) {
+          houseSection.style.display = 'none';
+          return;
+        }
+        houseSection.style.display = 'block';
+        let totalKwh = 0;
+        let totalReais = 0;
+        houseItemsEl.innerHTML = savedItems.map((item, idx) => {
+          totalKwh += item.kwhMes;
+          totalReais += item.custoMes;
+          return `<li>
+            <span><strong>${item.nome}</strong> (${item.watts} W · ${item.horas}h/dia · ${item.dias}d) — ${item.kwhMes.toFixed(1).replace('.', ',')} kWh</span>
+            <span><strong>${fmtBRL(item.custoMes)}/mês</strong> <button type="button" class="remove-item-btn" data-idx="${idx}">Remover</button></span>
+          </li>`;
+        }).join('');
+        houseTotalKwh.textContent = 'Total combinado: ' + totalKwh.toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' kWh/mês';
+        houseTotalReais.textContent = fmtBRL(totalReais) + '/mês';
+
+        houseItemsEl.querySelectorAll('[data-idx]').forEach(btn => {
+          btn.addEventListener('click', function () {
+            savedItems.splice(parseInt(this.dataset.idx, 10), 1);
+            renderHouseList();
+          });
+        });
+      }
+
+      presetBtns.forEach(btn => {
+        btn.addEventListener('click', function () {
+          presetBtns.forEach(b => b.classList.remove('active'));
+          this.classList.add('active');
+          nomeInput.value = this.dataset.name;
+          wattsInput.value = this.dataset.watts;
+          horasInput.value = this.dataset.hours;
+          diasInput.value = this.dataset.days;
+          ctaReviewLink.href = this.dataset.link;
+          ctaReviewLink.textContent = this.dataset.cta;
+          calcular();
+        });
+      });
+
+      bandeiraBtns.forEach(btn => {
+        btn.addEventListener('click', function () {
+          tarifaInput.value = this.dataset.tarifa;
+          calcular();
+        });
+      });
+
+      [nomeInput, wattsInput, horasInput, diasInput, tarifaInput].forEach(el => {
+        el.addEventListener('input', calcular);
+      });
+
+      btnAddList.addEventListener('click', function () {
+        savedItems.push({ ...lastCalc });
+        renderHouseList();
+        houseSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+
+      btnClear.addEventListener('click', function () {
+        savedItems = [];
+        renderHouseList();
+      });
+
+      btnCopy.addEventListener('click', function () {
+        const txt = `Calculadora de Energia (Minha Decisão Certa): ${lastCalc.nome} (${lastCalc.watts} W, ${lastCalc.horas}h/dia × ${lastCalc.dias} dias) consome ~${lastCalc.kwhMes.toFixed(1).replace('.', ',')} kWh/mês = ${fmtBRL(lastCalc.custoMes)}/mês na conta de luz. Simule em https://www.minhadecisaocerta.com.br/calculadora-consumo-energia`;
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(txt).then(() => {
+            const orig = btnCopy.textContent;
+            btnCopy.textContent = '✓ Resumo copiado! Cole no WhatsApp';
+            setTimeout(() => { btnCopy.textContent = orig; }, 2400);
+          });
+        }
+      });
+
+      calcular();
+    })();
+  </script>
+  <script src="/js/search.js"></script>
+  <script src="/js/chatbot.js"></script>
+</body>
+</html>
