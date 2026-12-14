@@ -503,12 +503,24 @@
           <p class="energy-saving" id="economia-anual">Economia estimada com Inverter: ~R$ 972/ano</p>
         </div>
 
+        <div id="btu-models-box" style="background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 1rem 1.1rem; margin: 1.1rem 0;">
+          <div style="font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: #1e40af; margin-bottom: 0.45rem;" id="btu-models-title">🏆 Modelos Inverter mais indicados em 12.000 BTUs</div>
+          <ul id="btu-models-list" style="margin: 0; padding-left: 1.1rem; font-size: 0.88rem; color: #334155; line-height: 1.55;">
+            <li><strong>Midea AI Ecomaster 12.000 BTUs:</strong> foco máximo em economia na conta de luz.</li>
+            <li><strong>LG Dual Inverter Voice 12.000 BTUs:</strong> equilíbrio em silêncio, app ThinQ e assistência.</li>
+            <li><strong>Samsung WindFree 12.000 BTUs:</strong> conforto térmico sem vento gelado direto no rosto.</li>
+          </ul>
+        </div>
+
         <div class="cta-stack">
-          <a href="/artigo-melhor-ar-condicionado-inverter" class="btn-primary-mdc">
-            Ver melhores Ar-Condicionados Inverter 2026 →
+          <a href="/artigo-melhor-ar-condicionado-inverter" class="btn-primary-mdc" id="cta-btu-primary">
+            Ver melhores Inverter de 12.000 BTUs →
           </a>
           <a href="/artigo-lg-dual-inverter-voice-vs-samsung-windfree" class="btn-secondary-mdc">
             Comparativo: LG Dual Inverter vs Samsung WindFree →
+          </a>
+          <a href="/calculadora-consumo-energia" class="btn-outline-mdc" style="text-decoration:none; text-align:center;">
+            ⚡ Simular na Calculadora de Consumo de Energia →
           </a>
           <button type="button" class="btn-outline-mdc" id="copiar-resumo-btn">
             📋 Copiar resultado para WhatsApp
@@ -627,6 +639,9 @@
       const custoInverterEl = document.getElementById('custo-inverter');
       const custoConvencionalEl = document.getElementById('custo-convencional');
       const economiaAnualEl = document.getElementById('economia-anual');
+      const btuModelsTitleEl = document.getElementById('btu-models-title');
+      const btuModelsListEl = document.getElementById('btu-models-list');
+      const ctaBtuPrimaryEl = document.getElementById('cta-btu-primary');
       const copiarBtn = document.getElementById('copiar-resumo-btn');
 
       let state = {
@@ -693,8 +708,25 @@
 
         if (!escolhido) {
           resultadoDicaEl.innerHTML = `<strong>Ambiente amplo (${fmtNum(totalBtus)} BTUs):</strong> acima de 30.000 BTUs, muitas vezes vale mais a pena instalar <strong>dois Splits Inverter</strong> (por exemplo, dois de 18.000 BTUs) para distribuir melhor o ar frio e economizar energia.`;
+          if (btuModelsTitleEl && btuModelsListEl && ctaBtuPrimaryEl) {
+            btuModelsTitleEl.textContent = '🏆 Recomendação para ambientes acima de 30.000 BTUs';
+            btuModelsListEl.innerHTML = `
+              <li><strong>2× Splits Inverter de 18.000 BTUs:</strong> distribuição mais uniforme do ar frio em salas grandes.</li>
+              <li><strong>Linhas recomendadas:</strong> LG Dual Inverter Voice, Midea AI Ecomaster ou Daikin Inverter.</li>
+            `;
+            ctaBtuPrimaryEl.textContent = 'Ver comparativo de Ar-Condicionados Inverter 2026 →';
+          }
         } else {
           resultadoDicaEl.innerHTML = `<strong>Dica prática:</strong> como a carga estimada ficou em <strong>${fmtNum(totalBtus)} BTUs</strong>, o ideal é escolher um modelo de <strong>${escolhido.label}</strong> (Inverter com gás R-32 e Selo A). Confira se o ponto elétrico do local é <strong>220V</strong>.`;
+          if (btuModelsTitleEl && btuModelsListEl && ctaBtuPrimaryEl) {
+            btuModelsTitleEl.textContent = `🏆 Modelos Inverter mais indicados em ${escolhido.label}`;
+            btuModelsListEl.innerHTML = `
+              <li><strong>Midea AI Ecomaster ${escolhido.label}:</strong> foco em economia máxima na conta de luz (gás R-32).</li>
+              <li><strong>LG Dual Inverter Voice ${escolhido.label}:</strong> equilíbrio em silêncio, app ThinQ e assistência no Brasil.</li>
+              <li><strong>Samsung WindFree ${escolhido.label}:</strong> conforto sem vento gelado direto (ideal para quartos).</li>
+            `;
+            ctaBtuPrimaryEl.textContent = `Ver melhores Inverter de ${escolhido.label} →`;
+          }
         }
 
         const horas = Math.min(24, Math.max(1, state.horasDia || 8));
