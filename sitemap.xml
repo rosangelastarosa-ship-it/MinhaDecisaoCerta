@@ -622,20 +622,20 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.minhadecisaocerta.com.br/blog/black-friday-2026/</loc>
+    <loc>https://www.minhadecisaocerta.com.br/blog/black-friday-2026</loc>
     <lastmod>2026-12-15</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.95</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.minhadecisaocerta.com.br/blog/natal-2026/smart-tvs/</loc>
+    <loc>https://www.minhadecisaocerta.com.br/blog/natal-2026/smart-tvs</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://www.minhadecisaocerta.com.br/blog/black-friday-2026/air-fryers/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <loc>https://www.minhadecisaocerta.com.br/blog/natal-2026/air-fryers</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.90</priority>
   </url>
