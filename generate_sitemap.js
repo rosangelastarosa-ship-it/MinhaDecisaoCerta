@@ -8,8 +8,8 @@ const SPECIAL_SUBDIR_PAGES = [
         changefreq: "daily"
     },
     {
-        url: "https://www.minhadecisaocerta.com.br/blog/black-friday-2026/smart-tvs/",
-        relPath: "blog/black-friday-2026/smart-tvs/index.html",
+        url: "https://www.minhadecisaocerta.com.br/blog/natal-2026/smart-tvs/",
+        relPath: "blog/natal-2026/smart-tvs/index.html",
         priority: "0.90",
         changefreq: "daily"
     },
@@ -39,7 +39,15 @@ const EXCLUDED_FILES = new Set([
     'cartao-amazon-baixado.html',
     'massageador-portatil.html',
     'video-romantico.html',
-    'rotina-sono-bebe-lp.html'
+    'rotina-sono-bebe-lp.html',
+    'artigo-colageno.html',
+    'artigo-creatina.html',
+    'artigo-herbissimo.html',
+    'artigo-magnesio.html',
+    'artigo-multivitaminico.html',
+    'artigo-omega-3.html',
+    'artigo-vitamina-d.html',
+    'guia-suplementos.html'
 ]);
 
 // Configurações de prioridade e frequência por tipo de página
@@ -126,7 +134,8 @@ function generateSitemap() {
         const lastmod = fileDate;
 
         const config = getPageConfig(file);
-        const loc = file === 'index.html' ? BASE_URL : `${BASE_URL}${file}`;
+        const slug = file.replace(/\.html$/i, '');
+        const loc = file === 'index.html' ? BASE_URL : `${BASE_URL}${slug}`;
 
         xml += '  <url>\n';
         xml += `    <loc>${loc}</loc>\n`;
@@ -136,14 +145,12 @@ function generateSitemap() {
         xml += '  </url>\n';
     });
 
-    // Adicionar páginas especiais de subdiretório (Black Friday 2026)
+    // Adicionar páginas especiais de subdiretório (apenas se existirem no disco)
     SPECIAL_SUBDIR_PAGES.forEach(sp => {
-        let lastmod = today;
         const fullSpPath = path.join(ROOT_DIR, sp.relPath);
-        if (fs.existsSync(fullSpPath)) {
-            const stats = fs.statSync(fullSpPath);
-            lastmod = stats.mtime.toISOString().split('T')[0];
-        }
+        if (!fs.existsSync(fullSpPath)) return;
+        const stats = fs.statSync(fullSpPath);
+        const lastmod = stats.mtime.toISOString().split('T')[0];
         xml += '  <url>\n';
         xml += `    <loc>${sp.url}</loc>\n`;
         xml += `    <lastmod>${lastmod}</lastmod>\n`;
