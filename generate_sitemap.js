@@ -1,21 +1,21 @@
 
-// Páginas editoriais e hubs em subdiretórios (ex.: Especial Black Friday 2026)
+// Páginas editoriais e hubs em subdiretórios (ex.: Especial Black Friday e Natal 2026)
 const SPECIAL_SUBDIR_PAGES = [
     {
-        url: "https://www.minhadecisaocerta.com.br/blog/black-friday-2026/",
+        url: "https://www.minhadecisaocerta.com.br/blog/black-friday-2026",
         relPath: "blog/black-friday-2026/index.html",
-        priority: "0.95",
-        changefreq: "daily"
+        priority: "0.85",
+        changefreq: "weekly"
     },
     {
-        url: "https://www.minhadecisaocerta.com.br/blog/natal-2026/smart-tvs/",
+        url: "https://www.minhadecisaocerta.com.br/blog/natal-2026/smart-tvs",
         relPath: "blog/natal-2026/smart-tvs/index.html",
         priority: "0.90",
         changefreq: "daily"
     },
     {
-        url: "https://www.minhadecisaocerta.com.br/blog/black-friday-2026/air-fryers/",
-        relPath: "blog/black-friday-2026/air-fryers/index.html",
+        url: "https://www.minhadecisaocerta.com.br/blog/natal-2026/air-fryers",
+        relPath: "blog/natal-2026/air-fryers/index.html",
         priority: "0.90",
         changefreq: "daily"
     }

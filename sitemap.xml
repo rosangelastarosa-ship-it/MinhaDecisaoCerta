@@ -5,7 +5,7 @@
         http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
   <url>
     <loc>https://www.minhadecisaocerta.com.br/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -17,7 +17,7 @@
   </url>
   <url>
     <loc>https://www.minhadecisaocerta.com.br/airfryers</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -59,7 +59,7 @@
   </url>
   <url>
     <loc>https://www.minhadecisaocerta.com.br/calculadora-btus-ar-condicionado</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -178,14 +178,26 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.minhadecisaocerta.com.br/artigo-ar-condicionado-portatil-inverter-110v</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.minhadecisaocerta.com.br/artigo-climatizador-ou-ventilador-silencioso</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.minhadecisaocerta.com.br/artigo-como-trocar-presente-de-natal</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.minhadecisaocerta.com.br/artigo-comparativo-celulares-2026</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -203,7 +215,7 @@
   </url>
   <url>
     <loc>https://www.minhadecisaocerta.com.br/artigo-galaxy-a37-vs-redmi-note-15-vs-poco-x8-pro</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -245,7 +257,13 @@
   </url>
   <url>
     <loc>https://www.minhadecisaocerta.com.br/artigo-iphone-16-ou-iphone-17</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.minhadecisaocerta.com.br/artigo-iphone-17e-vs-iphone-16e</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -268,6 +286,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.minhadecisaocerta.com.br/artigo-melhor-air-fryer-oven-12l-e-8l</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.minhadecisaocerta.com.br/artigo-melhor-ar-condicionado-inverter</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
@@ -275,7 +299,7 @@
   </url>
   <url>
     <loc>https://www.minhadecisaocerta.com.br/artigo-melhor-celular-para-idosos</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -328,14 +352,20 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.minhadecisaocerta.com.br/artigo-philco-p50cra-vs-p50vik</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.minhadecisaocerta.com.br/artigo-prazos-entrega-natal</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.minhadecisaocerta.com.br/artigo-presentes-natal-ate-100</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -347,7 +377,7 @@
   </url>
   <url>
     <loc>https://www.minhadecisaocerta.com.br/artigo-robos-aspiradores</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -365,7 +395,7 @@
   </url>
   <url>
     <loc>https://www.minhadecisaocerta.com.br/artigo-tcl-55c6k-qd-mini-led-vale-a-pena</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -521,7 +551,7 @@
   </url>
   <url>
     <loc>https://www.minhadecisaocerta.com.br/review-acer-aspire-5</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -593,7 +623,7 @@
   </url>
   <url>
     <loc>https://www.minhadecisaocerta.com.br/tablets</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -622,20 +652,20 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.minhadecisaocerta.com.br/blog/black-friday-2026/</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.95</priority>
+    <loc>https://www.minhadecisaocerta.com.br/blog/black-friday-2026</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.minhadecisaocerta.com.br/blog/natal-2026/smart-tvs/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <loc>https://www.minhadecisaocerta.com.br/blog/natal-2026/smart-tvs</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://www.minhadecisaocerta.com.br/blog/black-friday-2026/air-fryers/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <loc>https://www.minhadecisaocerta.com.br/blog/natal-2026/air-fryers</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.90</priority>
   </url>
