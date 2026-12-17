@@ -148,6 +148,24 @@
       ]
     },
     {
+      "source": "/artigo-whey-protein",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/artigo-whey-protein.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
       "source": "/guia-suplementos",
       "headers": [
         {

@@ -47,6 +47,7 @@ const EXCLUDED_FILES = new Set([
     'artigo-multivitaminico.html',
     'artigo-omega-3.html',
     'artigo-vitamina-d.html',
+    'artigo-whey-protein.html',
     'guia-suplementos.html'
 ]);
 
@@ -72,6 +73,11 @@ function getPageConfig(fileName) {
         'blog.html'
     ];
     if (highTrafficHubs.includes(fileName)) {
+        return { priority: '0.9', changefreq: 'weekly' };
+    }
+
+    // Calculadoras interativas (alto valor de retenção e SEO)
+    if (fileName.startsWith('calculadora-') || fileName === 'ferramentas.html') {
         return { priority: '0.9', changefreq: 'weekly' };
     }
 
