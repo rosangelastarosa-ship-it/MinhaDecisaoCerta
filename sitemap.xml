@@ -227,7 +227,7 @@
   </url>
   <url>
     <loc>https://www.minhadecisaocerta.com.br/artigo-galaxy-s27-ou-s26</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -419,7 +419,7 @@
   </url>
   <url>
     <loc>https://www.minhadecisaocerta.com.br/artigo-volta-as-aulas-2027-notebook-tablet</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -674,5 +674,11 @@
     <lastmod>2026-12-17</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://www.minhadecisaocerta.com.br/artigo-liquidacoes-janeiro-pos-natal-valem-a-pena</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
 </urlset>
