@@ -567,6 +567,7 @@
     (function() {
       const AMAZON_TAG = 'rosangelaba0b-20';
       const STORAGE_KEY = 'mdc_orcamentos_piso_v2';
+      const LEGACY_PR1_KEY = 'mdc-orcamento-piso-v1';
 
       const PRESETS = {
         vinilico_auto: {
@@ -659,9 +660,24 @@
       }
 
       function parseBR(v) {
-        if (v === null || v === undefined || !String(v).trim()) return NaN;
-        const clean = String(v).trim().replace(/[R$\s]/g, '').replace(/\./g, '').replace(',', '.');
-        return Number(clean);
+        if (v === null || v === undefined) return NaN;
+        let s = String(v).trim().replace(/^R\$\s*/i, '').trim();
+        if (!s || s.length > 35) return NaN;
+        if (s.includes(',')) {
+          if (!/^(?:\d+|\d{1,3}(?:\.\d{3})+),\d+$/.test(s)) return NaN;
+          s = s.replace(/\./g, '').replace(',', '.');
+        } else if (/^\d{1,3}(?:\.\d{3})+$/.test(s)) {
+          s = s.replace(/\./g, '');
+        } else if (!/^\d+(?:\.\d+)?$/.test(s)) {
+          return NaN;
+        }
+        const n = Number(s);
+        return Number.isFinite(n) ? n : NaN;
+      }
+      function ceilSafe(num, den) {
+        if (num <= 0) return 0;
+        const q = num / den;
+        return Math.ceil(q - 1e-9);
       }
       function fmtNum(n) { return Number(n).toFixed(2).replace('.', ','); }
 
@@ -793,9 +809,9 @@
         const area = rooms.reduce((acc, r) => acc + (r.larg * r.comp), 0);
         const perimetroBruto = rooms.reduce((acc, r) => acc + (2 * (r.larg + r.comp)), 0);
         const areaComPerda = area * (1 + perda / 100);
-        const embalagens = Math.ceil(areaComPerda / rend);
-        const custoMat = embalagens * precoEmb;
-        const custoInst = area * instM2;
+        const embalagens = ceilSafe(areaComPerda, rend);
+        const custoMat = Math.round(embalagens * precoEmb * 100) / 100;
+        const custoInst = Math.round(area * instM2 * 100) / 100;
 
         // Rodapés opcionais
         let rodapeAtivo = rodapeCheck.checked;
@@ -813,12 +829,12 @@
           }
           perimetroLiquido = Math.max(0, perimetroBruto - (qtdPortas * largPorta));
           rodapeComPerda = perimetroLiquido * (1 + perda / 100);
-          barrasRodape = rodapeComPerda > 0 ? Math.ceil(rodapeComPerda / compBarra) : 0;
-          custoRodape = barrasRodape * compBarra * precoMetroRodape;
+          barrasRodape = rodapeComPerda > 0 ? ceilSafe(rodapeComPerda, compBarra) : 0;
+          custoRodape = Math.round(barrasRodape * compBarra * precoMetroRodape * 100) / 100;
         }
 
-        const total = custoMat + custoInst + custoRodape;
-        const precoM2 = total / area;
+        const total = Math.round((custoMat + custoInst + custoRodape) * 100) / 100;
+        const precoM2 = Math.round((total / area) * 100) / 100;
 
         document.getElementById('out-qtd-comodos').textContent = rooms.length + (rooms.length === 1 ? ' cômodo' : ' cômodos');
         document.getElementById('out-area').textContent = fmtNum(area) + ' m²';
@@ -892,8 +908,8 @@
           const rVal = isCurrent ? rend : item.rend;
           const pVal = isCurrent ? precoEmb : item.precoEmb;
           const iVal = isCurrent ? instM2 : item.instM2;
-          const embs = Math.ceil(areaComPerda / rVal);
-          const tot = (embs * pVal) + (area * iVal) + (rodapeAtivo ? custoRodape : 0);
+          const embs = ceilSafe(areaComPerda, rVal);
+          const tot = Math.round(((embs * pVal) + (area * iVal) + (rodapeAtivo ? custoRodape : 0)) * 100) / 100;
           const tr = document.createElement('tr');
           if (isCurrent) tr.className = 'active-row';
           tr.innerHTML =
@@ -930,9 +946,7 @@
         return lastState;
       }
 
-      function updateWhatsAppLink() {
-        if (!lastState) return;
-        const s = lastState;
+      function buildWhatsAppUrl(s) {
         const lines = [
           '📐 *Orçamento de Piso — Minha Decisão Certa*',
           '• Revestimento: ' + s.label,
@@ -950,10 +964,99 @@
           lines.push('• Economia vs. quebra-quebra: ' + brl.format(s.ecoReais) + ' (' + s.ecoPct.toFixed(1).replace('.', ',') + '%)');
         }
         lines.push('Simule grátis: https://www.minhadecisaocerta.com.br/calculadora-revestimento-piso');
-        document.getElementById('btn-wpp').href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(lines.join('\n'));
+        return 'https://api.whatsapp.com/send?text=' + encodeURIComponent(lines.join('\n'));
       }
 
-      // Gerar PDF estruturado (identidade MDC)
+      function updateWhatsAppLink() {
+        if (!lastState) return;
+        document.getElementById('btn-wpp').href = buildWhatsAppUrl(lastState);
+      }
+
+      // PDF A4 pesquisável nativo (reconciliado do PR #1, zero dependências)
+      function pdfEscape(str) {
+        return [...String(str).replace(/[–—]/g, '-').replace(/\u00a0/g, ' ')].map(ch => {
+          const n = ch.charCodeAt(0);
+          if (n === 40 || n === 41 || n === 92) return '\\' + ch;
+          if (n >= 32 && n <= 126) return ch;
+          if (n >= 160 && n <= 255) return '\\' + n.toString(8).padStart(3, '0');
+          return '?';
+        }).join('');
+      }
+      function wrapPdfLines(lines) {
+        return lines.flatMap(line => {
+          const chunks = []; let current = '';
+          for (const word of String(line).split(' ')) {
+            if (current && (current + ' ' + word).length > 82) { chunks.push(current); current = ''; }
+            current += (current ? ' ' : '') + word;
+          }
+          if (current) chunks.push(current);
+          return chunks;
+        });
+      }
+      function buildPdfDocument(s) {
+        const agora = new Date().toLocaleString('pt-BR');
+        const rawLines = [
+          'Data de geração: ' + agora,
+          'Revestimento: ' + s.label,
+          'Área total: ' + fmtNum(s.area) + ' m² (' + s.rooms.length + (s.rooms.length === 1 ? ' cômodo)' : ' cômodos)'),
+          ...s.rooms.map(r => '  - ' + r.nome + ': ' + fmtNum(r.larg) + ' m x ' + fmtNum(r.comp) + ' m = ' + fmtNum(r.larg * r.comp) + ' m²'),
+          'Margem de desperdício: ' + s.perda + '% | Material necessário: ' + fmtNum(s.areaComPerda) + ' m²',
+          'Rendimento por embalagem: ' + fmtNum(s.rend) + ' m² | Embalagens: ' + s.embalagens + ' un.',
+          'Custo do piso (material): ' + brl.format(s.custoMat) + ' (' + s.embalagens + ' x ' + brl.format(s.precoEmb) + ')',
+          'Instalação / preparo: ' + brl.format(s.custoInst) + ' (' + brl.format(s.instM2) + '/m²)',
+          ...(s.rodapeAtivo ? ['Rodapés (' + s.qtdPortas + ' portas descontadas): ' + fmtNum(s.rodapeComPerda) + ' m -> ' + s.barrasRodape + ' barras (' + brl.format(s.custoRodape) + ')'] : ['Rodapés: não incluídos']),
+          'TOTAL ESTIMADO: ' + brl.format(s.total) + ' (' + brl.format(s.precoM2) + ' / m²)',
+          ...(s.budgetText ? [s.budgetText.replace(/[✓⚠️]/g, '').trim()] : []),
+          'Comparativo reforma tradicional (' + brl.format(s.custoTradicional) + '): ' +
+            (s.ecoReais >= 0 ? 'economia estimada de ' + brl.format(s.ecoReais) + ' (' + s.ecoPct.toFixed(1).replace('.', ',') + '%).' : 'diferença de +' + brl.format(Math.abs(s.ecoReais)) + '.'),
+          'Aviso: Estimativa gerada na Calculadora de Revestimento de Piso do Minha Decisão Certa.',
+          'Confirme rendimento, preparo da base, EPIs e preços finais na loja antes de comprar.',
+          'https://www.minhadecisaocerta.com.br/calculadora-revestimento-piso'
+        ];
+        const lines = wrapPdfLines(rawLines);
+        const pageLines = 36;
+        const pages = [];
+        for (let i = 0; i < lines.length; i += pageLines) pages.push(lines.slice(i, i + pageLines));
+        const objects = [
+          null,
+          '<< /Type /Catalog /Pages 2 0 R >>',
+          '',
+          '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>',
+          '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'
+        ];
+        const refs = [];
+        pages.forEach((page, index) => {
+          const id = objects.length; refs.push(id + ' 0 R');
+          const txt = (font, size, x, y, str) => 'BT /' + font + ' ' + size + ' Tf 1 0 0 1 ' + x + ' ' + y + ' Tm (' + pdfEscape(str) + ') Tj ET\n';
+          let stream = '0.04 0.07 0.13 rg 0 752 595 90 re f\n0.95 0.72 0.02 rg 0 748 595 4 re f\n1 1 1 rg\n';
+          stream += txt('F2', 20, 36, 803, 'Minha Decisão Certa');
+          stream += txt('F1', 12, 36, 775, 'Reforma Inteligente - Orçamento Estimado de Revestimento de Piso');
+          stream += '0.06 0.09 0.16 rg\n';
+          let y = 718;
+          page.forEach(line => {
+            const bold = line.startsWith('TOTAL ESTIMADO');
+            stream += txt(bold ? 'F2' : 'F1', bold ? 13 : 10.5, 36, y, line);
+            y -= 18;
+          });
+          stream += '0.35 0.41 0.49 rg\n' + txt('F1', 9, 36, 30, 'Minha Decisão Certa | Página ' + (index + 1) + ' de ' + pages.length);
+          objects.push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ' + (id + 1) + ' 0 R >>');
+          objects.push('<< /Length ' + stream.length + ' >>\nstream\n' + stream + 'endstream');
+        });
+        objects[2] = '<< /Type /Pages /Kids [' + refs.join(' ') + '] /Count ' + refs.length + ' >>';
+        let pdf = '%PDF-1.4\n';
+        const offsets = [0];
+        for (let i = 1; i < objects.length; i++) {
+          offsets[i] = pdf.length;
+          pdf += i + ' 0 obj\n' + objects[i] + '\nendobj\n';
+        }
+        const xref = pdf.length;
+        pdf += 'xref\n0 ' + objects.length + '\n0000000000 65535 f \n';
+        offsets.slice(1).forEach(o => { pdf += String(o).padStart(10, '0') + ' 00000 n \n'; });
+        pdf += 'trailer\n<< /Size ' + objects.length + ' /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF\n';
+        return pdf;
+      }
+
+      // Gerar PDF estruturado (baixa PDF A4 pesquisável e atualiza folha de impressão)
       document.getElementById('btn-pdf').addEventListener('click', function() {
         const s = calcular(false);
         if (!s) return;
@@ -986,17 +1089,87 @@
           '<div class="pdf-foot"><strong>Aviso de transparência:</strong> Estimativa gerada pelo usuário na Calculadora de Revestimento de Piso do Minha Decisão Certa. Confirme rendimento, preparo da base e preços finais na loja e com o profissional contratado. Produtos químicos exigem ventilação cruzada e EPIs conforme FISPQ do fabricante.</div>';
 
         trackMDC('budget_pdf_generated', { revestimento: s.tipo, total_brl: Number(s.total.toFixed(2)) });
-        window.print();
+
+        try {
+          const pdfText = buildPdfDocument(s);
+          const bytes = new Uint8Array(pdfText.length);
+          for (let i = 0; i < pdfText.length; i++) bytes[i] = pdfText.charCodeAt(i) & 0xff;
+          const blob = new Blob([bytes], { type: 'application/pdf' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'orcamento-piso-minha-decisao-certa.pdf';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+        } catch (err) {
+          window.print();
+        }
       });
 
-      // Compartilhar WhatsApp tracking
-      document.getElementById('btn-wpp').addEventListener('click', function() {
-        if (lastState) trackMDC('whatsapp_share', { revestimento: lastState.tipo });
+      // Compartilhar WhatsApp sempre sincronizado com os campos atuais
+      document.getElementById('btn-wpp').addEventListener('click', function(e) {
+        const s = calcular(false);
+        if (!s) { e.preventDefault(); return; }
+        this.href = buildWhatsAppUrl(s);
+        trackMDC('whatsapp_share', { revestimento: s.tipo });
       });
 
-      // Salvar localmente (localStorage, sem cadastro)
+      // Salvar localmente (localStorage, sem cadastro) — preserva v2 e importa legado PR #1 se existir
+      function normalizeSavedItem(raw) {
+        if (!raw || typeof raw !== 'object') return null;
+        // Formato atual/anterior da main (mdc_orcamentos_piso_v2)
+        if (raw.tipo && PRESETS[raw.tipo] && Array.isArray(raw.rooms) && raw.rooms.length) {
+          return raw;
+        }
+        // Formato legado do PR #1 (mdc-orcamento-piso-v1)
+        if (raw.type && PRESETS[raw.type] && Array.isArray(raw.rooms) && raw.rooms.length) {
+          const rooms = raw.rooms.map((r, i) => ({
+            nome: r.nome || ('Cômodo ' + (i + 1)),
+            larg: parseBR(r.width) || 4,
+            comp: parseBR(r.length) || 5
+          }));
+          const area = rooms.reduce((a, r) => a + r.larg * r.comp, 0);
+          const perda = parseBR(raw.loss) || 0;
+          const rend = (raw.values && parseBR(raw.values[0])) || PRESETS[raw.type].rend;
+          const precoEmb = (raw.values && parseBR(raw.values[1])) ?? PRESETS[raw.type].precoEmb;
+          const instM2 = (raw.values && parseBR(raw.values[2])) ?? PRESETS[raw.type].instM2;
+          const embs = ceilSafe(area * (1 + perda / 100), rend);
+          const total = Math.round((embs * precoEmb + area * instM2) * 100) / 100;
+          return {
+            data: raw.data || 'Importado da prévia anterior',
+            tipo: raw.type,
+            label: PRESETS[raw.type].label,
+            rooms, area, perda, rend, precoEmb, instM2,
+            orcRaw: raw.budget || '',
+            rodapeAtivo: !!raw.rodape,
+            qtdPortas: 1,
+            largPorta: 0.8,
+            compBarra: 2.4,
+            precoMetroRodape: parseBR(raw.rodapePrice) || 18,
+            total
+          };
+        }
+        return null;
+      }
+
       function loadSaved() {
-        try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (e) { return []; }
+        let list = [];
+        try {
+          const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+          if (Array.isArray(parsed)) list = parsed.map(normalizeSavedItem).filter(Boolean);
+        } catch (e) {}
+        try {
+          const legacyRaw = localStorage.getItem(LEGACY_PR1_KEY);
+          if (legacyRaw) {
+            const conv = normalizeSavedItem(JSON.parse(legacyRaw));
+            if (conv && !list.some(x => x.tipo === conv.tipo && Math.abs(x.area - conv.area) < 0.01 && Math.abs(x.total - conv.total) < 0.01)) {
+              list.push(conv);
+            }
+          }
+        } catch (e) {}
+        return list;
       }
       function renderSaved() {
         const list = loadSaved();
@@ -1066,6 +1239,12 @@
         e.preventDefault();
         calcular(true);
       });
+      document.getElementById('piso-form').addEventListener('input', function() {
+        calcular(false);
+      });
+
+      // API leve para testes automatizados
+      window.PisoCalcMDC = { parseBR, ceilSafe, buildPdfDocument, buildWhatsAppUrl, normalizeSavedItem, calcular, applySaved, loadSaved };
 
       // Inicialização
       createRoomRow('Sala / Quarto 1', '4,00', '5,00');
