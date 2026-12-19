@@ -15,10 +15,10 @@
 /* ------------------------------------------------------------------ */
 
 var CATEGORIES = [
-  { id: 'celulares', label: 'Celulares', guide: 'https://minhadecisaocerta.com.br/celulares.html' },
-  { id: 'notebooks', label: 'Notebooks', guide: 'https://minhadecisaocerta.com.br/notebooks.html' },
-  { id: 'tvs', label: 'TVs de 50"', guide: 'https://minhadecisaocerta.com.br' },
-  { id: 'airfryers', label: 'Air fryers', guide: 'https://minhadecisaocerta.com.br/airfryers.html' }
+  { id: 'celulares', label: 'Celulares', guide: 'https://www.minhadecisaocerta.com.br/celulares' },
+  { id: 'notebooks', label: 'Notebooks', guide: 'https://www.minhadecisaocerta.com.br/notebooks' },
+  { id: 'tvs', label: 'TVs de 50"', guide: 'https://www.minhadecisaocerta.com.br/tvs' },
+  { id: 'airfryers', label: 'Air fryers', guide: 'https://www.minhadecisaocerta.com.br/airfryers' }
 ];
 
 /* spec: { text, num } — num só existe quando o valor é comparável.

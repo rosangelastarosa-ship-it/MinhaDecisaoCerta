@@ -36,6 +36,7 @@ const ROOT_DIR = __dirname;
 const EXCLUDED_FILES = new Set([
     'google20adc17a6599e039.html',
     'index_antigo.html',
+    'review.html',
     'cartao-amazon-baixado.html',
     'massageador-portatil.html',
     'video-romantico.html',
