@@ -37,10 +37,22 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    "name": "Ferramentas Gratuitas — Minha Decisão Certa",
-    "url": "https://www.minhadecisaocerta.com.br/ferramentas",
-    "description": "Central de calculadoras e ferramentas gratuitas do Minha Decisão Certa para aluguel, imóveis, descontos e comparação de produtos."
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "name": "Ferramentas Gratuitas — Minha Decisão Certa",
+        "url": "https://www.minhadecisaocerta.com.br/ferramentas",
+        "inLanguage": "pt-BR",
+        "description": "Central de calculadoras e ferramentas gratuitas do Minha Decisão Certa organizadas por categoria: tecnologia, casa, economia, imóveis, vendas online e esporte."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://www.minhadecisaocerta.com.br/" },
+          { "@type": "ListItem", "position": 2, "name": "Ferramentas Gratuitas", "item": "https://www.minhadecisaocerta.com.br/ferramentas" }
+        ]
+      }
+    ]
   }
   </script>
 
@@ -185,6 +197,97 @@
       background: #ffd038;
       color: #0b1120;
     }
+    .hub-controls {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+    }
+    .hub-search-row {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+    .hub-search-input {
+      flex: 1 1 280px;
+      padding: 0.82rem 1rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.96rem;
+      color: #0f172a;
+      background: #f8fafc;
+    }
+    .hub-search-input:focus {
+      outline: 3px solid rgba(30, 64, 175, 0.25);
+      border-color: #1e40af;
+      background: #ffffff;
+    }
+    .hub-filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .hub-pill {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .hub-pill.active, .hub-pill:hover {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+    .hub-category-group {
+      margin-bottom: 2.5rem;
+    }
+    .hub-category-heading {
+      font-family: 'Archivo', 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0 0 1rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .hub-recommended {
+      background: linear-gradient(135deg, #fffdf5 0%, #eff6ff 100%);
+      border: 1.5px solid #bfdbfe;
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-bottom: 2.25rem;
+    }
+    .hub-recommended-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 0.85rem;
+    }
+    .hub-rec-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 0.55rem 0.95rem;
+      border-radius: 10px;
+      text-decoration: none;
+    }
+    .hub-rec-chip:hover {
+      border-color: #1e40af;
+      color: #1e40af;
+    }
   </style>
 </head>
 <body>
@@ -246,194 +349,325 @@
     </div>
   </section>
 
-  <!-- Cards -->
+  <!-- Cards organizados por categoria + busca local -->
   <main class="hub-section">
-    <div class="tools-grid">
-      <article class="tool-hub-card">
-        <div>
-          <span class="tool-tag">🪟 Novo · Casa &amp; Decoração</span>
-          <h2>Calculadora de Medidas para Cortina</h2>
-          <p>Calcule a largura exata de tecido com franzimento (1,5× a 3,0×), tamanho do varão ou trilho, quantidade de suportes e medida pronta mais próxima.</p>
-          <ul class="tool-features">
-            <li>✓ Largura do vão + sobras laterais (15 cm, 20 cm, 30 cm ou parede inteira)</li>
-            <li>✓ Franzimento leve, ilhós (2×), prega wave (2,5×) e luxo (3×)</li>
-            <li>✓ Sugestão automática de medida comercial pronta + cópia para WhatsApp</li>
-          </ul>
-        </div>
-        <a href="/calculadora-medidas-cortina" class="tool-cta">Calcular Cortina Ideal →</a>
-      </article>
+    <!-- Ferramentas Recomendadas (sem ranking artificial de popularidade) -->
+    <section class="hub-recommended" aria-labelledby="rec-tools-heading">
+      <h2 id="rec-tools-heading" style="font-size: 1.15rem; font-weight: 800; color: #0f172a; margin: 0 0 0.35rem;">⭐ Ferramentas recomendadas para começar</h2>
+      <p style="font-size: 0.92rem; color: #475569; margin: 0;">Atalhos práticos para as decisões de compra mais comuns do dia a dia — todas gratuitas e sem cadastro.</p>
+      <div class="hub-recommended-links">
+        <a href="/calculadora-tamanho-tv" class="hub-rec-chip">📺 Tamanho Ideal de TV</a>
+        <a href="/calculadora-consumo-energia" class="hub-rec-chip">⚡ Consumo de Energia</a>
+        <a href="/calculadora-btus-ar-condicionado" class="hub-rec-chip">❄️ BTUs de Ar-Condicionado</a>
+        <a href="/calculadora-desconto-real" class="hub-rec-chip">🏷️ Desconto Real</a>
+        <a href="/comparador" class="hub-rec-chip">⚖️ Comparador de Produtos</a>
+      </div>
+    </section>
 
-      <article class="tool-hub-card featured">
-        <div>
-          <span class="tool-tag">⚡ Novo · Conta de Luz</span>
-          <h2>Calculadora de Consumo de Energia (kWh e R$)</h2>
-          <p>Descubra quanto gasta por mês na conta de luz sua Air Fryer, geladeira, ar-condicionado, chuveiro ou Smart TV e some vários aparelhos da casa.</p>
-          <ul class="tool-features">
-            <li>✓ Atalhos prontos para Air Fryer, Ar Inverter, Geladeira, TV e Chuveiro</li>
-            <li>✓ Somador de vários aparelhos + bandeira verde, média e vermelha</li>
-            <li>✓ Simulação de economia anual com modelos Selo A / Inverter</li>
-          </ul>
-        </div>
-        <a href="/calculadora-consumo-energia" class="tool-cta">Calcular Conta de Luz →</a>
-      </article>
+    <!-- Busca local e filtros por categoria -->
+    <section class="hub-controls" aria-label="Filtrar ferramentas">
+      <div class="hub-search-row">
+        <label for="tools-search-input" style="font-weight: 700; font-size: 0.92rem; color: #0f172a;">Buscar ferramenta:</label>
+        <input type="search" id="tools-search-input" class="hub-search-input" placeholder="Ex.: TV, energia, BTU, cortina, aluguel, Shopee, notebook, bicicleta...">
+      </div>
+      <div class="hub-filter-pills" role="group" aria-label="Filtrar por categoria">
+        <button type="button" class="hub-pill active" data-cat="todas">Todas (14)</button>
+        <button type="button" class="hub-pill" data-cat="tecnologia">Tecnologia</button>
+        <button type="button" class="hub-pill" data-cat="casa">Casa e Eletrodomésticos</button>
+        <button type="button" class="hub-pill" data-cat="economia">Economia e Consumo</button>
+        <button type="button" class="hub-pill" data-cat="imoveis">Imóveis e Aluguel</button>
+        <button type="button" class="hub-pill" data-cat="vendas">Vendas Online</button>
+        <button type="button" class="hub-pill" data-cat="esporte">Esporte e Lazer</button>
+      </div>
+      <p id="tools-filter-status" aria-live="polite" style="font-size: 0.85rem; color: #475569; margin: 0.85rem 0 0;">Exibindo todas as 14 ferramentas gratuitas.</p>
+    </section>
 
-      <article class="tool-hub-card featured">
-        <div>
-          <span class="tool-tag">❄️ Novo · Verão &amp; Clima</span>
-          <h2>Calculadora de BTUs para Ar-Condicionado</h2>
-          <p>Informe os m² do quarto ou sala, incidência de sol, pessoas e eletrônicos para descobrir a potência certa (9.000 a 30.000 BTUs) e o gasto na conta de luz.</p>
-          <ul class="tool-features">
-            <li>✓ Cálculo exato por área (ou largura × comprimento) e sol poente</li>
-            <li>✓ Estimativa mensal na conta de luz: Split Convencional vs. Inverter</li>
-            <li>✓ Link direto para os melhores Ar-Condicionados Inverter 2026</li>
-          </ul>
-        </div>
-        <a href="/calculadora-btus-ar-condicionado" class="tool-cta">Calcular BTUs Ideais →</a>
-      </article>
+    <!-- Categoria 1: Tecnologia -->
+    <section class="hub-category-group" data-group="tecnologia" aria-labelledby="cat-tec-h">
+      <h2 id="cat-tec-h" class="hub-category-heading">💻 Tecnologia</h2>
+      <div class="tools-grid">
+        <article class="tool-hub-card" data-cat="tecnologia" data-keywords="tv smart tv polegadas distancia sofa rack 4k tamanho">
+          <div>
+            <span class="tool-tag">📺 Tecnologia · Smart TVs</span>
+            <h3>Calculadora de Tamanho Ideal de Smart TV</h3>
+            <p>Informe a distância do sofá e a largura do rack para descobrir a polegada certa (32&quot; a 75&quot;) com modelos conferidos.</p>
+            <ul class="tool-features">
+              <li>✓ Cálculo por distância (1,0 m a 4,5 m) para 4K e Full HD</li>
+              <li>✓ Alerta automático se a TV cabe na largura do seu rack</li>
+              <li>✓ Recomendações prontas de 32&quot; a 75&quot; por perfil de uso</li>
+            </ul>
+          </div>
+          <a href="/calculadora-tamanho-tv" class="tool-cta">Calcular Tamanho da TV →</a>
+        </article>
 
-      <article class="tool-hub-card featured">
-        <div>
-          <span class="tool-tag">✨ Destaque · Aluguel e Imóveis</span>
-          <h2>Calculadora de Aluguel e Imóveis</h2>
-          <p>Suite completa para inquilinos e proprietários tomarem decisões seguras sem depender de planilhas complicadas.</p>
-          <ul class="tool-features">
-            <li>✓ Reajuste anual (IPCA / IGP-M) + mensagem de negociação</li>
-            <li>✓ Multa rescisória proporcional (Art. 4º Lei do Inquilinato)</li>
-            <li>✓ Simulador completo: Alugar ou Financiar? (SAC e Price)</li>
-            <li>✓ Gerador de Recibo em PDF (valor por extenso) + Vistoria</li>
-          </ul>
-        </div>
-        <a href="/calculadora-aluguel" class="tool-cta">Abrir Calculadora de Aluguel →</a>
-      </article>
+        <article class="tool-hub-card" data-cat="tecnologia" data-keywords="notebook laptop ram ssd processador estudo trabalho macbook gamer">
+          <div>
+            <span class="tool-tag">💻 Tecnologia · Notebooks</span>
+            <h3>Calculadora de Notebook Ideal</h3>
+            <p>Escolha seu uso, orçamento, Windows/Linux/macOS e 8GB ou 16GB de RAM para achar o notebook certo sem gastar à toa.</p>
+            <ul class="tool-features">
+              <li>✓ Recomendação exata de CPU, RAM, SSD e placa de vídeo</li>
+              <li>✓ Filtros de Windows pronto, 16GB RAM, Gamer e MacBook</li>
+              <li>✓ Modelos com SSD conferidos por faixa de uso</li>
+            </ul>
+          </div>
+          <a href="/calculadora-notebook" class="tool-cta">Descobrir Notebook Ideal →</a>
+        </article>
 
-      <article class="tool-hub-card featured">
-        <div>
-          <span class="tool-tag">🛒 Novo · Vendedores Online</span>
-          <h2>Calculadora Shopee e Mercado Livre</h2>
-          <p>Simule lucro real, preço ideal pela margem desejada e compare taxas, frete e impostos (MEI/Simples) lado a lado.</p>
-          <ul class="tool-features">
-            <li>✓ Shopee (14% e 20% Frete Grátis) e ML (Clássico e Premium)</li>
-            <li>✓ Fórmula exata de preço ideal sem confundir markup e margem</li>
-            <li>✓ Comparador direto: onde o mesmo produto dá mais lucro</li>
-            <li>✓ Meta de vendas mensais e diárias + resumo para WhatsApp</li>
-          </ul>
-        </div>
-        <a href="/calculadora-marketplace" class="tool-cta">Abrir Calculadora Shopee &amp; ML →</a>
-      </article>
+        <article class="tool-hub-card" data-cat="tecnologia" data-keywords="comparador comparar celulares smartphones notebooks tvs airfryers ficha tecnica">
+          <div>
+            <span class="tool-tag">⚖️ Tecnologia · Comparativo</span>
+            <h3>Comparador de Produtos</h3>
+            <p>Coloque notebooks, smartphones, Smart TVs e air fryers lado a lado para comparar especificações antes de comprar.</p>
+            <ul class="tool-features">
+              <li>✓ Ficha técnica e prós/contras lado a lado</li>
+              <li>✓ Foco em custo-benefício real no Brasil</li>
+              <li>✓ Links verificados para guias completos</li>
+            </ul>
+          </div>
+          <a href="/comparador" class="tool-cta">Abrir Comparador →</a>
+        </article>
+      </div>
+    </section>
 
-      <article class="tool-hub-card">
-        <div>
-          <span class="tool-tag">📺 Novo · Guia de Compra</span>
-          <h2>Calculadora de Tamanho Ideal de Smart TV</h2>
-          <p>Informe a distância do sofá e a largura do rack para descobrir a polegada certa (32&quot; a 75&quot;) com modelos conferidos na Amazon.</p>
-          <ul class="tool-features">
-            <li>✓ Cálculo por distância (1,0 m a 4,5 m) para 4K e Full HD</li>
-            <li>✓ Alerta automático se a TV cabe na largura do seu rack</li>
-            <li>✓ Recomendações prontas de 32&quot; a 75&quot; por perfil de uso</li>
-          </ul>
-        </div>
-        <a href="/calculadora-tamanho-tv" class="tool-cta">Calcular Tamanho da TV →</a>
-      </article>
+    <!-- Categoria 2: Casa e Eletrodomésticos -->
+    <section class="hub-category-group" data-group="casa" aria-labelledby="cat-casa-h">
+      <h2 id="cat-casa-h" class="hub-category-heading">🏠 Casa e Eletrodomésticos</h2>
+      <div class="tools-grid">
+        <article class="tool-hub-card featured" data-cat="casa" data-keywords="ar condicionado btu btus inverter clima calor m2 quarto sala">
+          <div>
+            <span class="tool-tag">❄️ Casa · Climatização</span>
+            <h3>Calculadora de BTUs para Ar-Condicionado</h3>
+            <p>Informe os m² do quarto ou sala, incidência de sol, pessoas e eletrônicos para descobrir a potência certa (9.000 a 30.000 BTUs) e o gasto na conta de luz.</p>
+            <ul class="tool-features">
+              <li>✓ Cálculo exato por área (ou largura × comprimento) e sol poente</li>
+              <li>✓ Estimativa mensal na conta de luz: Split Convencional vs. Inverter</li>
+              <li>✓ Link direto para o guia de Ar-Condicionados Inverter</li>
+            </ul>
+          </div>
+          <a href="/calculadora-btus-ar-condicionado" class="tool-cta">Calcular BTUs Ideais →</a>
+        </article>
 
-      <article class="tool-hub-card">
-        <div>
-          <span class="tool-tag">❄️ Novo · Guia de Compra</span>
-          <h2>Calculadora de Geladeira (Litros e Energia)</h2>
-          <p>Descubra a litragem ideal pelo nº de moradores, quanto uma Inverter economiza na conta de luz e filtre ofertas por voltagem.</p>
-          <ul class="tool-features">
-            <li>✓ Capacidade ideal de 297L a 590L por perfil de cozinha</li>
-            <li>✓ Estimativa real na conta de luz (Convencional vs. Inverter)</li>
-            <li>✓ Filtro por voltagem (127V, 220V e Bivolt) com ofertas Amazon</li>
-          </ul>
-        </div>
-        <a href="/calculadora-geladeira" class="tool-cta">Calcular Geladeira Ideal →</a>
-      </article>
+        <article class="tool-hub-card" data-cat="casa" data-keywords="air fryer airfryer fritadeira litros energia oven 12l 8l cozinha">
+          <div>
+            <span class="tool-tag">🍟 Casa · Cozinha</span>
+            <h3>Calculadora de Air Fryer (Litros e Energia)</h3>
+            <p>Descubra o tamanho certo (3,6L a 12L), quanto a Air Fryer gasta em reais na conta de luz e filtre por 127V/220V.</p>
+            <ul class="tool-features">
+              <li>✓ Capacidade ideal: cesto único, duplo (Dual) ou Oven 12L</li>
+              <li>✓ Custo real em reais por preparo e por mês na conta de luz</li>
+              <li>✓ Modelos conferidos com filtro de voltagem</li>
+            </ul>
+          </div>
+          <a href="/calculadora-airfryer" class="tool-cta">Calcular Air Fryer Ideal →</a>
+        </article>
 
-      <article class="tool-hub-card">
-        <div>
-          <span class="tool-tag">🍟 Novo · Guia de Compra</span>
-          <h2>Calculadora de Air Fryer (Litros e Energia)</h2>
-          <p>Descubra o tamanho certo (3,6L a 12L), quanto a Air Fryer gasta em reais na conta de luz e filtre por 127V/220V.</p>
-          <ul class="tool-features">
-            <li>✓ Capacidade ideal: cesto único, duplo (Dual) ou Oven 12L</li>
-            <li>✓ Custo real em reais por preparo e por mês na conta de luz</li>
-            <li>✓ 10 modelos conferidos na Amazon com filtro de voltagem</li>
-          </ul>
-        </div>
-        <a href="/calculadora-airfryer" class="tool-cta">Calcular Air Fryer Ideal →</a>
-      </article>
+        <article class="tool-hub-card" data-cat="casa" data-keywords="geladeira refrigerador litros energia inverter frost free moradores cozinha">
+          <div>
+            <span class="tool-tag">❄️ Casa · Cozinha</span>
+            <h3>Calculadora de Geladeira (Litros e Energia)</h3>
+            <p>Descubra a litragem ideal pelo nº de moradores, quanto uma Inverter economiza na conta de luz e filtre ofertas por voltagem.</p>
+            <ul class="tool-features">
+              <li>✓ Capacidade ideal de 297L a 590L por perfil de cozinha</li>
+              <li>✓ Estimativa real na conta de luz (Convencional vs. Inverter)</li>
+              <li>✓ Filtro por voltagem (127V, 220V e Bivolt)</li>
+            </ul>
+          </div>
+          <a href="/calculadora-geladeira" class="tool-cta">Calcular Geladeira Ideal →</a>
+        </article>
 
-      <article class="tool-hub-card">
-        <div>
-          <span class="tool-tag">💻 Novo · Guia de Compra</span>
-          <h2>Calculadora de Notebook Ideal</h2>
-          <p>Escolha seu uso, orçamento, Windows/Linux/macOS e 8GB ou 16GB de RAM para achar o notebook certo sem gastar à toa.</p>
-          <ul class="tool-features">
-            <li>✓ Recomendação exata de CPU, RAM, SSD e placa de vídeo</li>
-            <li>✓ Filtros de Windows pronto, 16GB RAM, Gamer e MacBook</li>
-            <li>✓ 10 modelos com SSD conferidos na Amazon</li>
-          </ul>
-        </div>
-        <a href="/calculadora-notebook" class="tool-cta">Descobrir Notebook Ideal →</a>
-      </article>
+        <article class="tool-hub-card" data-cat="casa" data-keywords="maquina de lavar lavadora lava e seca quilos kg edredom lavanderia">
+          <div>
+            <span class="tool-tag">🧺 Casa · Lavanderia</span>
+            <h3>Calculadora de Máquina de Lavar e Lava e Seca</h3>
+            <p>Descubra quantos kg escolher para roupas e edredons (Queen/King), estime o gasto de energia e compare opções.</p>
+            <ul class="tool-features">
+              <li>✓ Capacidade ideal (11kg a 17kg) por moradores e edredom</li>
+              <li>✓ Gasto mensal na conta de luz: só lavagem vs. secagem</li>
+              <li>✓ Lavadoras tradicionais e Lava e Seca com filtro 127V/220V</li>
+            </ul>
+          </div>
+          <a href="/calculadora-lavadora" class="tool-cta">Calcular Quilos Ideais →</a>
+        </article>
 
-      <article class="tool-hub-card">
-        <div>
-          <span class="tool-tag">🚴 Novo · Bike Fit</span>
-          <h2>Calculadora de Tamanho de Bicicleta</h2>
-          <p>Descubra o quadro ideal (15&quot;, 17&quot;, 19&quot; ou 21&quot;), aro e altura do selim pela sua altura/cavalo com 10 bikes na Amazon.</p>
-          <ul class="tool-features">
-            <li>✓ Cálculo de quadro por altura e medida do cavalo</li>
-            <li>✓ Altura ideal do selim pela fórmula de LeMond</li>
-            <li>✓ 10 bicicletas conferidas: urbana aro 26, MTB 29 e elétrica</li>
-          </ul>
-        </div>
-        <a href="/calculadora-bicicleta" class="tool-cta">Calcular Meu Quadro →</a>
-      </article>
+        <article class="tool-hub-card" data-cat="casa" data-keywords="cortina medidas janela varao trilho franzimento ilhos wave prega decoracao">
+          <div>
+            <span class="tool-tag">🪟 Casa · Decoração</span>
+            <h3>Calculadora de Medidas para Cortina</h3>
+            <p>Calcule a largura exata de tecido com franzimento (1,5× a 3,0×), tamanho do varão ou trilho, quantidade de suportes e medida pronta mais próxima.</p>
+            <ul class="tool-features">
+              <li>✓ Largura do vão + sobras laterais (15 cm, 20 cm, 30 cm ou parede inteira)</li>
+              <li>✓ Franzimento leve, ilhós (2×), prega wave (2,5×) e luxo (3×)</li>
+              <li>✓ Sugestão automática de medida comercial pronta + cópia para WhatsApp</li>
+            </ul>
+          </div>
+          <a href="/calculadora-medidas-cortina" class="tool-cta">Calcular Cortina Ideal →</a>
+        </article>
+      </div>
+    </section>
 
-      <article class="tool-hub-card">
-        <div>
-          <span class="tool-tag">🧺 Novo · Lavanderia</span>
-          <h2>Calculadora de Máquina de Lavar e Lava e Seca</h2>
-          <p>Descubra quantos kg escolher para roupas e edredons (Queen/King), estime o gasto de energia e compare 10 ofertas na Amazon.</p>
-          <ul class="tool-features">
-            <li>✓ Capacidade ideal (11kg a 17kg) por moradores e edredom</li>
-            <li>✓ Gasto mensal na conta de luz: só lavagem vs. secagem</li>
-            <li>✓ 7 lavadoras tradicionais + 3 Lava e Seca com filtro 127V/220V</li>
-          </ul>
-        </div>
-        <a href="/calculadora-lavadora" class="tool-cta">Calcular Quilos Ideais →</a>
-      </article>
+    <!-- Categoria 3: Economia e Consumo -->
+    <section class="hub-category-group" data-group="economia" aria-labelledby="cat-eco-h">
+      <h2 id="cat-eco-h" class="hub-category-heading">⚡ Economia e Consumo</h2>
+      <div class="tools-grid">
+        <article class="tool-hub-card featured" data-cat="economia" data-keywords="energia kwh conta de luz tarifa watts consumo eletrodomesticos">
+          <div>
+            <span class="tool-tag">⚡ Economia · Conta de Luz</span>
+            <h3>Calculadora de Consumo de Energia (kWh e R$)</h3>
+            <p>Descubra quanto gasta por mês na conta de luz sua Air Fryer, geladeira, ar-condicionado, chuveiro ou Smart TV e some vários aparelhos da casa.</p>
+            <ul class="tool-features">
+              <li>✓ Atalhos prontos para Air Fryer, Ar Inverter, Geladeira, TV e Chuveiro</li>
+              <li>✓ Somador de vários aparelhos + bandeira verde, média e vermelha</li>
+              <li>✓ Simulação de economia anual com modelos Selo A / Inverter</li>
+            </ul>
+          </div>
+          <a href="/calculadora-consumo-energia" class="tool-cta">Calcular Conta de Luz →</a>
+        </article>
 
-      <article class="tool-hub-card">
-        <div>
-          <span class="tool-tag">🏷️ Compras &amp; Promoções</span>
-          <h2>Calculadora de Desconto Real</h2>
-          <p>Descubra na hora se uma promoção é oferta de verdade ou a famosa "metade do dobro", somando frete e cupom.</p>
-          <ul class="tool-features">
-            <li>✓ Compara preço histórico vs. preço promocional</li>
-            <li>✓ Alerta automático de maquiagem de preço ("de/por")</li>
-            <li>✓ Calcula valor final com cupom, frete e parcelas</li>
-          </ul>
-        </div>
-        <a href="/calculadora-desconto-real" class="tool-cta">Abrir Calculadora de Desconto →</a>
-      </article>
+        <article class="tool-hub-card" data-cat="economia" data-keywords="desconto promocao black friday natal metade do dobro cupom frete parcelas">
+          <div>
+            <span class="tool-tag">🏷️ Economia · Promoções</span>
+            <h3>Calculadora de Desconto Real</h3>
+            <p>Descubra na hora se uma promoção é oferta de verdade ou a famosa &quot;metade do dobro&quot;, somando frete e cupom.</p>
+            <ul class="tool-features">
+              <li>✓ Compara preço histórico vs. preço promocional</li>
+              <li>✓ Alerta automático de maquiagem de preço (&quot;de/por&quot;)</li>
+              <li>✓ Calcula valor final com cupom, frete e parcelas</li>
+            </ul>
+          </div>
+          <a href="/calculadora-desconto-real" class="tool-cta">Abrir Calculadora de Desconto →</a>
+        </article>
 
-      <article class="tool-hub-card">
-        <div>
-          <span class="tool-tag">⚖️ Especificações</span>
-          <h2>Comparador de Produtos</h2>
-          <p>Coloque notebooks, smartphones, Smart TVs, air fryers e eletrodomésticos lado a lado antes de passar o cartão.</p>
-          <ul class="tool-features">
-            <li>✓ Ficha técnica e prós/contras lado a lado</li>
-            <li>✓ Foco em custo-benefício real no Brasil</li>
-            <li>✓ Links verificados em lojas confiáveis</li>
-          </ul>
-        </div>
-        <a href="/comparador" class="tool-cta">Abrir Comparador →</a>
-      </article>
-    </div>
+        <article class="tool-hub-card featured" data-cat="economia" data-keywords="a vista parcelado pix cartao juros parcelas entrada comparacao financeira">
+          <div>
+            <span class="tool-tag">💳 Novo · Economia</span>
+            <h3>Calculadora À Vista ou Parcelado</h3>
+            <p>Compare o valor total à vista contra o parcelado com entrada e taxas adicionais, vendo diferença em reais, percentual e juros implícitos.</p>
+            <ul class="tool-features">
+              <li>✓ Soma parcelas, entrada e taxas extras automaticamente</li>
+              <li>✓ Mostra diferença exata em R$ e em porcentagem (%)</li>
+              <li>✓ Estima a taxa mensal implícita de forma objetiva</li>
+            </ul>
+          </div>
+          <a href="/calculadora-avista-ou-parcelado" class="tool-cta">Comparar À Vista ou Parcelado →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Categoria 4: Imóveis e Aluguel -->
+    <section class="hub-category-group" data-group="imoveis" aria-labelledby="cat-imov-h">
+      <h2 id="cat-imov-h" class="hub-category-heading">🏢 Imóveis e Aluguel</h2>
+      <div class="tools-grid">
+        <article class="tool-hub-card featured" data-cat="imoveis" data-keywords="aluguel imovel ipca igpm multa rescisao financiamento sac price recibo pdf">
+          <div>
+            <span class="tool-tag">✨ Imóveis · Suite Completa</span>
+            <h3>Calculadora de Aluguel, Financiamento e Recibo PDF</h3>
+            <p>Suite completa para inquilinos e proprietários tomarem decisões seguras sem depender de planilhas complicadas.</p>
+            <ul class="tool-features">
+              <li>✓ Reajuste anual (IPCA / IGP-M) + mensagem de negociação</li>
+              <li>✓ Multa rescisória proporcional (Art. 4º Lei do Inquilinato)</li>
+              <li>✓ Simulador completo: Alugar ou Financiar? (SAC e Price)</li>
+              <li>✓ Gerador de Recibo em PDF (valor por extenso) + Vistoria</li>
+            </ul>
+          </div>
+          <a href="/calculadora-aluguel" class="tool-cta">Abrir Calculadora de Aluguel →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Categoria 5: Vendas Online -->
+    <section class="hub-category-group" data-group="vendas" aria-labelledby="cat-vend-h">
+      <h2 id="cat-vend-h" class="hub-category-heading">🛒 Vendas Online</h2>
+      <div class="tools-grid">
+        <article class="tool-hub-card featured" data-cat="vendas" data-keywords="shopee mercado livre taxa comissao lucro margem precificacao vendedor marketplace">
+          <div>
+            <span class="tool-tag">🛒 Vendas · Marketplaces</span>
+            <h3>Calculadora Shopee e Mercado Livre</h3>
+            <p>Simule lucro real, preço ideal pela margem desejada e compare taxas, frete e impostos (MEI/Simples) lado a lado.</p>
+            <ul class="tool-features">
+              <li>✓ Shopee (14% e 20% Frete Grátis) e ML (Clássico e Premium)</li>
+              <li>✓ Fórmula exata de preço ideal sem confundir markup e margem</li>
+              <li>✓ Comparador direto: onde o mesmo produto dá mais lucro</li>
+              <li>✓ Meta de vendas mensais e diárias + resumo para WhatsApp</li>
+            </ul>
+          </div>
+          <a href="/calculadora-marketplace" class="tool-cta">Abrir Calculadora Shopee &amp; ML →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Categoria 6: Esporte e Lazer -->
+    <section class="hub-category-group" data-group="esporte" aria-labelledby="cat-esp-h">
+      <h2 id="cat-esp-h" class="hub-category-heading">🚴 Esporte e Lazer</h2>
+      <div class="tools-grid">
+        <article class="tool-hub-card" data-cat="esporte" data-keywords="bicicleta bike quadro aro 29 26 selim altura cavalo bike fit mtb">
+          <div>
+            <span class="tool-tag">🚴 Esporte · Bike Fit</span>
+            <h3>Calculadora de Tamanho de Bicicleta</h3>
+            <p>Descubra o quadro ideal (15&quot;, 17&quot;, 19&quot; ou 21&quot;), aro e altura do selim pela sua altura/cavalo.</p>
+            <ul class="tool-features">
+              <li>✓ Cálculo de quadro por altura e medida do cavalo</li>
+              <li>✓ Altura ideal do selim pela fórmula de LeMond</li>
+              <li>✓ Referências para urbana aro 26, MTB 29 e elétrica</li>
+            </ul>
+          </div>
+          <a href="/calculadora-bicicleta" class="tool-cta">Calcular Meu Quadro →</a>
+        </article>
+      </div>
+    </section>
   </main>
+
+  <script>
+    (function() {
+      const input = document.getElementById('tools-search-input');
+      const pills = document.querySelectorAll('.hub-pill');
+      const groups = document.querySelectorAll('.hub-category-group');
+      const cards = document.querySelectorAll('.tool-hub-card');
+      const status = document.getElementById('tools-filter-status');
+      let activeCat = 'todas';
+
+      function norm(s) {
+        return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      }
+
+      function applyFilter() {
+        const q = norm(input ? input.value.trim() : '');
+        let visibleCount = 0;
+        cards.forEach(card => {
+          const cat = card.getAttribute('data-cat');
+          const text = norm(card.textContent + ' ' + (card.getAttribute('data-keywords') || ''));
+          const matchCat = (activeCat === 'todas' || cat === activeCat);
+          const matchQ = (!q || text.includes(q));
+          const show = matchCat && matchQ;
+          card.style.display = show ? '' : 'none';
+          if (show) visibleCount++;
+        });
+        groups.forEach(g => {
+          const hasVisible = Array.from(g.querySelectorAll('.tool-hub-card')).some(c => c.style.display !== 'none');
+          g.style.display = hasVisible ? '' : 'none';
+        });
+        if (status) {
+          if (visibleCount === 0) {
+            status.textContent = 'Nenhuma ferramenta encontrada para essa busca. Limpe o filtro para ver todas as 13 opções.';
+          } else if (visibleCount === cards.length) {
+            status.textContent = 'Exibindo todas as ' + cards.length + ' ferramentas gratuitas.';
+          } else {
+            status.textContent = 'Exibindo ' + visibleCount + ' ferramenta(s) correspondente(s).';
+          }
+        }
+      }
+
+      if (input) input.addEventListener('input', applyFilter);
+      pills.forEach(p => {
+        p.addEventListener('click', () => {
+          pills.forEach(x => x.classList.remove('active'));
+          p.classList.add('active');
+          activeCat = p.getAttribute('data-cat');
+          applyFilter();
+        });
+      });
+    })();
+  </script>
 
   <!-- Footer Padrão do Site -->
   <footer id="footer-section">

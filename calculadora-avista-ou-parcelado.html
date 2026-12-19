@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="HD6C01fIjD6g9HzuyVJbt-RWDHEgVG-8IicQsOv3Idw" />
+  <meta name="robots" content="index, follow, max-image-preview:large">
+
+  <title>Calculadora À Vista ou Parcelado (Grátis e Online) | MDC</title>
+  <meta name="description" content="Compare grátis e online se vale pagar à vista ou parcelado: veja o total pago, diferença em reais, percentual e juros implícitos em segundos.">
+  <meta name="author" content="Rosangela Santa Rosa">
+  <link rel="canonical" href="https://www.minhadecisaocerta.com.br/calculadora-avista-ou-parcelado">
+  <link rel="icon" type="image/png" href="/img/favicon.png">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Minha Decisão Certa">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://www.minhadecisaocerta.com.br/calculadora-avista-ou-parcelado">
+  <meta property="og:title" content="Calculadora À Vista ou Parcelado (Grátis e Online)">
+  <meta property="og:description" content="Informe preço à vista, valor e número de parcelas, entrada e taxas para comparar o valor total e a diferença real em reais e porcentagem.">
+  <meta property="og:image" content="https://www.minhadecisaocerta.com.br/img/capa-seo.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Calculadora À Vista ou Parcelado (Grátis e Online)">
+  <meta name="twitter:description" content="Compare total pago, diferença em reais e percentual entre pagar à vista ou parcelado.">
+  <meta name="twitter:image" content="https://www.minhadecisaocerta.com.br/img/capa-seo.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Calculadora À Vista ou Parcelado — Minha Decisão Certa",
+        "url": "https://www.minhadecisaocerta.com.br/calculadora-avista-ou-parcelado",
+        "inLanguage": "pt-BR",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://www.minhadecisaocerta.com.br/" },
+          { "@type": "ListItem", "position": 2, "name": "Ferramentas", "item": "https://www.minhadecisaocerta.com.br/ferramentas" },
+          { "@type": "ListItem", "position": 3, "name": "Calculadora À Vista ou Parcelado", "item": "https://www.minhadecisaocerta.com.br/calculadora-avista-ou-parcelado" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Como calcular a diferença entre pagar à vista ou parcelado?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Multiplique o valor da parcela pelo número de parcelas, some a entrada e eventuais taxas adicionais, e compare o total com o preço à vista. A diferença mostra exatamente quanto você paga a mais (ou a menos) em reais e em porcentagem."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Parcelar sem juros sempre vale mais a pena?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Depende da sua organização financeira. Quando o total parcelado é igual ao preço à vista (0% de diferença), o dinheiro não perde valor no curto prazo, mas parcelas longas comprometem o limite e o orçamento mensal. Já quando há desconto real no Pix, pagar à vista reduz o custo total."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid #1e40af; outline-offset: 2px; }
+    .calc-hero {
+      background: linear-gradient(135deg, #0b1120 0%, #1e293b 100%);
+      color: #ffffff; padding: 3rem 1.25rem; border-bottom: 4px solid #f2b705;
+    }
+    .calc-hero-inner { max-width: 980px; margin: 0 auto; }
+    .calc-hero h1 { font-size: clamp(1.8rem, 4vw, 2.75rem); font-weight: 800; margin: 0 0 0.7rem; color: #ffffff; }
+    .calc-hero p { font-size: 1.02rem; color: #cbd5e1; max-width: 720px; line-height: 1.6; margin: 0; }
+    .calc-wrap { max-width: 980px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem; align-items: start; }
+    @media (max-width: 800px) { .calc-grid { grid-template-columns: 1fr; } }
+    .calc-card {
+      background: #ffffff; border: 1px solid #cbd5e1; border-radius: 16px; padding: 1.6rem;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    }
+    .field-group { margin-bottom: 1.05rem; }
+    .field-group label { display: block; font-weight: 700; font-size: 0.92rem; color: #0f172a; margin-bottom: 0.35rem; }
+    .field-group input {
+      width: 100%; padding: 0.78rem 0.95rem; border: 1.5px solid #cbd5e1; border-radius: 10px;
+      font-size: 1rem; color: #0f172a; background: #f8fafc; box-sizing: border-box;
+    }
+    .field-group small { display: block; font-size: 0.8rem; color: #64748b; margin-top: 0.25rem; }
+    .calc-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.25rem; }
+    .btn-primary-calc {
+      flex: 1 1 180px; background: #0f172a; color: #ffffff; border: none; border-radius: 10px;
+      padding: 0.9rem 1.25rem; font-weight: 800; font-size: 0.98rem; cursor: pointer;
+    }
+    .btn-primary-calc:hover { background: #1e40af; }
+    .btn-secondary-calc {
+      background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; border-radius: 10px;
+      padding: 0.9rem 1.1rem; font-weight: 700; font-size: 0.92rem; cursor: pointer;
+    }
+    .error-msg {
+      display: none; background: #fef2f2; border: 1px solid #fca5a5; color: #991b1b;
+      border-radius: 10px; padding: 0.8rem 1rem; margin-top: 1rem; font-size: 0.9rem; font-weight: 600;
+    }
+    .result-box { display: grid; gap: 0.9rem; }
+    .metric-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+      padding: 0.85rem 1rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px;
+    }
+    .metric-row.highlight { background: #eff6ff; border-color: #93c5fd; }
+    .metric-label { font-size: 0.9rem; color: #475569; font-weight: 600; }
+    .metric-val { font-size: 1.15rem; font-weight: 800; color: #0f172a; }
+    .verdict-summary {
+      background: #fffbeb; border: 1.5px solid #f59e0b; border-radius: 12px;
+      padding: 1rem 1.15rem; font-size: 0.94rem; color: #451a03; line-height: 1.6;
+    }
+    .related-links {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 2.25rem;
+    }
+    .related-link-card {
+      background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 1.1rem;
+      text-decoration: none; color: #0f172a; font-weight: 700; font-size: 0.94rem;
+    }
+    .related-link-card:hover { border-color: #1e40af; color: #1e40af; }
+  </style>
+</head>
+<body>
+  <div class="top-bar" id="top-announcement-bar">
+    Guias e comparativos imparciais. Podemos receber comissão por links, sem custo extra e sem alterar nossas recomendações. <a href="/divulgacao-afiliados" style="color: inherit; text-decoration: underline; font-weight: 700; margin-left: 6px;">✓ Transparência</a>
+  </div>
+
+  <header id="main-header">
+    <div class="container nav-container">
+      <a href="/" class="logo" id="logo-anchor">
+        <img width="32" height="32" src="/img/favicon.png" alt="Logo Minha Decisão Certa" style="width: 32px; height: 32px; object-fit: contain;">
+        <span>Minha<span class="logo-highlight">Decisão</span>Certa</span>
+      </a>
+      <div style="display: flex; gap: 16px; align-items: center;" class="header-quick-links">
+        <a href="/ferramentas" style="font-family: var(--font-heading); font-weight: 700; font-size: 0.9rem; color: #1e40af;">🧮 Ferramentas</a>
+        <a href="/blog" style="font-family: var(--font-heading); font-weight: 600; font-size: 0.9rem; color: var(--text-main);">Blog</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="calc-hero">
+    <div class="calc-hero-inner">
+      <div style="display:inline-block;background:rgba(242,183,5,0.18);border:1px solid rgba(242,183,5,0.5);color:#fde68a;font-weight:800;font-size:0.8rem;padding:4px 12px;border-radius:999px;margin-bottom:0.85rem;">💳 Ferramenta Gratuita · Sem Cadastro</div>
+      <h1>Calculadora À Vista ou Parcelado</h1>
+      <p>Compare de forma objetiva o total pago à vista contra o total parcelado (incluindo entrada e taxas adicionais), com diferença em reais, percentual e taxa mensal implícita.</p>
+    </div>
+  </section>
+
+  <main class="calc-wrap">
+    <div class="calc-grid">
+      <section class="calc-card" aria-labelledby="form-heading">
+        <h2 id="form-heading" style="font-size: 1.25rem; font-weight: 800; color: #0f172a; margin: 0 0 1rem;">Informe os valores da compra</h2>
+        <form id="avista-form" novalidate>
+          <div class="field-group">
+            <label for="preco-avista">Preço à vista (R$)</label>
+            <input type="text" id="preco-avista" inputmode="decimal" value="2000,00" placeholder="Ex.: 2000,00" required>
+            <small>Valor final no Pix, boleto ou 1x com desconto.</small>
+          </div>
+          <div class="field-group">
+            <label for="valor-parcela">Valor de cada parcela (R$)</label>
+            <input type="text" id="valor-parcela" inputmode="decimal" value="225,00" placeholder="Ex.: 225,00" required>
+          </div>
+          <div class="field-group">
+            <label for="num-parcelas">Número de parcelas</label>
+            <input type="number" id="num-parcelas" min="1" max="120" step="1" value="10" required>
+          </div>
+          <div class="field-group">
+            <label for="valor-entrada">Entrada (R$) — opcional</label>
+            <input type="text" id="valor-entrada" inputmode="decimal" value="0,00" placeholder="0,00">
+          </div>
+          <div class="field-group">
+            <label for="taxas-adicionais">Taxas adicionais ou frete extra no parcelado (R$) — opcional</label>
+            <input type="text" id="taxas-adicionais" inputmode="decimal" value="0,00" placeholder="0,00">
+          </div>
+          <div class="calc-actions">
+            <button type="submit" class="btn-primary-calc">Comparar agora</button>
+            <button type="button" id="btn-limpar" class="btn-secondary-calc">Limpar</button>
+          </div>
+          <div id="calc-error" class="error-msg" role="alert"></div>
+        </form>
+      </section>
+
+      <section class="calc-card" aria-labelledby="res-heading">
+        <h2 id="res-heading" style="font-size: 1.25rem; font-weight: 800; color: #0f172a; margin: 0 0 1rem;">Comparação objetiva</h2>
+        <div id="result-area" class="result-box" aria-live="polite">
+          <div class="metric-row">
+            <span class="metric-label">Total à vista</span>
+            <span class="metric-val" id="out-avista">R$ 2.000,00</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">Total parcelado (parcelas + entrada + taxas)</span>
+            <span class="metric-val" id="out-parcelado">R$ 2.250,00</span>
+          </div>
+          <div class="metric-row highlight">
+            <span class="metric-label">Diferença em reais</span>
+            <span class="metric-val" id="out-diff-rs">+ R$ 250,00</span>
+          </div>
+          <div class="metric-row highlight">
+            <span class="metric-label">Diferença percentual</span>
+            <span class="metric-val" id="out-diff-pct">+ 12,50%</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">Juros implícitos estimados (a.m.)</span>
+            <span class="metric-val" id="out-taxa-am">2,14% a.m.</span>
+          </div>
+          <div class="verdict-summary" id="out-resumo">
+            Pagar parcelado custa <strong>R$ 250,00 (12,50%) a mais</strong> do que pagar à vista.
+          </div>
+        </div>
+        <p style="font-size: 0.82rem; color: #64748b; line-height: 1.55; margin-top: 1.1rem;">
+          <strong>Premissas do cálculo:</strong> o total parcelado soma <code>(valor da parcela × nº de parcelas) + entrada + taxas adicionais</code>. A taxa mensal implícita é estimada por juros compostos sobre o saldo financiado (<code>preço à vista − entrada</code>) sem considerar rendimento de aplicações financeiras ou inflação. Esta ferramenta tem caráter informativo e não constitui recomendação financeira personalizada.
+        </p>
+      </section>
+    </div>
+
+    <div class="related-links" aria-label="Ferramentas e guias relacionados">
+      <a href="/calculadora-desconto-real" class="related-link-card">🏷️ Calculadora de Desconto Real →</a>
+      <a href="/artigo-liquidacoes-janeiro-pos-natal-valem-a-pena" class="related-link-card">📅 Guia de Liquidações de Janeiro 2027 →</a>
+      <a href="/ferramentas" class="related-link-card">🧮 Ver todas as ferramentas gratuitas →</a>
+    </div>
+  </main>
+
+  <footer id="footer-section">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2026 Minha Decisão Certa — por Rosangela Santa Rosa. Todos os direitos reservados.</p>
+        <div class="footer-legal-links">
+          <a href="/sobre">Sobre Nós</a>
+          <a href="/divulgacao-afiliados">Afiliados</a>
+          <a href="/privacidade">Privacidade</a>
+          <a href="/contato">Contato</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      const form = document.getElementById('avista-form');
+      const errBox = document.getElementById('calc-error');
+      const brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+
+      function parseBR(str) {
+        if (!str || !String(str).trim()) return 0;
+        const clean = String(str).trim().replace(/[R$\s]/g, '').replace(/\./g, '').replace(',', '.');
+        return Number(clean);
+      }
+
+      function estimateMonthlyRate(pv, pmt, n) {
+        if (pv <= 0 || pmt <= 0 || n <= 0) return 0;
+        if (pmt * n <= pv) return 0;
+        let low = 0.0, high = 1.0;
+        for (let i = 0; i < 60; i++) {
+          const mid = (low + high) / 2;
+          const calcPv = pmt * (1 - Math.pow(1 + mid, -n)) / mid;
+          if (calcPv > pv) low = mid;
+          else high = mid;
+        }
+        return ((low + high) / 2) * 100;
+      }
+
+      function showError(msg) {
+        errBox.textContent = msg;
+        errBox.style.display = 'block';
+      }
+
+      function clearError() {
+        errBox.textContent = '';
+        errBox.style.display = 'none';
+      }
+
+      function calcular() {
+        clearError();
+        const avista = parseBR(document.getElementById('preco-avista').value);
+        const parcela = parseBR(document.getElementById('valor-parcela').value);
+        const n = parseInt(document.getElementById('num-parcelas').value, 10);
+        const entrada = parseBR(document.getElementById('valor-entrada').value);
+        const taxas = parseBR(document.getElementById('taxas-adicionais').value);
+
+        if (isNaN(avista) || avista <= 0) return showError('Informe um preço à vista válido maior que zero.');
+        if (isNaN(parcela) || parcela <= 0) return showError('Informe um valor de parcela válido maior que zero.');
+        if (isNaN(n) || n < 1 || n > 120) return showError('Informe um número de parcelas entre 1 e 120.');
+        if (isNaN(entrada) || entrada < 0) return showError('A entrada não pode ser negativa.');
+        if (isNaN(taxas) || taxas < 0) return showError('As taxas adicionais não podem ser negativas.');
+
+        const totalParcelado = (parcela * n) + entrada + taxas;
+        const diffRs = totalParcelado - avista;
+        const diffPct = (diffRs / avista) * 100;
+        const saldoFinanciado = Math.max(0, avista - entrada);
+        const taxaAm = diffRs > 0.01 && saldoFinanciado > 0 ? estimateMonthlyRate(saldoFinanciado, parcela + (taxas / n), n) : 0;
+
+        document.getElementById('out-avista').textContent = brl.format(avista);
+        document.getElementById('out-parcelado').textContent = brl.format(totalParcelado);
+
+        const sinal = diffRs > 0.005 ? '+ ' : (diffRs < -0.005 ? '- ' : '');
+        document.getElementById('out-diff-rs').textContent = sinal + brl.format(Math.abs(diffRs));
+        document.getElementById('out-diff-pct').textContent = sinal + Math.abs(diffPct).toFixed(2).replace('.', ',') + '%';
+        document.getElementById('out-taxa-am').textContent = taxaAm > 0 ? taxaAm.toFixed(2).replace('.', ',') + '% a.m.' : '0,00% (sem acréscimo)';
+
+        const resumo = document.getElementById('out-resumo');
+        if (diffRs > 0.01) {
+          resumo.innerHTML = 'O parcelamento custa <strong>' + brl.format(diffRs) + ' (' + diffPct.toFixed(2).replace('.', ',') + '%) a mais</strong> do que pagar à vista. Avalie se esse acréscimo compensa para o seu fluxo de caixa mensal.';
+        } else if (diffRs < -0.01) {
+          resumo.innerHTML = 'Pelos números informados, o total parcelado fica <strong>' + brl.format(Math.abs(diffRs)) + ' menor</strong> que o valor à vista — confira se os valores de entrada e parcelas foram digitados corretamente.';
+        } else {
+          resumo.innerHTML = 'Os dois valores totais são <strong>iguais (0% de acréscimo)</strong>. Nesse cenário, a escolha depende apenas da sua preferência entre manter reserva ou evitar parcelas no orçamento mensal.';
+        }
+      }
+
+      form.addEventListener('submit', function(e) { e.preventDefault(); calcular(); });
+      document.getElementById('btn-limpar').addEventListener('click', function() {
+        document.getElementById('preco-avista').value = '';
+        document.getElementById('valor-parcela').value = '';
+        document.getElementById('num-parcelas').value = '10';
+        document.getElementById('valor-entrada').value = '0,00';
+        document.getElementById('taxas-adicionais').value = '0,00';
+        clearError();
+      });
+      calcular();
+    })();
+  </script>
+  <script src="/js/main.js"></script>
+  <script src="/js/search.js"></script>
+</body>
+</html>
