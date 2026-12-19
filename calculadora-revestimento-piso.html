@@ -30,48 +30,46 @@
 
   <script type="application/ld+json">
   {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebApplication",
-        "name": "Calculadora de Revestimento de Piso — Minha Decisão Certa",
-        "url": "https://www.minhadecisaocerta.com.br/calculadora-revestimento-piso",
-        "inLanguage": "pt-BR",
-        "applicationCategory": "UtilitiesApplication",
-        "operatingSystem": "Web",
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" }
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://www.minhadecisaocerta.com.br/" },
-          { "@type": "ListItem", "position": 2, "name": "Reforma Inteligente", "item": "https://www.minhadecisaocerta.com.br/reforma-inteligente" },
-          { "@type": "ListItem", "position": 3, "name": "Calculadora de Revestimento de Piso", "item": "https://www.minhadecisaocerta.com.br/calculadora-revestimento-piso" }
-        ]
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Qual margem de desperdício usar ao calcular piso ou revestimento?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Para cômodos retangulares simples, costuma-se usar 10% de margem para recortes e sobras (5% a 10% em vinílicos retos; 10% a 15% em assentamento diagonal ou ambientes com muitos recortes)."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Devo usar o rendimento exato da embalagem do fabricante?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Sim. Cada marca e linha tem rendimento próprio por caixa, galão ou kit (por exemplo, caixas de vinílico variam de 1,65 m² a 3,58 m²; tintas epóxi exigem 2 a 3 demãos). Ajuste o campo de rendimento com o dado exato do rótulo."
-            }
-          }
-        ]
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Calculadora de Revestimento de Piso — Minha Decisão Certa",
+      "url": "https://www.minhadecisaocerta.com.br/calculadora-revestimento-piso",
+      "inLanguage": "pt-BR",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "BRL"
       }
-    ]
-  }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Início",
+          "item": "https://www.minhadecisaocerta.com.br/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Reforma Inteligente",
+          "item": "https://www.minhadecisaocerta.com.br/reforma-inteligente"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Calculadora de Revestimento de Piso",
+          "item": "https://www.minhadecisaocerta.com.br/calculadora-revestimento-piso"
+        }
+      ]
+    }
+  ]
+}
   </script>
 
   <style>
@@ -127,6 +125,37 @@
       text-decoration: none; color: #0f172a; font-weight: 700; font-size: 0.92rem;
     }
     .guide-link-btn:hover { border-color: #1e40af; color: #1e40af; }
+    .calc-wrap, .calc-wrap * { box-sizing: border-box; }
+    .calc-wrap [hidden] { display: none !important; }
+    .calc-grid > *, .calc-card { min-width: 0; }
+    .room-card { border: 1px solid #cbd5e1; border-radius: 10px; padding: 0.85rem; margin: 0 0 1rem; min-width: 0; }
+    .room-card legend { padding: 0 .35rem; font-weight: 700; color: #0f172a; }
+    .room-card .field-group:last-child { margin-bottom: .4rem; }
+    .check-label { display: flex; gap: .6rem; align-items: center; color: #0f172a; font-weight: 600; }
+    .check-label input { width: 20px; height: 20px; flex: none; }
+    #rodape-config { margin-top: .75rem; }
+    .calc-help { font-size: .86rem; color: #475569; line-height: 1.6; margin: .75rem 0; }
+    .secondary-btn { background: #f8fafc; border: 1px solid #94a3b8; color: #0f172a; border-radius: 10px; padding: .7rem .9rem; min-height: 44px; font: inherit; font-size: .88rem; font-weight: 700; cursor: pointer; }
+    .secondary-btn:hover:not(:disabled) { background: #e0e7ff; border-color: #1e40af; }
+    .secondary-btn:disabled { opacity: .5; cursor: not-allowed; }
+    .calc-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-top: 1rem; }
+    .calc-actions #download-pdf { grid-column: 1 / -1; background: #0f172a; color: white; }
+    .calc-notice { padding: .8rem; border-radius: 10px; margin-top: .8rem; border: 1px solid #93c5fd; background: #eff6ff; color: #0f172a; font-weight: 700; }
+    .calc-notice[data-state="ok"] { background: #ecfdf5; border-color: #86efac; color: #14532d; }
+    .calc-notice[data-state="over"] { background: #fff7ed; border-color: #fdba74; color: #9a3412; }
+    .res-val { text-align: right; overflow-wrap: anywhere; }
+    .comp-wrap { overflow: visible; }
+    #comparison { overflow-x: auto; max-width: 100%; border: 1px solid #cbd5e1; border-radius: 12px; }
+    .comp-table { min-width: 860px; border: 0; }
+    .comp-table tr.selected td { background: #eff6ff; }
+    .comp-table td small { display: block; color: #475569; margin-top: .3rem; }
+    .related-floor { margin-top: 1.5rem; }
+    .related-floor h2 { font-size: 1.2rem; margin: 0 0 .75rem; }
+    #related-guide { display: inline-block; margin-top: .6rem; }
+    .related-floor summary { cursor: pointer; font-weight: 700; }
+    .related-floor ul { padding-left: 1.3rem; }
+    .calc-wrap input:focus-visible, .calc-wrap button:focus-visible, .calc-wrap a:focus-visible, #comparison:focus-visible, .related-floor summary:focus-visible { outline: 3px solid #1e40af; outline-offset: 2px; }
+    @media(max-width: 520px) { .header-quick-links { flex-wrap: wrap; flex-shrink: 1; } .calc-wrap { padding: 1.25rem .75rem 2.5rem; } .calc-card { padding: 1rem; } .calc-actions { grid-template-columns: 1fr; } .res-row { padding: .7rem; gap: .5rem; } .res-val { font-size: .95rem; } }
   </style>
 </head>
 <body>
@@ -151,7 +180,7 @@
     <div class="calc-hero-inner">
       <div style="display:inline-block;background:rgba(242,183,5,0.18);border:1px solid rgba(242,183,5,0.5);color:#fde68a;font-weight:800;font-size:0.8rem;padding:4px 12px;border-radius:999px;margin-bottom:0.85rem;">📐 Reforma Inteligente · Grátis e Online</div>
       <h1>Calculadora de Revestimento de Piso</h1>
-      <p>Calcule área em m², margem de desperdício, número de embalagens, custo de material + instalação e preço por m² — com comparativo automático entre os principais revestimentos.</p>
+      <p>Calcule áreas, embalagens, material, instalação e rodapés. Compare alternativas, confira seu orçamento e salve o resultado.</p>
     </div>
   </section>
 
@@ -161,40 +190,51 @@
         <h2 id="form-piso-h" style="font-size: 1.2rem; font-weight: 800; color: #0f172a; margin: 0 0 1rem;">Dados do ambiente e do material</h2>
         <form id="piso-form" novalidate>
           <div class="field-group">
-            <label for="tipo-revestimento">Tipo de revestimento (preenche referência editável)</label>
+            <label for="tipo-revestimento">Tipo de revestimento (exemplo editável)</label>
             <select id="tipo-revestimento">
-              <option value="vinilico_auto">Piso vinílico autocolante (ref. caixa 2,0 m²)</option>
-              <option value="vinilico_click">Piso vinílico click / SPC (ref. caixa 2,78 m² — ex. Tarkett)</option>
-              <option value="tinta_epoxi">Tinta epóxi para piso — 2 demãos (ref. galão 2,7L ≈ 22 m² acabados)</option>
-              <option value="cimento_queimado">Cimento queimado pronto para piso (ref. balde ≈ 8 m² acabados)</option>
+              <option value="vinilico_auto">Piso vinílico autocolante</option>
+              <option value="vinilico_click">Piso vinílico click / SPC</option>
+              <option value="tinta_epoxi">Tinta epóxi para piso</option>
+              <option value="cimento_queimado">Cimento queimado pronto para piso</option>
               <option value="granito_liquido">Granito líquido / resina + quartzo (informe rendimento do kit)</option>
               <option value="porcelanato_liquido">Porcelanato líquido / resina autonivelante (informe rendimento do kit)</option>
-              <option value="porcelanato_acetinado">Porcelanato acetinado (ref. caixa 2,2 m²)</option>
+              <option value="porcelanato_acetinado">Porcelanato acetinado</option>
             </select>
-            <small>Todos os campos abaixo podem ser ajustados com o rendimento exato do fabricante escolhido.</small>
+            <small>Os valores são exemplos da versão anterior, não cotações verificadas. Informe os dados da embalagem e do orçamento real.</small>
           </div>
 
-          <div class="field-row">
-            <div class="field-group">
-              <label for="largura">Largura do cômodo (m)</label>
-              <input type="text" id="largura" inputmode="decimal" value="4,00" placeholder="Ex.: 4,00">
-            </div>
-            <div class="field-group">
-              <label for="comprimento">Comprimento do cômodo (m)</label>
-              <input type="text" id="comprimento" inputmode="decimal" value="5,00" placeholder="Ex.: 5,00">
-            </div>
+          <div id="rooms">
+            <fieldset class="room-card" data-room="1">
+              <legend>Cômodo 1</legend>
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="largura">Largura (m)</label>
+                  <input type="text" id="largura" data-field="width" inputmode="decimal" value="4,00" required>
+                </div>
+                <div class="field-group">
+                  <label for="comprimento">Comprimento (m)</label>
+                  <input type="text" id="comprimento" data-field="length" inputmode="decimal" value="5,00" required>
+                </div>
+              </div>
+              <div class="field-group door-fields" hidden>
+                <label for="portas-1">Soma das larguras das portas (m)</label>
+                <input type="text" id="portas-1" data-field="doors" inputmode="decimal" value="0">
+                <small>Desconte apenas a abertura sem rodapé.</small>
+              </div>
+            </fieldset>
           </div>
-
+          <button type="button" id="add-room" class="secondary-btn">+ Adicionar cômodo</button>
+          <p class="calc-help">Some até 20 cômodos retangulares com o mesmo revestimento. Use vírgula para decimais.</p>
           <div class="field-row">
             <div class="field-group">
               <label for="margem-perda">Margem de desperdício (%)</label>
-              <input type="number" id="margem-perda" min="0" max="35" step="1" value="10">
-              <small>Padrão recomendado: 10% (5%–15%).</small>
+              <input type="number" id="margem-perda" min="0" max="50" step="0.01" value="10">
+              <small>Exemplo: 10%. Ajuste conforme recortes e orientação do fabricante.</small>
             </div>
             <div class="field-group">
               <label for="rendimento-emb">Rendimento por embalagem (m²)</label>
               <input type="text" id="rendimento-emb" inputmode="decimal" value="2,00">
-              <small>Confira no rótulo da caixa/galão/kit.</small>
+              <small>Informe a cobertura final da caixa/galão/kit, já considerando as demãos necessárias.</small>
             </div>
           </div>
 
@@ -206,10 +246,28 @@
             <div class="field-group">
               <label for="custo-instalacao">Instalação / preparo por m² (R$)</label>
               <input type="text" id="custo-instalacao" inputmode="decimal" value="25,00">
-              <small>Coloque 0 se for aplicar por conta própria.</small>
+              <small>Inclua preparo e insumos por m²; use 0 apenas se não houver esse custo.</small>
             </div>
           </div>
 
+          <div class="field-group">
+            <label for="orcamento">Orçamento disponível (R$, opcional)</label>
+            <input type="text" id="orcamento" inputmode="decimal" placeholder="Ex.: 2.000,00">
+          </div>
+          <fieldset class="room-card">
+            <legend>Rodapés (opcional)</legend>
+            <label class="check-label"><input type="checkbox" id="rodape-ativo"> Incluir rodapés e descontar portas</label>
+            <div id="rodape-config" class="field-group" hidden>
+              <label for="rodape-preco">Custo total por metro linear (R$)</label>
+              <input type="text" id="rodape-preco" inputmode="decimal" placeholder="Material + instalação">
+              <small>Informe seu preço por metro, já com perdas ou insumos se necessários.</small>
+            </div>
+          </fieldset>
+          <div class="field-group">
+            <label for="tradicional">Orçamento de reforma tradicional (R$, opcional)</label>
+            <input type="text" id="tradicional" inputmode="decimal" placeholder="Ex.: valor cotado com demolição">
+            <small>Informe o total para todos os cômodos, incluindo retirada, descarte, material, preparo, instalação e rodapés, se aplicáveis. Compare o mesmo escopo.</small>
+          </div>
           <button type="submit" class="btn-calc">Calcular revestimento e comparar</button>
           <div id="piso-error" class="error-msg" role="alert"></div>
         </form>
@@ -217,57 +275,88 @@
 
       <section class="calc-card" aria-labelledby="res-piso-h">
         <h2 id="res-piso-h" style="font-size: 1.2rem; font-weight: 800; color: #0f172a; margin: 0 0 1rem;">Resultado estimado</h2>
-        <div class="res-list" aria-live="polite">
+        <p id="calc-status" role="status" class="calc-help">Calculando exemplo...</p>
+        <div class="res-list" id="results" hidden>
           <div class="res-row">
-            <span class="res-label">Área total do ambiente</span>
-            <span class="res-val" id="out-area">20,00 m²</span>
+            <span class="res-label">Área total dos cômodos</span>
+            <span class="res-val" id="out-area">—</span>
           </div>
           <div class="res-row">
             <span class="res-label">Material necessário (com desperdício)</span>
-            <span class="res-val" id="out-area-perda">22,00 m²</span>
+            <span class="res-val" id="out-area-perda">—</span>
           </div>
           <div class="res-row highlight">
             <span class="res-label">Número de embalagens (arredondado)</span>
-            <span class="res-val" id="out-embalagens">11 embalagens</span>
+            <span class="res-val" id="out-embalagens">—</span>
           </div>
           <div class="res-row">
             <span class="res-label">Custo estimado do material</span>
-            <span class="res-val" id="out-custo-mat">R$ 1.155,00</span>
+            <span class="res-val" id="out-custo-mat">—</span>
           </div>
           <div class="res-row">
             <span class="res-label">Custo estimado de instalação / preparo</span>
-            <span class="res-val" id="out-custo-inst">R$ 500,00</span>
+            <span class="res-val" id="out-custo-inst">—</span>
+          </div>
+          <div id="rodape-result" class="res-row" hidden>
+            <span class="res-label">Rodapés (metros líquidos e custo)</span>
+            <span class="res-val" id="out-rodape">—</span>
           </div>
           <div class="res-row highlight">
             <span class="res-label">Custo estimado total</span>
-            <span class="res-val" id="out-custo-total">R$ 1.655,00</span>
+            <span class="res-val" id="out-custo-total">—</span>
           </div>
           <div class="res-row">
             <span class="res-label">Preço médio final por m²</span>
-            <span class="res-val" id="out-preco-m2">R$ 82,75 / m²</span>
+            <span class="res-val" id="out-preco-m2">—</span>
           </div>
         </div>
-        <p style="font-size: 0.8rem; color: #64748b; line-height: 1.55; margin-top: 1rem;">
-          <strong>Nota de transparência:</strong> Os valores pré-preenchidos são referências médias do varejo brasileiro (dez/2026) apenas para simulação inicial. Substitua sempre pelo rendimento e preço real do orçamento da loja e do instalador da sua cidade. Não inclui rodapés, massa autonivelante pesada ou demolição, salvo se somados no campo de instalação/preparo.
-        </p>
+        <div id="budget-result" class="calc-notice" hidden></div>
+        <div id="saving-result" class="calc-notice" hidden></div>
+        <div class="calc-actions">
+          <button type="button" id="download-pdf" class="secondary-btn" disabled>Baixar orçamento em PDF</button>
+          <button type="button" id="share-whatsapp" class="secondary-btn" disabled>Compartilhar no WhatsApp</button>
+          <button type="button" id="save-budget" class="secondary-btn" disabled>Salvar neste dispositivo</button>
+          <button type="button" id="restore-budget" class="secondary-btn">Carregar orçamento salvo</button>
+          <button type="button" id="clear-budget" class="secondary-btn">Apagar orçamento salvo</button>
+        </div>
+        <p id="storage-status" class="calc-help" role="status"></p>
+        <p class="calc-help"><strong>Nota:</strong> orçamento estimado, não é proposta comercial. Custos não informados (como frete, nivelamento ou descarte) não entram no total. Os dados do orçamento salvo ficam apenas neste navegador; compartilhar abre o WhatsApp com o texto, sem enviar automaticamente.</p>
+        <noscript><p>Ative o JavaScript para utilizar a calculadora.</p></noscript>
       </section>
     </div>
 
     <section class="comp-wrap" aria-labelledby="comp-piso-h">
-      <h2 id="comp-piso-h" style="font-size: 1.35rem; font-weight: 800; color: #0f172a; margin: 0 0 0.75rem;">Comparação automática entre alternativas para a sua área (<span id="comp-area-label">20,00 m²</span>)</h2>
-      <table class="comp-table">
-        <thead>
-          <tr>
-            <th>Alternativa de revestimento</th>
-            <th>Rendimento ref./emb.</th>
-            <th>Embalagens (c/ perda)</th>
-            <th>Faixa estimada total (material + preparo/mão de obra ref.)</th>
-            <th>Guia completo</th>
-          </tr>
-        </thead>
-        <tbody id="comp-tbody"></tbody>
-      </table>
+      <h2 id="comp-piso-h" style="font-size: 1.35rem; font-weight: 800; color: #0f172a; margin: 0 0 0.75rem;">Comparação de custos (<span id="comp-area-label">—</span>)</h2>
+      <p class="calc-help">Selecione cada revestimento para ajustar seu rendimento e preço. Os exemplos não são cotações; a comparação usa os valores editados. O custo de rodapés, quando ativo, é aplicado igualmente às alternativas.</p>
+      <div id="comparison" role="region" aria-label="Tabela de comparação de custos, rolável" tabindex="0" hidden>
+        <table class="comp-table">
+          <thead><tr>
+            <th scope="col">Revestimento</th><th scope="col">Rendimento / embalagem</th><th scope="col">Embalagens (com perda)</th><th scope="col">Total e custo por m²</th><th scope="col">Economia vs. reforma tradicional</th><th scope="col">Guia completo</th>
+          </tr></thead>
+          <tbody id="comp-tbody"></tbody>
+        </table>
+      </div>
+      <p class="calc-help">A compatibilidade com o piso atual depende do estado do contrapiso, ambiente e manual do fabricante. Compare somente opções tecnicamente adequadas.</p>
     </section>
+    <section class="calc-card related-floor" aria-labelledby="related-piso-h">
+      <h2 id="related-piso-h">Guias e produtos relacionados</h2>
+      <p id="related-description">Selecione um revestimento para consultar o guia correspondente.</p>
+      <a id="related-guide" class="guide-link-btn" href="/reforma-inteligente">Consultar guia e especificações →</a>
+      <div id="related-offers"></div>
+      <p id="offers-note" class="calc-help">Ainda não há ofertas de afiliados verificadas para este revestimento.</p>
+    </section>
+    <details class="calc-card related-floor">
+      <summary>Origem dos valores e metodologia</summary>
+      <p>Os preenchimentos iniciais foram preservados como <strong>exemplos numéricos da calculadora original de 19/12/2026</strong>. A versão anterior não documentava SKU, loja, URL da oferta ou comprovante da mão de obra para cada número. Não foi possível validar esses valores como médias de mercado; não os use como cotação.</p>
+      <ul>
+        <li><a href="https://consolidado.tarkett.com.br/images/arquivos/FICHA%20TECNICA%20-%20LINHA%20TECH__17134386459591.pdf">Tarkett — ficha técnica Linha Tech</a>: a ficha anterior lista uma caixa de 2,78 m². A <a href="https://tarkett.com.br/categoria/piso-vinilico-spc/linha-tech?collection=linha-tech-essence">página atual da coleção Essence Tech</a> informa 2,77 m². Confirme a versão da embalagem; o exemplo anterior não foi atualizado como se fosse um SKU específico.</li>
+        <li><a href="https://loja.suvinil.com.br/produto/esmalte-suvinil-super-epoxi?color=RM181">Suvinil — Super Epóxi</a>: o rendimento acabado depende da apresentação e das demãos. O cenário de 22 m² não foi confirmado para uma embalagem específica.</li>
+        <li><a href="/artigo-quanto-custa-reformar-piso-20m2">Quanto custa reformar 20 m²?</a> — referências editoriais de 19/12/2026, citando Suvinil, Coral, Tarkett, Eucafloor e Decora Reformas; faixas não equivalem aos presets exatos.</li>
+        <li><a href="/artigo-piso-vinilico-autocolante-e-bom">Guia de piso vinílico</a> — manuais de instalação e especificações de fabricantes citados no artigo.</li>
+        <li><a href="/artigo-7-maneiras-renovar-piso-sem-quebrar-ceramica">7 maneiras de renovar o piso</a> — referências de rendimento de tintas e revestimentos no próprio artigo.</li>
+      </ul>
+      <p>Use a cobertura final declarada no rótulo, o preço da loja e a mão de obra da sua cidade. Embalagens são arredondadas para cima; material = embalagens × preço, instalação = área × custo por m², e rodapés = (perímetro menos portas) × custo por metro. A margem de perda se aplica ao piso, não ao rodapé.</p>
+    </details>
 
     <div class="guide-links">
       <a href="/artigo-quanto-custa-reformar-piso-20m2" class="guide-link-btn">💰 Quanto custa reformar 20 m²? →</a>
@@ -291,100 +380,7 @@
     </div>
   </footer>
 
-  <script>
-    (function() {
-      const PRESETS = {
-        vinilico_auto: { label: 'Piso vinílico autocolante', rend: 2.0, precoEmb: 105, instM2: 25, link: '/artigo-piso-vinilico-autocolante-e-bom' },
-        vinilico_click: { label: 'Piso vinílico click (SPC)', rend: 2.78, precoEmb: 550, instM2: 45, link: '/artigo-piso-vinilico-autocolante-e-bom' },
-        tinta_epoxi: { label: 'Tinta epóxi para piso (2 demãos)', rend: 22.0, precoEmb: 240, instM2: 30, link: '/artigo-7-maneiras-renovar-piso-sem-quebrar-ceramica' },
-        cimento_queimado: { label: 'Cimento queimado para piso', rend: 8.0, precoEmb: 190, instM2: 65, link: '/artigo-7-maneiras-renovar-piso-sem-quebrar-ceramica' },
-        granito_liquido: { label: 'Granito líquido (resina + quartzo)', rend: 5.0, precoEmb: 480, instM2: 110, link: '/artigo-granito-liquido-para-piso-vale-a-pena' },
-        porcelanato_liquido: { label: 'Porcelanato líquido (autonivelante)', rend: 5.0, precoEmb: 450, instM2: 110, link: '/artigo-granito-liquido-ou-porcelanato-liquido' },
-        porcelanato_acetinado: { label: 'Porcelanato acetinado (piso s/ piso)', rend: 2.2, precoEmb: 195, instM2: 95, link: '/artigo-quanto-custa-reformar-piso-20m2' }
-      };
-
-      const brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
-      const sel = document.getElementById('tipo-revestimento');
-      const errBox = document.getElementById('piso-error');
-
-      function parseBR(v) {
-        if (!v || !String(v).trim()) return 0;
-        return Number(String(v).trim().replace(/[R$\s]/g, '').replace(/\./g, '').replace(',', '.'));
-      }
-      function fmtNum(n) { return n.toFixed(2).replace('.', ','); }
-
-      sel.addEventListener('change', function() {
-        const p = PRESETS[sel.value];
-        if (!p) return;
-        document.getElementById('rendimento-emb').value = fmtNum(p.rend);
-        document.getElementById('preco-emb').value = fmtNum(p.precoEmb);
-        document.getElementById('custo-instalacao').value = fmtNum(p.instM2);
-        calcular();
-      });
-
-      function calcular() {
-        errBox.style.display = 'none';
-        const larg = parseBR(document.getElementById('largura').value);
-        const comp = parseBR(document.getElementById('comprimento').value);
-        const perda = Number(document.getElementById('margem-perda').value);
-        const rend = parseBR(document.getElementById('rendimento-emb').value);
-        const precoEmb = parseBR(document.getElementById('preco-emb').value);
-        const instM2 = parseBR(document.getElementById('custo-instalacao').value);
-
-        if (isNaN(larg) || larg <= 0 || isNaN(comp) || comp <= 0) {
-          errBox.textContent = 'Informe largura e comprimento válidos maiores que zero.';
-          errBox.style.display = 'block';
-          return;
-        }
-        if (isNaN(perda) || perda < 0 || perda > 50) {
-          errBox.textContent = 'Informe uma margem de desperdício entre 0% e 50%.';
-          errBox.style.display = 'block';
-          return;
-        }
-        if (isNaN(rend) || rend <= 0 || isNaN(precoEmb) || precoEmb < 0 || isNaN(instM2) || instM2 < 0) {
-          errBox.textContent = 'Verifique o rendimento (> 0) e os custos (>= 0).';
-          errBox.style.display = 'block';
-          return;
-        }
-
-        const area = larg * comp;
-        const areaComPerda = area * (1 + perda / 100);
-        const embalagens = Math.ceil(areaComPerda / rend);
-        const custoMat = embalagens * precoEmb;
-        const custoInst = area * instM2;
-        const total = custoMat + custoInst;
-        const precoM2 = total / area;
-
-        document.getElementById('out-area').textContent = fmtNum(area) + ' m²';
-        document.getElementById('out-area-perda').textContent = fmtNum(areaComPerda) + ' m² (+' + perda + '%)';
-        document.getElementById('out-embalagens').textContent = embalagens + (embalagens === 1 ? ' embalagem' : ' embalagens');
-        document.getElementById('out-custo-mat').textContent = brl.format(custoMat);
-        document.getElementById('out-custo-inst').textContent = brl.format(custoInst);
-        document.getElementById('out-custo-total').textContent = brl.format(total);
-        document.getElementById('out-preco-m2').textContent = brl.format(precoM2) + ' / m²';
-        document.getElementById('comp-area-label').textContent = fmtNum(area) + ' m²';
-
-        const tbody = document.getElementById('comp-tbody');
-        tbody.innerHTML = '';
-        Object.keys(PRESETS).forEach(k => {
-          const item = PRESETS[k];
-          const embs = Math.ceil(areaComPerda / item.rend);
-          const tot = (embs * item.precoEmb) + (area * item.instM2);
-          const tr = document.createElement('tr');
-          tr.innerHTML =
-            '<td><strong>' + item.label + '</strong></td>' +
-            '<td>' + fmtNum(item.rend) + ' m²</td>' +
-            '<td>' + embs + ' un.</td>' +
-            '<td><strong>' + brl.format(tot) + '</strong> (' + brl.format(tot / area) + '/m²)</td>' +
-            '<td><a href="' + item.link + '" style="color:#1e40af;font-weight:700;text-decoration:none;">Ler guia →</a></td>';
-          tbody.appendChild(tr);
-        });
-      }
-
-      document.getElementById('piso-form').addEventListener('submit', function(e) { e.preventDefault(); calcular(); });
-      calcular();
-    })();
-  </script>
+  <script src="/js/calculadora-revestimento-piso.js" defer></script>
   <script src="/js/main.js"></script>
   <script src="/js/search.js"></script>
 </body>
