@@ -378,6 +378,9 @@
             </div>
 
             <div style="display: flex; gap: 16px; align-items: center;" class="header-quick-links">
+                <a href="/ferramentas"
+                    style="font-family: var(--font-heading); font-weight: 700; font-size: 0.9rem; color: #1e40af;">🧮
+                    Ferramentas</a>
                 <a href="/comparador"
                     style="font-family: var(--font-heading); font-weight: 700; font-size: 0.9rem; color: #d97706;">⚖️
                     Comparador</a>
@@ -393,19 +396,22 @@
     <!-- Subheader Categories -->
     <nav class="category-nav-bar" id="category-navigation" aria-label="Categorias de produtos">
         <div class="category-nav-links">
-            <a href="/" class="category-link">Início</a>
-            <a href="/comparador" class="category-link" style="color: #d97706; font-weight: 700;">⚖️ Comparador</a>
-            <a href="/notebooks" class="category-link">Notebooks</a>
-            <a href="/celulares" class="category-link">Smartphones</a>
-            <a href="/tablets" class="category-link">Tablets</a>
-            <a href="/tvs" class="category-link active">Smart TVs</a>
-            <a href="/airfryers" class="category-link">Air Fryers</a>
-            <a href="/geladeiras" class="category-link">Geladeiras</a>
-            <a href="/maquinas-de-lavar" class="category-link">Máquinas de Lavar</a>
-            <a href="/bicicletas" class="category-link">Bicicletas</a>
-            <a href="/eletronicos" class="category-link">Eletrônicos</a>
-            <a href="/achadinhos" class="category-link">Achadinhos</a>
-            <a href="/categorias" class="category-link" style="color: var(--primary-color); font-weight: 700;">+ Todas
+            <a href="/" class="category-link" id="cat-all">Início</a>
+            <a href="/ferramentas" class="category-link" id="cat-ferramentas" style="color: #1e40af; font-weight: 700;">🧮 Ferramentas</a>
+            <a href="/comparador" class="category-link" id="cat-comparador" style="color: #d97706; font-weight: 700;">⚖️ Comparador</a>
+            <a href="/notebooks" class="category-link" id="cat-notebook">Notebooks</a>
+            <a href="/celulares" class="category-link" id="cat-celular">Smartphones</a>
+            <a href="/tablets" class="category-link" id="cat-tablets">Tablets</a>
+            <a href="/tvs" class="category-link active" id="cat-tvs">Smart TVs</a>
+            <a href="/airfryers" class="category-link" id="cat-airfryer">Air Fryers</a>
+            <a href="/geladeiras" class="category-link" id="cat-geladeiras">Geladeiras</a>
+            <a href="/maquinas-de-lavar" class="category-link" id="cat-maquinas">Máquinas de Lavar</a>
+            <a href="/bicicletas" class="category-link" id="cat-bicicletas">Bicicletas</a>
+            <a href="/eletronicos" class="category-link" id="cat-eletronicos">Eletrônicos</a>
+            <a href="/achadinhos" class="category-link" id="cat-achadinhos">Achadinhos</a>
+            <a href="/reforma-inteligente" class="category-link" id="cat-reforma" style="color: #0f766e; font-weight: 700;">🏠 Reforma Inteligente</a>
+            <a href="/tecnologia-para-todos" class="category-link" id="cat-acessibilidade">♿ Tecnologia para Todos</a>
+            <a href="/categorias" class="category-link" id="cat-mais" style="color: var(--primary-color); font-weight: 700;">+ Todas
                 as Categorias</a>
         </div>
     </nav>
@@ -561,12 +567,12 @@
                 </div>
             </div>
 
-            <!-- Comparação rápida com 2 alternativas já em /tvs -->
+            <!-- Comparação rápida com 2 alternativas já no guia de Smart TVs -->
             <h2>Comparação rápida com 2 alternativas QLED já conferidas em <a href="/tvs" style="color:#1e40af;font-weight:700;">nosso guia completo de Smart TVs</a></h2>
             <p>
                 Como a Hisense Q6QV está com <strong>preço a conferir</strong> hoje (09/12/2026) na Shopee, vale
-                compará-la com duas Smart TVs <strong>QLED 4K de 50"</strong> que já estão com oferta conferida na
-                nossa página <a href="/tvs" style="color: var(--primary-color); font-weight: 700; text-decoration: underline;">/tvs</a>:
+                compará-la com duas Smart TVs <strong>QLED 4K de 50"</strong> que já estão com oferta conferida em
+                <a href="/tvs" style="color: var(--primary-color); font-weight: 700; text-decoration: underline;">nosso guia completo de Smart TVs</a>:
             </p>
 
             <div class="alt-card">
@@ -574,7 +580,7 @@
                     <h3 style="margin: 0 0 6px 0;">1. Smart TV TCL 50" QLED 4K (50P7L)</h3>
                     <p style="margin: 0; font-size: 0.94rem; color: #475569; line-height: 1.55;">
                         Painel QLED HVA 4K (60Hz), <strong>Dolby Vision/HDR10+</strong>, 3 HDMI e <strong>Google TV</strong>
-                        (biblioteca de apps maior que o VIDAA). Em uso doméstico pela autora em <a href="/tvs">/tvs</a>.<br>
+                        (biblioteca de apps maior que o VIDAA). Em uso doméstico pela autora (veja em <a href="/tvs" style="color:#1e40af;font-weight:700;">nosso guia completo de Smart TVs</a>).<br>
                         <strong style="color: #ea580c;">R$ 2.760,76</strong> <small>(preço conferido em 08/12/2026 em <a href="/tvs" style="color:#1e40af;font-weight:700;">nosso guia completo de Smart TVs</a>)</small>
                     </p>
                 </div>
@@ -603,7 +609,7 @@
             <div class="tvs-cta-banner">
                 <h2>Quer comparar outras Smart TVs 4K, QLED e OLED?</h2>
                 <p>
-                    Confira nossa seleção completa em <strong>/tvs</strong> com 10 modelos comparados por ficha
+                    Confira nossa seleção completa em <a href="/tvs" style="color: #fde68a; font-weight: 700; text-decoration: underline;">nosso guia completo de Smart TVs</a> com 10 modelos comparados por ficha
                     técnica, dimensões com base para rack e preços com data de conferência.
                 </p>
                 <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center;">
@@ -651,7 +657,7 @@
                     <p>
                         As duas oferecem painel QLED 4K de 60Hz com Dolby Vision e 3 entradas HDMI. A principal
                         diferença está no sistema: a <strong>TCL 50P7L</strong> (R$ 2.760,76 em 08/12/2026 em <a
-                            href="/tvs">/tvs</a>) usa <strong>Google TV</strong> com catálogo maior de aplicativos,
+                            href="/tvs" style="color:#1e40af;font-weight:700;">nosso guia completo de Smart TVs</a>) usa <strong>Google TV</strong> com catálogo maior de aplicativos,
                         enquanto a Hisense Q6QV usa <strong>VIDAA</strong> e aparece em mais opções de tamanhos grandes.
                     </p>
                 </details>
