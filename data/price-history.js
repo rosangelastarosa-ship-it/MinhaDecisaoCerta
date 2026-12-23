@@ -1,7 +1,7 @@
 /* AUTO-GERADO por scripts/monitor_prices.js a partir de data/price-history.json. */
 (function (root) {
   var DATA = {
-  "updatedAt": "2026-12-23T19:55:46.077Z",
+  "updatedAt": "2026-12-23T22:56:18.544Z",
   "retentionDays": 90,
   "products": {
     "galaxy-a06-5g": {
