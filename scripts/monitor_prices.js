@@ -169,22 +169,29 @@ function buildShopeeQueries(product) {
     .replace(/^(samsung|xiaomi|motorola|apple)\s+/i, '')
     .trim();
 
-  // 1. Consulta limpa ordenada por mais vendidos (traz celulares reais no topo)
-  add(base, 2);
-  // 2. Fallback por relevância com "Celular ..." (muito usado por vendedores BR na Shopee)
+  // 1. Consulta com "Celular ..." (ou "Apple iPhone ...") evita que os 50 mais vendidos sejam só capinhas/películas
   if (/^iphone\b/i.test(shortNoBrand)) {
+    add('Celular Apple ' + shortNoBrand, 2);
     add('Apple ' + shortNoBrand, 1);
   } else {
-    add('Celular ' + shortNoBrand, 1);
+    add('Celular ' + base, 2);
+    add('Smartphone ' + base, 1);
   }
-  // 3. Fallback curto sem marca e sem 5G (para modelos exclusivos 5G que vendedores anunciam sem "5G")
+
+  // 3. Fallback curto sem marca (captura títulos enxutos como "Celular Galaxy A56 256GB")
   const shorter = shortNoBrand.replace(/\b5g\b/gi, '').replace(/\s+/g, ' ').trim();
-  if (shorter && shorter.toLowerCase() !== shortNoBrand.toLowerCase() && !(product.exactModel || []).includes('5g')) {
+  if (shorter && !/^iphone\b/i.test(shorter) && !(product.exactModel || []).includes('5g')) {
     add('Celular ' + shorter, 2);
   }
 
   return queries;
 }
+
+function sleep(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+let lastShopeeCallAt = 0;
 
 async function fetchJsonWithTimeout(url, options, timeoutMs) {
   const controller = new AbortController();
@@ -201,40 +208,60 @@ async function fetchJsonWithTimeout(url, options, timeoutMs) {
 }
 
 async function fetchShopeeNodes(keyword, sortType, limit) {
-  const payload = JSON.stringify({
-    query: `query SearchOffers($keyword: String!, $sortType: Int, $limit: Int) {
-      productOfferV2(keyword: $keyword, page: 1, limit: $limit, sortType: $sortType) {
-        nodes {
-          productName
-          priceMin
-          sales
-          ratingStar
-          offerLink
+  const maxAttempts = 3;
+  let lastError = null;
+
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    // Pacing educado (~1.35s entre chamadas) evita throttle error [10000] da Shopee Affiliate API
+    const waitMs = Math.max(0, 1350 - (Date.now() - lastShopeeCallAt));
+    if (waitMs > 0) await sleep(waitMs);
+    lastShopeeCallAt = Date.now();
+
+    const payload = JSON.stringify({
+      query: `query SearchOffers($keyword: String!, $sortType: Int, $limit: Int) {
+        productOfferV2(keyword: $keyword, page: 1, limit: $limit, sortType: $sortType) {
+          nodes {
+            productName
+            priceMin
+            sales
+            ratingStar
+            offerLink
+          }
         }
-      }
-    }`,
-    variables: { keyword, sortType: sortType || 2, limit: limit || 50 }
-  });
+      }`,
+      variables: { keyword, sortType: sortType || 2, limit: limit || 50 }
+    });
 
-  const timestamp = Math.floor(Date.now() / 1000);
-  const signature = crypto
-    .createHash('sha256')
-    .update(`${SHOPEE_APP_ID}${timestamp}${payload}${SHOPEE_SECRET}`)
-    .digest('hex');
+    const timestamp = Math.floor(Date.now() / 1000);
+    const signature = crypto
+      .createHash('sha256')
+      .update(`${SHOPEE_APP_ID}${timestamp}${payload}${SHOPEE_SECRET}`)
+      .digest('hex');
 
-  const data = await fetchJsonWithTimeout(SHOPEE_ENDPOINT, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'Authorization': `SHA256 Credential=${SHOPEE_APP_ID}, Timestamp=${timestamp}, Signature=${signature}`
-    },
-    body: payload
-  }, 10000);
+    const data = await fetchJsonWithTimeout(SHOPEE_ENDPOINT, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `SHA256 Credential=${SHOPEE_APP_ID}, Timestamp=${timestamp}, Signature=${signature}`
+      },
+      body: payload
+    }, 10000);
 
-  return {
-    nodes: data?.data?.productOfferV2?.nodes || [],
-    error: data?.errors?.[0]?.message || null
-  };
+    const errMsg = data?.errors?.[0]?.message || null;
+    const nodes = data?.data?.productOfferV2?.nodes || [];
+
+    if (!errMsg && data) {
+      return { nodes, error: null };
+    }
+
+    lastError = errMsg || 'timeout/network';
+    // Backoff progressivo em erro transitório / rate limit (error [10000])
+    if (attempt < maxAttempts) {
+      await sleep(2200 * attempt);
+    }
+  }
+
+  return { nodes: [], error: lastError };
 }
 
 async function queryShopeeBestOffer(product) {

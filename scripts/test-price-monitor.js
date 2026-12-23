@@ -49,9 +49,9 @@ test('buildShopeeQueries gera consultas limpas com fallback', () => {
     exactModel: ['a56']
   });
   assert(qs.length >= 2);
-  assert.strictEqual(qs[0].keyword, 'Samsung Galaxy A56 5G');
+  assert.strictEqual(qs[0].keyword, 'Celular Samsung Galaxy A56 5G');
   assert.strictEqual(qs[0].sortType, 2);
-  assert(qs.some(q => q.keyword.startsWith('Celular ')));
+  assert(qs.some(q => q.keyword.startsWith('Smartphone ')));
 });
 
 test('Validação de sanidade de preço descarta valores irreais', () => {
