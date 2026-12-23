@@ -162,6 +162,7 @@ module.exports = async function handler(req, res) {
       }
     }
 
+    res.setHeader('Cache-Control', 'public, s-maxage=900, stale-while-revalidate=3600');
     return res.status(200).json({
       configured: true,
       offers: nodes

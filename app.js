@@ -1869,74 +1869,130 @@ function fallbackCopy(text) {
   document.body.removeChild(ta);
 }
 
-/* ---------------- Preços ao vivo (com throttling inteligente) ---------------- */
+/* ---------------- Preços ao vivo (instantâneo via monitor + cache 15min) ---------------- */
+
+var SHOPEE_CACHE_KEY = 'mdc_shopee_live_v1';
+var SHOPEE_CACHE_TTL = 15 * 60 * 1000;
+
+function readShopeeCache() {
+  try {
+    var raw = window.sessionStorage && window.sessionStorage.getItem(SHOPEE_CACHE_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch (e) {
+    return {};
+  }
+}
+
+function writeShopeeCache(cache) {
+  try {
+    if (window.sessionStorage) {
+      window.sessionStorage.setItem(SHOPEE_CACHE_KEY, JSON.stringify(cache));
+    }
+  } catch (e) {}
+}
+
+function hydrateLiveFromMonitor() {
+  if (typeof window === 'undefined' || !window.MDC_PRICE_HISTORY || !window.MDC_PRICE_HISTORY.products) return 0;
+  var products = window.MDC_PRICE_HISTORY.products;
+  var hydrated = 0;
+  Object.keys(products).forEach(function (id) {
+    var rec = products[id];
+    if (rec && rec.currentPrice > 0 && rec.currentUrl && rec.currentStore === 'Shopee') {
+      if (!state.live[id]) {
+        state.live[id] = { price: Number(rec.currentPrice), offerLink: rec.currentUrl, fromMonitor: true };
+      }
+      state.liveFetched[id] = true;
+      state.liveConfigured = true;
+      hydrated++;
+    }
+  });
+  return hydrated;
+}
 
 function fetchLivePrices() {
   var status = el('live-status');
   if (!status) return;
-  if (typeof window === 'undefined' || !window.fetch) {
-    status.textContent = 'Preços de referência atualizados em Dez/2026 — confira sempre na loja.';
-    return;
-  }
 
-  /* Prioriza produtos do duelo + até 6 modelos em destaque da categoria sem sobrecarregar /api/shopee */
+  /* 1. Hidrata imediatamente com os preços reais já coletados hoje pelo monitor diário (0ms de espera!) */
+  hydrateLiveFromMonitor();
+  updateLiveStatusBanner();
+
+  if (typeof window === 'undefined' || !window.fetch) return;
+
+  /* 2. Consulta /api/shopee sob demanda apenas para itens selecionados no duelo (ou categorias sem monitor diário) ainda sem oferta ao vivo */
   var targets = [];
   state.selected.forEach(function (id) {
     var p = productById(id);
     if (p && !state.liveFetched[p.id]) targets.push(p);
   });
-  var catList = state.cat === 'celulares'
-    ? filterPhones(productsOf('celulares'), state.filters).slice(0, 6)
-    : productsOf(state.cat);
-  catList.forEach(function (p) {
-    if (targets.length < 6 && !state.liveFetched[p.id] && targets.indexOf(p) === -1) {
-      targets.push(p);
-    }
-  });
-
-  if (targets.length === 0) {
-    updateLiveStatusBanner();
-    return;
+  if (state.cat !== 'celulares') {
+    productsOf(state.cat).forEach(function (p) {
+      if (targets.length < 3 && !state.liveFetched[p.id] && targets.indexOf(p) === -1) {
+        targets.push(p);
+      }
+    });
   }
 
+  if (targets.length === 0) return;
+
+  var cache = readShopeeCache();
+  var now = Date.now();
   var pending = targets.length;
+  var changed = false;
+
   targets.forEach(function (p) {
     state.liveFetched[p.id] = true;
     var query = p.shopeeQuery || (p.store === 'Shopee' ? p.name : null);
     if (!query) {
-      pending--;
-      if (pending === 0) finish();
+      doneOne();
       return;
     }
+
+    var cached = cache[p.id];
+    if (cached && (now - cached.ts) < SHOPEE_CACHE_TTL) {
+      if (cached.offer && cached.offer.price > 0) {
+        state.liveConfigured = true;
+        state.live[p.id] = cached.offer;
+        changed = true;
+      }
+      doneOne();
+      return;
+    }
+
     var minP = p.price ? Math.floor(p.price * 0.5) : 0;
     var exactParam = (p.exactModel && p.exactModel.length) ? '&exactModel=' + encodeURIComponent(p.exactModel.join(',')) : '';
     fetch('/api/shopee?keyword=' + encodeURIComponent(query) + '&minPrice=' + minP + exactParam)
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) {
+        var found = null;
         if (data && data.configured && Array.isArray(data.offers) && data.offers.length > 0) {
           state.liveConfigured = true;
           var offer = matchOffer(p, data.offers);
           if (offer && offer.priceMin != null) {
             var price = Number(offer.priceMin);
             if (price > 100000) price = price / 100;
-            if (price > 0 && (!p.price || (price >= p.price * 0.5 && price <= p.price * 2.8))) {
-              state.live[p.id] = { price: price, offerLink: offer.offerLink || null };
+            if (price > 0 && (!p.price || (price >= p.price * 0.5 && price <= p.price * 2.0))) {
+              found = { price: price, offerLink: offer.offerLink || null };
+              state.live[p.id] = found;
+              changed = true;
             }
           }
         }
+        cache[p.id] = { ts: Date.now(), offer: found };
+        writeShopeeCache(cache);
       })
       .catch(function () {})
-      .finally(function () {
-        pending--;
-        if (pending === 0) finish();
-      });
+      .finally(doneOne);
   });
 
-  function finish() {
-    updateLiveStatusBanner();
-    renderProducts();
-    renderDuel();
-    renderWishlist();
+  function doneOne() {
+    pending--;
+    if (pending === 0 && changed) {
+      updateLiveStatusBanner();
+      renderProducts();
+      renderDuel();
+      renderWishlist();
+    }
   }
 }
 
@@ -1945,7 +2001,7 @@ function updateLiveStatusBanner() {
   if (!status) return;
   var liveCount = Object.keys(state.live).length;
   if (state.liveConfigured && liveCount > 0) {
-    status.textContent = '✅ Preços ao vivo ativos via Shopee (' + liveCount + ' oferta(s) conferida(s) agora).';
+    status.textContent = '✅ Preços Shopee ativos (' + liveCount + ' oferta(s) conferida(s) pelo monitor diário).';
     status.classList.add('live');
   } else {
     status.textContent = '📊 40 celulares com ficha oficial e preços de referência (Dez/2026) — confira o valor final na loja.';
@@ -2424,6 +2480,7 @@ function init() {
 
   bindPhoneTools();
   var openedDuel = hydrateFromUrl();
+  hydrateLiveFromMonitor();
   initWishlist();
   renderAll();
   renderQuizCats();
