@@ -1,7 +1,7 @@
 /* AUTO-GERADO por scripts/monitor_prices.js a partir de data/price-history.json. */
 (function (root) {
   var DATA = {
-  "updatedAt": "2026-12-23T22:56:18.544Z",
+  "updatedAt": "2026-12-23T22:58:09.927Z",
   "retentionDays": 90,
   "products": {
     "galaxy-a06-5g": {
@@ -306,15 +306,15 @@
       "brand": "Samsung",
       "category": "celulares",
       "referencePrice": 1749,
-      "currentPrice": 1749,
-      "currentStore": "Guia MDC",
-      "currentUrl": null,
+      "currentPrice": 2099,
+      "currentStore": "Shopee",
+      "currentUrl": "https://s.shopee.com.br/1Cxn3Fcca",
       "lastChecked": "2026-12-23",
-      "min30d": 1749,
-      "max30d": 1749,
-      "avg30d": 1749,
-      "min90d": 1749,
-      "max90d": 1749,
+      "min30d": 2099,
+      "max30d": 2099,
+      "avg30d": 2099,
+      "min90d": 2099,
+      "max90d": 2099,
       "isLowest30d": false,
       "dropPctFromMax": 0,
       "dropPctFromAvg": 0,
@@ -322,9 +322,10 @@
       "history": [
         {
           "date": "2026-12-23",
-          "price": 1749,
-          "store": "Guia MDC",
-          "source": "referencia"
+          "price": 2099,
+          "store": "Shopee",
+          "source": "shopee-api",
+          "url": "https://s.shopee.com.br/1Cxn3Fcca"
         }
       ]
     },
@@ -360,15 +361,15 @@
       "brand": "Motorola",
       "category": "celulares",
       "referencePrice": 1799,
-      "currentPrice": 1799,
-      "currentStore": "Faixa de mercado",
-      "currentUrl": null,
+      "currentPrice": 2029,
+      "currentStore": "Shopee",
+      "currentUrl": "https://s.shopee.com.br/4VfN9KBpM5",
       "lastChecked": "2026-12-23",
-      "min30d": 1799,
-      "max30d": 1799,
-      "avg30d": 1799,
-      "min90d": 1799,
-      "max90d": 1799,
+      "min30d": 2029,
+      "max30d": 2029,
+      "avg30d": 2029,
+      "min90d": 2029,
+      "max90d": 2029,
       "isLowest30d": false,
       "dropPctFromMax": 0,
       "dropPctFromAvg": 0,
@@ -376,9 +377,10 @@
       "history": [
         {
           "date": "2026-12-23",
-          "price": 1799,
-          "store": "Faixa de mercado",
-          "source": "referencia"
+          "price": 2029,
+          "store": "Shopee",
+          "source": "shopee-api",
+          "url": "https://s.shopee.com.br/4VfN9KBpM5"
         }
       ]
     },
@@ -522,15 +524,15 @@
       "brand": "Samsung",
       "category": "celulares",
       "referencePrice": 2299,
-      "currentPrice": 2299,
-      "currentStore": "Guia MDC",
-      "currentUrl": null,
+      "currentPrice": 2716,
+      "currentStore": "Shopee",
+      "currentUrl": "https://s.shopee.com.br/4qIDXwjcP5",
       "lastChecked": "2026-12-23",
-      "min30d": 2299,
-      "max30d": 2299,
-      "avg30d": 2299,
-      "min90d": 2299,
-      "max90d": 2299,
+      "min30d": 2716,
+      "max30d": 2716,
+      "avg30d": 2716,
+      "min90d": 2716,
+      "max90d": 2716,
       "isLowest30d": false,
       "dropPctFromMax": 0,
       "dropPctFromAvg": 0,
@@ -538,9 +540,10 @@
       "history": [
         {
           "date": "2026-12-23",
-          "price": 2299,
-          "store": "Guia MDC",
-          "source": "referencia"
+          "price": 2716,
+          "store": "Shopee",
+          "source": "shopee-api",
+          "url": "https://s.shopee.com.br/4qIDXwjcP5"
         }
       ]
     },
@@ -684,15 +687,15 @@
       "brand": "Samsung",
       "category": "celulares",
       "referencePrice": 3299,
-      "currentPrice": 3299,
-      "currentStore": "Faixa de mercado",
-      "currentUrl": null,
+      "currentPrice": 3790,
+      "currentStore": "Shopee",
+      "currentUrl": "https://s.shopee.com.br/115UyuFT12",
       "lastChecked": "2026-12-23",
-      "min30d": 3299,
-      "max30d": 3299,
-      "avg30d": 3299,
-      "min90d": 3299,
-      "max90d": 3299,
+      "min30d": 3790,
+      "max30d": 3790,
+      "avg30d": 3790,
+      "min90d": 3790,
+      "max90d": 3790,
       "isLowest30d": false,
       "dropPctFromMax": 0,
       "dropPctFromAvg": 0,
@@ -700,9 +703,10 @@
       "history": [
         {
           "date": "2026-12-23",
-          "price": 3299,
-          "store": "Faixa de mercado",
-          "source": "referencia"
+          "price": 3790,
+          "store": "Shopee",
+          "source": "shopee-api",
+          "url": "https://s.shopee.com.br/115UyuFT12"
         }
       ]
     },
@@ -711,15 +715,15 @@
       "brand": "Xiaomi",
       "category": "celulares",
       "referencePrice": 3699,
-      "currentPrice": 3699,
-      "currentStore": "Guia MDC",
-      "currentUrl": null,
+      "currentPrice": 6888,
+      "currentStore": "Shopee",
+      "currentUrl": "https://s.shopee.com.br/7KzYKWXSfh",
       "lastChecked": "2026-12-23",
-      "min30d": 3699,
-      "max30d": 3699,
-      "avg30d": 3699,
-      "min90d": 3699,
-      "max90d": 3699,
+      "min30d": 6888,
+      "max30d": 6888,
+      "avg30d": 6888,
+      "min90d": 6888,
+      "max90d": 6888,
       "isLowest30d": false,
       "dropPctFromMax": 0,
       "dropPctFromAvg": 0,
@@ -727,9 +731,10 @@
       "history": [
         {
           "date": "2026-12-23",
-          "price": 3699,
-          "store": "Guia MDC",
-          "source": "referencia"
+          "price": 6888,
+          "store": "Shopee",
+          "source": "shopee-api",
+          "url": "https://s.shopee.com.br/7KzYKWXSfh"
         }
       ]
     },
@@ -738,15 +743,15 @@
       "brand": "Apple",
       "category": "celulares",
       "referencePrice": 3699,
-      "currentPrice": 3699,
-      "currentStore": "Faixa de mercado",
-      "currentUrl": null,
+      "currentPrice": 5608.77,
+      "currentStore": "Shopee",
+      "currentUrl": "https://s.shopee.com.br/4B2WkjPko6",
       "lastChecked": "2026-12-23",
-      "min30d": 3699,
-      "max30d": 3699,
-      "avg30d": 3699,
-      "min90d": 3699,
-      "max90d": 3699,
+      "min30d": 5608.77,
+      "max30d": 5608.77,
+      "avg30d": 5608.77,
+      "min90d": 5608.77,
+      "max90d": 5608.77,
       "isLowest30d": false,
       "dropPctFromMax": 0,
       "dropPctFromAvg": 0,
@@ -754,9 +759,10 @@
       "history": [
         {
           "date": "2026-12-23",
-          "price": 3699,
-          "store": "Faixa de mercado",
-          "source": "referencia"
+          "price": 5608.77,
+          "store": "Shopee",
+          "source": "shopee-api",
+          "url": "https://s.shopee.com.br/4B2WkjPko6"
         }
       ]
     },
@@ -846,15 +852,15 @@
       "brand": "Apple",
       "category": "celulares",
       "referencePrice": 6506.9,
-      "currentPrice": 6506.9,
+      "currentPrice": 7159.9,
       "currentStore": "Shopee",
-      "currentUrl": null,
+      "currentUrl": "https://s.shopee.com.br/W9ENzuy44",
       "lastChecked": "2026-12-23",
-      "min30d": 6506.9,
-      "max30d": 6506.9,
-      "avg30d": 6506.9,
-      "min90d": 6506.9,
-      "max90d": 6506.9,
+      "min30d": 7159.9,
+      "max30d": 7159.9,
+      "avg30d": 7159.9,
+      "min90d": 7159.9,
+      "max90d": 7159.9,
       "isLowest30d": false,
       "dropPctFromMax": 0,
       "dropPctFromAvg": 0,
@@ -862,9 +868,10 @@
       "history": [
         {
           "date": "2026-12-23",
-          "price": 6506.9,
+          "price": 7159.9,
           "store": "Shopee",
-          "source": "referencia"
+          "source": "shopee-api",
+          "url": "https://s.shopee.com.br/W9ENzuy44"
         }
       ]
     },
@@ -873,15 +880,15 @@
       "brand": "Samsung",
       "category": "celulares",
       "referencePrice": 7499,
-      "currentPrice": 7499,
-      "currentStore": "Faixa de mercado",
-      "currentUrl": null,
+      "currentPrice": 11728.98,
+      "currentStore": "Shopee",
+      "currentUrl": "https://s.shopee.com.br/4qIDXxwPhu",
       "lastChecked": "2026-12-23",
-      "min30d": 7499,
-      "max30d": 7499,
-      "avg30d": 7499,
-      "min90d": 7499,
-      "max90d": 7499,
+      "min30d": 11728.98,
+      "max30d": 11728.98,
+      "avg30d": 11728.98,
+      "min90d": 11728.98,
+      "max90d": 11728.98,
       "isLowest30d": false,
       "dropPctFromMax": 0,
       "dropPctFromAvg": 0,
@@ -889,9 +896,10 @@
       "history": [
         {
           "date": "2026-12-23",
-          "price": 7499,
-          "store": "Faixa de mercado",
-          "source": "referencia"
+          "price": 11728.98,
+          "store": "Shopee",
+          "source": "shopee-api",
+          "url": "https://s.shopee.com.br/4qIDXxwPhu"
         }
       ]
     },
@@ -1062,15 +1070,15 @@
       "brand": "Samsung",
       "category": "celulares",
       "referencePrice": 5599,
-      "currentPrice": 5599,
-      "currentStore": "Faixa de mercado",
-      "currentUrl": null,
+      "currentPrice": 5560,
+      "currentStore": "Shopee",
+      "currentUrl": "https://s.shopee.com.br/9fNTIpiTQn",
       "lastChecked": "2026-12-23",
-      "min30d": 5599,
-      "max30d": 5599,
-      "avg30d": 5599,
-      "min90d": 5599,
-      "max90d": 5599,
+      "min30d": 5560,
+      "max30d": 5560,
+      "avg30d": 5560,
+      "min90d": 5560,
+      "max90d": 5560,
       "isLowest30d": false,
       "dropPctFromMax": 0,
       "dropPctFromAvg": 0,
@@ -1078,9 +1086,10 @@
       "history": [
         {
           "date": "2026-12-23",
-          "price": 5599,
-          "store": "Faixa de mercado",
-          "source": "referencia"
+          "price": 5560,
+          "store": "Shopee",
+          "source": "shopee-api",
+          "url": "https://s.shopee.com.br/9fNTIpiTQn"
         }
       ]
     }
