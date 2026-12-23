@@ -1509,8 +1509,9 @@ function openSpecModal(productId) {
     '<button type="button" class="btn btn-primary" id="modal-toggle-compare" data-id="' + escapeHtml(p.id) + '">' +
       (isSel ? '✓ Remover do duelo' : '⚔️ Adicionar ao duelo') +
     '</button>' +
+    '<a class="btn btn-ghost" href="/celular/' + escapeHtml(p.id) + '">📄 Página completa da ficha ↗</a>' +
     ((p.articleUrl && p.articleUrl !== '/celulares')
-      ? '<a class="btn btn-ghost" href="' + escapeHtml(p.articleUrl) + '">📖 Ler comparativo completo ↗</a>'
+      ? '<a class="btn btn-ghost" href="' + escapeHtml(p.articleUrl) + '">📖 Análise editorial ↗</a>'
       : '') +
     '<button type="button" class="wish-save' + (wishlist.hasOwnProperty(p.id) ? ' saved' : '') + '" data-product="' + escapeHtml(p.id) + '">' +
       (wishlist.hasOwnProperty(p.id) ? '✓ Na sua lista' : '♥ Salvar na lista') +

@@ -1,0 +1,15 @@
+{
+  "name": "minha-decisao-certa",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Minha Decisão Certa — Comparador, fichas técnicas e guias de compra gerados a partir de catálogo estruturado.",
+  "scripts": {
+    "bundle:celulares": "node scripts/build_celulares_bundle.js",
+    "build": "node scripts/build_site.js",
+    "sitemap": "node generate_sitemap.js",
+    "test": "node scripts/test-comparador.js && node scripts/test-templates.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
