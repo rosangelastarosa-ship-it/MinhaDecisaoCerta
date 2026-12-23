@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T22:58:09.927Z",
+  "updatedAt": "2026-12-23T23:02:15.658Z",
   "retentionDays": 90,
   "products": {
     "galaxy-a06-5g": {
@@ -713,15 +713,15 @@
       "brand": "Xiaomi",
       "category": "celulares",
       "referencePrice": 3699,
-      "currentPrice": 6888,
-      "currentStore": "Shopee",
-      "currentUrl": "https://s.shopee.com.br/7KzYKWXSfh",
+      "currentPrice": 3699,
+      "currentStore": "Guia MDC",
+      "currentUrl": null,
       "lastChecked": "2026-12-23",
-      "min30d": 6888,
-      "max30d": 6888,
-      "avg30d": 6888,
-      "min90d": 6888,
-      "max90d": 6888,
+      "min30d": 3699,
+      "max30d": 3699,
+      "avg30d": 3699,
+      "min90d": 3699,
+      "max90d": 3699,
       "isLowest30d": false,
       "dropPctFromMax": 0,
       "dropPctFromAvg": 0,
@@ -729,10 +729,9 @@
       "history": [
         {
           "date": "2026-12-23",
-          "price": 6888,
-          "store": "Shopee",
-          "source": "shopee-api",
-          "url": "https://s.shopee.com.br/7KzYKWXSfh"
+          "price": 3699,
+          "store": "Guia MDC",
+          "source": "referencia"
         }
       ]
     },
@@ -878,15 +877,15 @@
       "brand": "Samsung",
       "category": "celulares",
       "referencePrice": 7499,
-      "currentPrice": 11728.98,
-      "currentStore": "Shopee",
-      "currentUrl": "https://s.shopee.com.br/4qIDXxwPhu",
+      "currentPrice": 7499,
+      "currentStore": "Faixa de mercado",
+      "currentUrl": null,
       "lastChecked": "2026-12-23",
-      "min30d": 11728.98,
-      "max30d": 11728.98,
-      "avg30d": 11728.98,
-      "min90d": 11728.98,
-      "max90d": 11728.98,
+      "min30d": 7499,
+      "max30d": 7499,
+      "avg30d": 7499,
+      "min90d": 7499,
+      "max90d": 7499,
       "isLowest30d": false,
       "dropPctFromMax": 0,
       "dropPctFromAvg": 0,
@@ -894,10 +893,9 @@
       "history": [
         {
           "date": "2026-12-23",
-          "price": 11728.98,
-          "store": "Shopee",
-          "source": "shopee-api",
-          "url": "https://s.shopee.com.br/4qIDXxwPhu"
+          "price": 7499,
+          "store": "Faixa de mercado",
+          "source": "referencia"
         }
       ]
     },

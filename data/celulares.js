@@ -667,8 +667,7 @@
       "year": 2025,
       "tier": "intermediario",
       "exactModel": [
-        "a26",
-        "5g"
+        "a26"
       ],
       "price": 1399,
       "store": "Faixa de mercado",
@@ -1064,8 +1063,7 @@
       "year": 2025,
       "tier": "intermediario",
       "exactModel": [
-        "a36",
-        "5g"
+        "a36"
       ],
       "price": 1599,
       "store": "Guia MDC",
@@ -1164,8 +1162,7 @@
       "year": 2026,
       "tier": "intermediario",
       "exactModel": [
-        "a37",
-        "5g"
+        "a37"
       ],
       "price": 1749,
       "store": "Guia MDC",
@@ -1859,8 +1856,7 @@
       "year": 2025,
       "tier": "intermediario",
       "exactModel": [
-        "a56",
-        "5g"
+        "a56"
       ],
       "price": 2099,
       "store": "Guia MDC",
@@ -1959,8 +1955,7 @@
       "year": 2026,
       "tier": "intermediario-premium",
       "exactModel": [
-        "a57",
-        "5g"
+        "a57"
       ],
       "price": 2299,
       "store": "Guia MDC",

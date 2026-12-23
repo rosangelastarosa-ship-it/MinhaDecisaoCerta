@@ -46,20 +46,38 @@ const ML_ACCESS_TOKEN = (process.env.ML_ACCESS_TOKEN || '').trim();
 const SHOPEE_ENDPOINT = 'https://open-api.affiliate.shopee.com.br/graphql';
 const RETENTION_DAYS = 90;
 
-const ACCESSORY_WORDS = [
-  'capa', 'capinha', 'case', 'pelicula', 'carregador', 'cabo', 'adaptador',
-  'suporte', 'fonte', 'fone', 'headset', 'adesivo', 'skin', 'bateria avulsa',
-  'display touch', 'tela display', 'touch screen', 'modulo display', 'placa mae',
-  'conector', 'gaveta chip', 'lente camera', 'tampa traseira', 'carcaca'
+const HARD_ACCESSORY_WORDS = [
+  'capa', 'capinha', 'case', 'pelicula', 'peliculas', 'adaptador', 'headset',
+  'adesivo', 'skin', 'bateria avulsa', 'display touch', 'tela display',
+  'touch screen', 'modulo display', 'placa mae', 'conector', 'gaveta chip',
+  'lente camera', 'tampa traseira', 'carcaca', 'vidro traseiro', 'aro frame',
+  'fone de ouvido', 'cabo usb', 'cabo tipo c', 'suporte veicular', 'suporte de mesa',
+  'tripe', 'ring light', 'protetor de lente', 'protetor camera', 'pelicula 3d',
+  'tela frontal', 'lcd display', 'touch display', 'bateria original para'
 ];
+
+const PREFIX_ACCESSORY_REGEX = /^(capa|capinha|case|pelicula|carregador|cabo|adaptador|suporte|fonte|fone|headset|kit\s+capa|kit\s+pelicula|combo\s+capa|protetor|tela|display|bateria|tampa|placa|conector|lente|vidro)\b/i;
+
+const FOR_ACCESSORY_REGEX = /\b(carregador|fonte|cabo|fone|suporte|tela|display|bateria|capa|capinha|pelicula|tampa|vidro)\s+(para|p\/|compat[ií]vel|original\s+para)\b/i;
 
 const USED_WORDS = [
   'usado', 'usada', 'seminovo', 'semi-novo', 'semi novo', 'recondicionado',
-  'refurbished', 'open box', 'vitrine', 'mostruario', 'defeito', 'sucata', 'para pecas'
+  'refurbished', 'open box', 'vitrine', 'mostruario', 'defeito', 'sucata', 'para pecas',
+  'reembalado', 'outlet'
 ];
 
+const VARIANT_SUFFIXES = ['ultra', 'pro', 'max', 'plus', 'fe', 'mini', 'neo', 'fusion', 'lite', 'air', 'turbo', 'edge', 'slim'];
+
 function normalizeText(str) {
-  return String(str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  return String(str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
+}
+
+function escapeRegex(str) {
+  return String(str).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function hasWord(hay, phrase) {
+  return new RegExp('(?:^|[^a-z0-9])' + escapeRegex(phrase) + '(?:$|[^a-z0-9])', 'i').test(hay);
 }
 
 function getTodayBRT(dateObj) {
@@ -75,13 +93,50 @@ function round2(n) {
   return Math.round(Number(n) * 100) / 100;
 }
 
+function hasVariantCollision(hay, exactModel) {
+  if (!Array.isArray(exactModel) || exactModel.length === 0) return false;
+  const joinedModel = normalizeText(exactModel.join(' '));
+
+  // Se o modelo exato pede 5G, rejeita anúncio explicitamente 4G
+  if (hasWord(joinedModel, '5g') && hasWord(hay, '4g') && !hasWord(hay, '5g')) {
+    return true;
+  }
+
+  for (const rawToken of exactModel) {
+    const token = normalizeText(rawToken);
+    if (!token || token === '5g' || token === '4g') continue;
+
+    // 1. Impede sufixo colado no número do modelo (ex: iphone 16 vs iphone 16e, note 14 vs note 14s/14c, a56 vs a56s)
+    const gluedRegex = new RegExp('(?:^|[^a-z0-9])' + escapeRegex(token) + '(?:e|s|c|t|\\+)(?:$|[^a-z0-9])', 'i');
+    if (gluedRegex.test(hay)) return true;
+
+    // 2. Impede variante imediatamente após o token do modelo (ex: "iphone 15 pro", "galaxy s25 ultra", "note 14 pro", "x8 pro max")
+    const forbidden = VARIANT_SUFFIXES.filter(v => !hasWord(joinedModel, v));
+    if (forbidden.length > 0) {
+      const suffixRegex = new RegExp(
+        '(?:^|[^a-z0-9])' + escapeRegex(token) + '\\s*(?:5g\\s*)?(?:' + forbidden.join('|') + '|\\+)(?:$|[^a-z0-9])',
+        'i'
+      );
+      if (suffixRegex.test(hay)) return true;
+    }
+  }
+  return false;
+}
+
 function isValidOfferTitle(title, exactModel) {
   const hay = normalizeText(title);
   if (!hay) return false;
-  if (ACCESSORY_WORDS.some(w => hay.includes(w))) return false;
-  if (USED_WORDS.some(w => new RegExp('\\b' + w + '\\b', 'i').test(hay))) return false;
+  if (PREFIX_ACCESSORY_REGEX.test(hay)) return false;
+  if (FOR_ACCESSORY_REGEX.test(hay)) return false;
+  if (HARD_ACCESSORY_WORDS.some(w => hasWord(hay, w))) return false;
+  if (USED_WORDS.some(w => hasWord(hay, w))) return false;
   if (Array.isArray(exactModel) && exactModel.length > 0) {
-    return exactModel.every(m => hay.includes(normalizeText(m)));
+    const allMatch = exactModel.every(m => {
+      const normM = normalizeText(m);
+      return hasWord(hay, normM) || hay.includes(normM);
+    });
+    if (!allMatch) return false;
+    if (hasVariantCollision(hay, exactModel)) return false;
   }
   return true;
 }
@@ -89,7 +144,46 @@ function isValidOfferTitle(title, exactModel) {
 function isPriceSane(price, referencePrice) {
   if (!(price > 0) || !isFinite(price)) return false;
   if (!referencePrice || referencePrice <= 0) return price >= 200;
-  return price >= referencePrice * 0.55 && price <= referencePrice * 2.2;
+  return price >= referencePrice * 0.55 && price <= referencePrice * 1.55;
+}
+
+function buildShopeeQueries(product) {
+  const queries = [];
+  const add = (q, sortType) => {
+    const clean = String(q || '').replace(/\s+/g, ' ').trim();
+    if (!clean) return;
+    const key = clean.toLowerCase() + '|' + sortType;
+    if (!queries.some(x => (x.keyword.toLowerCase() + '|' + x.sortType) === key)) {
+      queries.push({ keyword: clean, sortType });
+    }
+  };
+
+  const base = String(product.shopeeQuery || product.name || '')
+    .replace(/\b(smartphone|celular)\b/gi, '')
+    .replace(/\b(64gb|128gb|256gb|512gb|1tb|nfc)\b/gi, '')
+    .replace(/[()]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  const shortNoBrand = base
+    .replace(/^(samsung|xiaomi|motorola|apple)\s+/i, '')
+    .trim();
+
+  // 1. Consulta limpa ordenada por mais vendidos (traz celulares reais no topo)
+  add(base, 2);
+  // 2. Fallback por relevância com "Celular ..." (muito usado por vendedores BR na Shopee)
+  if (/^iphone\b/i.test(shortNoBrand)) {
+    add('Apple ' + shortNoBrand, 1);
+  } else {
+    add('Celular ' + shortNoBrand, 1);
+  }
+  // 3. Fallback curto sem marca e sem 5G (para modelos exclusivos 5G que vendedores anunciam sem "5G")
+  const shorter = shortNoBrand.replace(/\b5g\b/gi, '').replace(/\s+/g, ' ').trim();
+  if (shorter && shorter.toLowerCase() !== shortNoBrand.toLowerCase() && !(product.exactModel || []).includes('5g')) {
+    add('Celular ' + shorter, 2);
+  }
+
+  return queries;
 }
 
 async function fetchJsonWithTimeout(url, options, timeoutMs) {
@@ -106,20 +200,20 @@ async function fetchJsonWithTimeout(url, options, timeoutMs) {
   }
 }
 
-async function queryShopeeBestOffer(product) {
-  if (!SHOPEE_APP_ID || !SHOPEE_SECRET || !product.shopeeQuery) return null;
-
+async function fetchShopeeNodes(keyword, sortType, limit) {
   const payload = JSON.stringify({
-    query: `query SearchOffers($keyword: String!) {
-      productOfferV2(keyword: $keyword, page: 1, limit: 15) {
+    query: `query SearchOffers($keyword: String!, $sortType: Int, $limit: Int) {
+      productOfferV2(keyword: $keyword, page: 1, limit: $limit, sortType: $sortType) {
         nodes {
           productName
           priceMin
+          sales
+          ratingStar
           offerLink
         }
       }
     }`,
-    variables: { keyword: product.shopeeQuery }
+    variables: { keyword, sortType: sortType || 2, limit: limit || 50 }
   });
 
   const timestamp = Math.floor(Date.now() / 1000);
@@ -135,25 +229,73 @@ async function queryShopeeBestOffer(product) {
       'Authorization': `SHA256 Credential=${SHOPEE_APP_ID}, Timestamp=${timestamp}, Signature=${signature}`
     },
     body: payload
-  }, 8000);
+  }, 10000);
 
-  const nodes = data?.data?.productOfferV2?.nodes || [];
-  let best = null;
-  for (const node of nodes) {
-    if (!isValidOfferTitle(node.productName, product.exactModel)) continue;
-    let price = Number(node.priceMin);
-    if (price > 100000) price = price / 100;
-    if (!isPriceSane(price, product.price)) continue;
-    if (!best || price < best.price) {
-      best = {
+  return {
+    nodes: data?.data?.productOfferV2?.nodes || [],
+    error: data?.errors?.[0]?.message || null
+  };
+}
+
+async function queryShopeeBestOffer(product) {
+  if (!SHOPEE_APP_ID || !SHOPEE_SECRET || !product.shopeeQuery) return null;
+
+  const queries = buildShopeeQueries(product);
+  const validOffers = [];
+  let totalNodes = 0;
+  let titleRej = 0;
+  let priceRej = 0;
+  let lastError = null;
+  let sampleTitle = '';
+
+  for (const q of queries) {
+    const { nodes, error } = await fetchShopeeNodes(q.keyword, q.sortType, 50);
+    if (error) lastError = error;
+    totalNodes += nodes.length;
+
+    for (const node of nodes) {
+      if (!sampleTitle && node.productName) sampleTitle = node.productName.slice(0, 70);
+      if (!isValidOfferTitle(node.productName, product.exactModel)) {
+        titleRej++;
+        continue;
+      }
+      let price = Number(node.priceMin);
+      if (price > 100000) price = price / 100;
+      if (!isPriceSane(price, product.price)) {
+        priceRej++;
+        continue;
+      }
+      validOffers.push({
         price: round2(price),
+        sales: Number(node.sales) || 0,
         store: 'Shopee',
         source: 'shopee-api',
-        url: node.offerLink || null
-      };
+        url: node.offerLink || null,
+        matchedTitle: node.productName
+      });
     }
+
+    // Já encontrou oferta válida com vendas reais na consulta principal: não precisa gastar mais requisições
+    if (validOffers.some(o => o.sales > 0)) break;
   }
-  return best;
+
+  if (validOffers.length === 0) {
+    console.log(`[Shopee MISS] ${product.id} | nodes=${totalNodes} titleRej=${titleRej} priceRej=${priceRej}${lastError ? ' err=' + lastError : ''}${sampleTitle ? ' ex="' + sampleTitle + '"' : ''}`);
+    return null;
+  }
+
+  // Prioriza ofertas com vendas reais (evita anúncios fantasma/inflados) e pega o menor preço
+  const withSales = validOffers.filter(o => o.sales > 0);
+  const pool = withSales.length > 0 ? withSales : validOffers;
+  pool.sort((a, b) => a.price - b.price);
+  const best = pool[0];
+  console.log(`[Shopee LIVE] ${product.id} | R$ ${best.price} (vendas=${best.sales}, cand=${validOffers.length}) | "${(best.matchedTitle || '').slice(0, 65)}"`);
+  return {
+    price: best.price,
+    store: best.store,
+    source: best.source,
+    url: best.url
+  };
 }
 
 async function queryMercadoLivreBestOffer(product) {
@@ -424,6 +566,7 @@ if (require.main === module) {
 module.exports = {
   isValidOfferTitle,
   isPriceSane,
+  buildShopeeQueries,
   computeHistoryStats,
   upsertDailyPoint,
   buildRadarDeals,

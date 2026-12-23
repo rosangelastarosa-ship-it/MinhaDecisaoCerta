@@ -19,12 +19,39 @@ function test(name, fn) {
   console.log('✓ ' + name);
 }
 
-test('Filtro de ofertas bloqueia acessórios, usados e modelos errados', () => {
+test('Filtro de ofertas bloqueia acessórios, usados e modelos errados sem falsos positivos', () => {
   assert.strictEqual(monitor.isValidOfferTitle('Smartphone Samsung Galaxy A57 5G 256GB Lacrado', ['a57', '5g']), true);
+  assert.strictEqual(monitor.isValidOfferTitle('Telefone Celular Samsung Galaxy A56 256GB Bateria Alta Capacidade com Carregador Turbo', ['a56']), true);
+  assert.strictEqual(monitor.isValidOfferTitle('Celular Motorola Edge 60 Fusion 256GB Suporte 5G NFC Acabamento Premium', ['edge 60 fusion']), true);
   assert.strictEqual(monitor.isValidOfferTitle('Capinha Silicone Samsung Galaxy A57 5G', ['a57', '5g']), false);
   assert.strictEqual(monitor.isValidOfferTitle('Película 3D Galaxy A57 5G', ['a57', '5g']), false);
+  assert.strictEqual(monitor.isValidOfferTitle('Carregador Turbo 45W para Samsung Galaxy A56 5G', ['a56']), false);
   assert.strictEqual(monitor.isValidOfferTitle('Samsung Galaxy A57 5G Seminovo Vitrine', ['a57', '5g']), false);
   assert.strictEqual(monitor.isValidOfferTitle('Samsung Galaxy A56 5G 256GB', ['a57', '5g']), false);
+});
+
+test('Proteção contra colisão de variantes impede Pro/Ultra/Max/e de poluir modelo base', () => {
+  assert.strictEqual(monitor.isValidOfferTitle('Apple iPhone 15 128GB Preto Lacrado', ['iphone 15']), true);
+  assert.strictEqual(monitor.isValidOfferTitle('Apple iPhone 15 Pro 256GB Titânio', ['iphone 15']), false);
+  assert.strictEqual(monitor.isValidOfferTitle('Apple iPhone 15 Plus 128GB', ['iphone 15']), false);
+  assert.strictEqual(monitor.isValidOfferTitle('Apple iPhone 16e 128GB Preto', ['iphone 16']), false);
+  assert.strictEqual(monitor.isValidOfferTitle('Apple iPhone 16e 128GB Preto', ['iphone 16e']), true);
+  assert.strictEqual(monitor.isValidOfferTitle('Samsung Galaxy S25 Ultra 256GB', ['galaxy s25']), false);
+  assert.strictEqual(monitor.isValidOfferTitle('Samsung Galaxy S25 256GB 5G', ['galaxy s25']), true);
+  assert.strictEqual(monitor.isValidOfferTitle('Xiaomi Redmi Note 14 Pro 5G 256GB', ['note 14']), false);
+  assert.strictEqual(monitor.isValidOfferTitle('Xiaomi POCO X8 Pro Max 5G 512GB', ['x8 pro']), false);
+});
+
+test('buildShopeeQueries gera consultas limpas com fallback', () => {
+  const qs = monitor.buildShopeeQueries({
+    id: 'galaxy-a56-5g',
+    shopeeQuery: 'Smartphone Samsung Galaxy A56 5G 256GB',
+    exactModel: ['a56']
+  });
+  assert(qs.length >= 2);
+  assert.strictEqual(qs[0].keyword, 'Samsung Galaxy A56 5G');
+  assert.strictEqual(qs[0].sortType, 2);
+  assert(qs.some(q => q.keyword.startsWith('Celular ')));
 });
 
 test('Validação de sanidade de preço descarta valores irreais', () => {
