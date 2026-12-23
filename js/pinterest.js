@@ -68,11 +68,21 @@ document.addEventListener('DOMContentLoaded', () => {
         articleContainer.insertBefore(pinBox, articleContainer.firstChild);
     }
 
-    // 2. Botão nos cards de produtos
-    const productCards = document.querySelectorAll('.product-card');
+    // 2. Botão nos cards de produtos e reviews (inclusive na home e nos guias)
+    const productCards = document.querySelectorAll('.product-card, .review-card, .product-review-card');
     productCards.forEach(card => {
         const img = card.querySelector('.product-img, img');
-        const title = card.querySelector('h2, h3')?.innerText || pageTitle;
+        const title = card.querySelector('h2, h3, h4')?.innerText?.trim() || pageTitle;
+        const cardAnchor = card.querySelector('a[href]:not(.pin-it-btn)');
+        let cardTargetUrl = pageUrl;
+        if (cardAnchor) {
+            const rawHref = cardAnchor.getAttribute('href');
+            if (rawHref && !rawHref.startsWith('#') && !rawHref.startsWith('javascript:')) {
+                try {
+                    cardTargetUrl = new URL(rawHref, window.location.origin).href;
+                } catch (e) {}
+            }
+        }
         
         if (img && !card.querySelector('.pin-it-btn')) {
             const container = document.createElement('div');
@@ -85,13 +95,14 @@ document.addEventListener('DOMContentLoaded', () => {
             const cardImgSrc = img.getAttribute('src');
             const cardMedia = cardImgSrc ? (cardImgSrc.startsWith('http') ? cardImgSrc : window.location.origin + (cardImgSrc.startsWith('/') ? '' : '/') + cardImgSrc) : pageImage;
             
-            const cardPinUrl = `https://www.pinterest.com/pin/create/button/?url=${encodedPageUrl}&media=${encodeURIComponent(cardMedia)}&description=${encodeURIComponent(title + ' • Visto no Minha Decisão Certa')}`;
+            const cardPinUrl = `https://www.pinterest.com/pin/create/button/?url=${encodeURIComponent(cardTargetUrl)}&media=${encodeURIComponent(cardMedia)}&description=${encodeURIComponent(title + ' • Minha Decisão Certa')}`;
             
             const pinBtn = document.createElement('a');
             pinBtn.className = 'pin-it-btn';
             pinBtn.href = cardPinUrl;
             pinBtn.target = '_blank';
-            pinBtn.rel = 'nofollow noreferrer';
+            pinBtn.rel = 'nofollow noopener noreferrer';
+            pinBtn.setAttribute('aria-label', 'Salvar ' + title + ' no Pinterest');
             pinBtn.innerHTML = `${pinterestSvg} Salvar`;
             
             container.appendChild(pinBtn);

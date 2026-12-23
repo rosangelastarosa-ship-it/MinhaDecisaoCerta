@@ -1214,6 +1214,19 @@ function renderProducts() {
       save.textContent = saved ? '✓ Na lista' : '♥ Salvar';
       actionsRow.appendChild(save);
 
+      var pinLink = document.createElement('a');
+      pinLink.className = 'card-pin-btn';
+      pinLink.href = buildPinterestPinUrl(
+        p.cat === 'celulares' ? ('/celular/' + p.id) : ('/comparador?cat=' + p.cat + '&ids=' + p.id),
+        p.img || '/img/pins/pin_03_mdc_top5_celulares.jpg',
+        p.name + ' — ' + formatBRL(effectivePrice(p)) + ' • Compare no Minha Decisão Certa'
+      );
+      pinLink.target = '_blank';
+      pinLink.rel = 'nofollow noopener noreferrer';
+      pinLink.setAttribute('aria-label', 'Salvar ' + p.name + ' no Pinterest');
+      pinLink.innerHTML = PINTEREST_ICON_SVG + ' Pin';
+      actionsRow.appendChild(pinLink);
+
       cell.appendChild(actionsRow);
       grid.appendChild(cell);
     });
@@ -1363,6 +1376,24 @@ function renderScoreboard(selected) {
   sb.hidden = false;
 }
 
+var PINTEREST_ICON_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.237 2.636 7.855 6.356 9.312-.088-.791-.167-2.005.035-2.868.181-.78 1.172-4.97 1.172-4.97s-.299-.6-.299-1.486c0-1.39.806-2.428 1.81-2.428.852 0 1.264.64 1.264 1.408 0 .858-.546 2.14-.828 3.33-.236.995.5 1.807 1.48 1.807 1.778 0 3.144-1.874 3.144-4.58 0-2.393-1.72-4.068-4.176-4.068-2.845 0-4.516 2.135-4.516 4.34 0 .859.331 1.781.745 2.281a.3.3 0 0 1 .069.288l-.278 1.133c-.044.183-.145.223-.335.134-1.249-.581-2.03-2.407-2.03-3.874 0-3.154 2.292-6.052 6.608-6.052 3.469 0 6.165 2.473 6.165 5.776 0 3.447-2.173 6.22-5.19 6.22-1.013 0-1.965-.525-2.291-1.148l-.623 2.378c-.226.869-.835 1.958-1.244 2.621.937.29 1.931.446 2.962.446 5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>';
+
+function buildPinterestPinUrl(targetPathOrUrl, mediaPathOrUrl, description) {
+  var origin = (typeof window !== 'undefined' && window.location && window.location.origin && window.location.origin !== 'null')
+    ? window.location.origin
+    : 'https://www.minhadecisaocerta.com.br';
+  var url = /^https?:\/\//i.test(targetPathOrUrl || '')
+    ? targetPathOrUrl
+    : origin + '/' + String(targetPathOrUrl || '').replace(/^\/+/, '');
+  var rawMedia = mediaPathOrUrl || '/img/pins/pin_03_mdc_top5_celulares.jpg';
+  var media = /^https?:\/\//i.test(rawMedia)
+    ? rawMedia
+    : origin + '/' + String(rawMedia).replace(/^\/+/, '');
+  return 'https://www.pinterest.com/pin/create/button/?url=' + encodeURIComponent(url) +
+    '&media=' + encodeURIComponent(media) +
+    '&description=' + encodeURIComponent(description || 'Minha Decisão Certa');
+}
+
 function renderDuel() {
   var duel = el('duel');
   var hint = el('duel-hint');
@@ -1383,6 +1414,14 @@ function renderDuel() {
   var sub = el('duel-subtitle');
   if (sub) {
     sub.textContent = selected.map(function (p) { return p.name; }).join('  vs  ');
+  }
+
+  var pinDuel = el('pin-duel');
+  if (pinDuel && selected.length >= 2) {
+    var duelUrl = '/comparador?cat=' + state.cat + '&ids=' + state.selected.join(',') + '#duel';
+    var duelMedia = (selected[0] && selected[0].img) ? selected[0].img : '/img/pins/pin_03_mdc_top5_celulares.jpg';
+    var duelDesc = selected.map(function (p) { return p.name; }).join(' vs ') + ' — Comparativo completo de ficha técnica e preço • Minha Decisão Certa';
+    pinDuel.href = buildPinterestPinUrl(duelUrl, duelMedia, duelDesc);
   }
 
   renderScoreboard(selected);

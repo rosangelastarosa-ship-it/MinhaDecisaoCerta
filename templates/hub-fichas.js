@@ -5,7 +5,7 @@
  */
 'use strict';
 
-const { SITE_URL, escapeHtml, formatBRL, fmtScore, renderPage } = require('./layout');
+const { SITE_URL, escapeHtml, formatBRL, fmtScore, renderPinterestButton, renderPage } = require('./layout');
 const { shortName } = require('./ficha-celular');
 
 function renderHubFichasPage(ctx) {
@@ -65,6 +65,11 @@ function renderHubFichasPage(ctx) {
       <p class="tpl-hero-sub">Consulte especificações oficiais, notas transparentes por quesito (Tela, Desempenho, Câmera, Bateria e Custo-Benefício) e ${duelsIndex.length} comparativos lado a lado prontos para consulta.</p>
       <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;">
         <a class="tpl-btn tpl-btn-primary" href="/comparador">⚖️ Abrir Comparador com Filtros</a>
+        ${renderPinterestButton({
+          url: '/fichas-celulares',
+          media: '/img/pins/pin_03_mdc_top5_celulares.jpg',
+          description: `Fichas Técnicas de ${allPhones.length} Celulares (2024–2026) com notas transparentes e ${duelsIndex.length} comparativos • Minha Decisão Certa`
+        })}
         ${brands.map(b => `<a class="tpl-btn tpl-btn-outline" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.35);" href="#marca-${b.toLowerCase()}">${b}</a>`).join('')}
       </div>
     </section>

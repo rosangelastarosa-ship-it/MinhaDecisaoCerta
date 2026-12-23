@@ -134,6 +134,17 @@ body.mdc-tpl {
   border-color: var(--mdc-navy);
 }
 .tpl-btn-outline:hover { background: #eff6ff; }
+.tpl-btn-pinterest {
+  background: #e60023;
+  color: #ffffff;
+  border-color: #e60023;
+  box-shadow: 0 3px 10px rgba(230, 0, 35, 0.25);
+}
+.tpl-btn-pinterest:hover {
+  background: #bd081c;
+  border-color: #bd081c;
+  color: #ffffff;
+}
 .tpl-btn-sm { padding: 7px 13px; font-size: 0.82rem; }
 
 /* Hero card (Ficha & Duelo) */

@@ -6,7 +6,7 @@
  */
 'use strict';
 
-const { SITE_URL, escapeHtml, formatBRL, fmtScore, renderPage } = require('./layout');
+const { SITE_URL, escapeHtml, formatBRL, fmtScore, renderPinterestButton, renderPage } = require('./layout');
 const { renderPriceHistorySection } = require('./price-chart');
 
 function shortName(name) {
@@ -154,6 +154,11 @@ function renderPhonePage(phone, ctx) {
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
             <a class="tpl-btn tpl-btn-primary" href="/comparador?cat=celulares&amp;ids=${escapeHtml(phone.id)}">⚔️ Comparar com outro celular</a>
+            ${renderPinterestButton({
+              url: `/celular/${phone.id}`,
+              media: phone.img || '/img/pins/pin_03_mdc_top5_celulares.jpg',
+              description: `${phone.name} — Ficha técnica completa, Nota MDC ${fmtScore(scores.geral)}/10 e histórico de preços • Minha Decisão Certa`
+            })}
             ${articleBtnHtml}
           </div>
         </div>

@@ -1313,4 +1313,44 @@ body.has-tray { padding-bottom: 76px; }
   .sb-bar-item { grid-template-columns: 105px 1fr 38px; }
 }
 
+/* ---------- Pinterest Save buttons ---------- */
+.btn-pinterest {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #e60023;
+  color: #ffffff;
+  border-color: #e60023;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(230, 0, 35, 0.25);
+}
+.btn-pinterest:hover {
+  background: #bd081c;
+  border-color: #bd081c;
+  color: #ffffff;
+}
+.card-pin-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: #fff5f5;
+  color: #bd081c;
+  border: 1.5px solid #fecaca;
+  border-radius: 10px;
+  padding: 7px 10px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.card-pin-btn:hover {
+  background: #e60023;
+  border-color: #e60023;
+  color: #ffffff;
+}
+
+
 

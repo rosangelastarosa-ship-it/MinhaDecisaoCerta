@@ -1095,9 +1095,18 @@ a:hover {
 }
 
 .card-img-wrapper:hover .pin-it-btn,
-.product-card:hover .pin-it-btn {
+.product-card:hover .pin-it-btn,
+.review-card:hover .pin-it-btn,
+.product-review-card:hover .pin-it-btn {
     opacity: 1;
     transform: translateY(0);
+}
+
+@media (hover: none), (max-width: 768px) {
+    .pin-it-btn {
+        opacity: 0.94;
+        transform: translateY(0);
+    }
 }
 
 /* Hero Search e Trending Tags */

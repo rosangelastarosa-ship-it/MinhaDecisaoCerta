@@ -6,7 +6,7 @@
  */
 'use strict';
 
-const { SITE_URL, escapeHtml, formatBRL, fmtScore, renderPage } = require('./layout');
+const { SITE_URL, escapeHtml, formatBRL, fmtScore, renderPinterestButton, renderPage } = require('./layout');
 
 function renderRadarOfertasPage(ctx) {
   const { app, allPhones, priceHistoryDb } = ctx;
@@ -82,6 +82,13 @@ function renderRadarOfertasPage(ctx) {
           ${buyBtn}
           <a class="tpl-btn tpl-btn-outline tpl-btn-sm" href="/celular/${escapeHtml(p.id)}#historico-preco">📈 Histórico</a>
           <button type="button" class="tpl-btn tpl-btn-outline tpl-btn-sm radar-copy-btn" data-copy="${escapeHtml(shareMsg)}">📋 Copiar post</button>
+          ${renderPinterestButton({
+            url: `/celular/${p.id}`,
+            media: p.img || '/img/pins/pin_03_mdc_top5_celulares.jpg',
+            description: `${p.name} por ${formatBRL(rec.currentPrice)} (${rec.currentStore || p.store}) — Nota ${fmtScore(sc.geral)}/10 • Minha Decisão Certa`,
+            label: 'Salvar',
+            small: true
+          })}
         </div>
       </article>`;
   }).join('');
@@ -104,6 +111,11 @@ function renderRadarOfertasPage(ctx) {
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
         <a class="tpl-btn tpl-btn-primary" href="/comparador">⚖️ Comparar modelos lado a lado</a>
+        ${renderPinterestButton({
+          url: '/ofertas',
+          media: '/img/pins/pin_03_mdc_top5_celulares.jpg',
+          description: `Radar de Ofertas MDC: ${items.length} celulares monitorados diariamente com preços reais e histórico de 90 dias • Minha Decisão Certa`
+        })}
         <a class="tpl-btn tpl-btn-outline" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.4);" href="/fichas-celulares">📋 Ver todas as fichas</a>
       </div>
     </section>

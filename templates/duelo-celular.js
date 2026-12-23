@@ -5,7 +5,7 @@
  */
 'use strict';
 
-const { SITE_URL, escapeHtml, formatBRL, fmtScore, renderPage } = require('./layout');
+const { SITE_URL, escapeHtml, formatBRL, fmtScore, renderPinterestButton, renderPage } = require('./layout');
 const { shortName } = require('./ficha-celular');
 
 function renderDuelPage(duel, ctx) {
@@ -117,6 +117,11 @@ function renderDuelPage(duel, ctx) {
       <p class="tpl-hero-sub">Comparamos tela, processador, câmeras, bateria, proteção contra água, atualizações e preço no Brasil para você decidir sem arrependimentos.</p>
       <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;">
         <a class="tpl-btn tpl-btn-primary" href="/comparador?cat=celulares&amp;ids=${escapeHtml(a.id)},${escapeHtml(b.id)}#duel">⚖️ Abrir no comparador interativo (+ 3º modelo)</a>
+        ${renderPinterestButton({
+          url: `/comparar/${duel.slug}`,
+          media: a.img || b.img || '/img/pins/pin_03_mdc_top5_celulares.jpg',
+          description: `${nameA} vs ${nameB}: qual comprar em 2026? Veja o comparativo completo de tela, câmera, bateria e preço • Minha Decisão Certa`
+        })}
         <a class="tpl-btn tpl-btn-outline" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.4);" href="/celular/${escapeHtml(a.id)}">📋 Ficha ${escapeHtml(nameA)}</a>
         <a class="tpl-btn tpl-btn-outline" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.4);" href="/celular/${escapeHtml(b.id)}">📋 Ficha ${escapeHtml(nameB)}</a>
       </div>

@@ -78,13 +78,35 @@ function renderFooter() {
   </footer>`;
 }
 
+const PINTEREST_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex-shrink:0;"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.237 2.636 7.855 6.356 9.312-.088-.791-.167-2.005.035-2.868.181-.78 1.172-4.97 1.172-4.97s-.299-.6-.299-1.486c0-1.39.806-2.428 1.81-2.428.852 0 1.264.64 1.264 1.408 0 .858-.546 2.14-.828 3.33-.236.995.5 1.807 1.48 1.807 1.778 0 3.144-1.874 3.144-4.58 0-2.393-1.72-4.068-4.176-4.068-2.845 0-4.516 2.135-4.516 4.34 0 .859.331 1.781.745 2.281a.3.3 0 0 1 .069.288l-.278 1.133c-.044.183-.145.223-.335.134-1.249-.581-2.03-2.407-2.03-3.874 0-3.154 2.292-6.052 6.608-6.052 3.469 0 6.165 2.473 6.165 5.776 0 3.447-2.173 6.22-5.19 6.22-1.013 0-1.965-.525-2.291-1.148l-.623 2.378c-.226.869-.835 1.958-1.244 2.621.937.29 1.931.446 2.962.446 5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>';
+
+function absoluteUrl(pathOrUrl, fallbackPath) {
+  const raw = pathOrUrl || fallbackPath || '/img/pins/pin_03_mdc_top5_celulares.jpg';
+  if (raw.startsWith('http://') || raw.startsWith('https://')) return raw;
+  return `${SITE_URL}/${raw.replace(/^\/+/, '')}`;
+}
+
+function buildPinterestUrl(opts) {
+  const targetUrl = absoluteUrl(opts.url, '/');
+  const mediaUrl = absoluteUrl(opts.media, '/img/pins/pin_03_mdc_top5_celulares.jpg');
+  const desc = opts.description || 'Minha Decisão Certa — Compre certo, sem arrependimentos.';
+  return `https://www.pinterest.com/pin/create/button/?url=${encodeURIComponent(targetUrl)}&media=${encodeURIComponent(mediaUrl)}&description=${encodeURIComponent(desc)}`;
+}
+
+function renderPinterestButton(opts) {
+  const href = buildPinterestUrl(opts);
+  const cls = opts.small ? 'tpl-btn tpl-btn-pinterest tpl-btn-sm' : 'tpl-btn tpl-btn-pinterest';
+  const label = opts.label || 'Salvar no Pinterest';
+  return `<a class="${cls}" href="${escapeHtml(href)}" target="_blank" rel="nofollow noopener noreferrer" aria-label="${escapeHtml(label)}">${PINTEREST_SVG} ${escapeHtml(label)}</a>`;
+}
+
 function renderPage(opts) {
   const canonical = opts.canonicalPath.startsWith('http')
     ? opts.canonicalPath
     : `${SITE_URL}${opts.canonicalPath}`;
   const ogImage = opts.ogImage
     ? (opts.ogImage.startsWith('http') ? opts.ogImage : `${SITE_URL}/${opts.ogImage.replace(/^\/+/, '')}`)
-    : `${SITE_URL}/img/capas/capa-galaxy-a57-vs-a56-vs-a37.jpg`;
+    : `${SITE_URL}/img/pins/pin_03_mdc_top5_celulares.jpg`;
 
   const schemas = (opts.jsonLd || []).map(obj =>
     `<script type="application/ld+json">\n${JSON.stringify(obj, null, 2)}\n</script>`
@@ -117,11 +139,13 @@ function renderPage(opts) {
   <meta property="og:title" content="${escapeHtml(opts.title)}">
   <meta property="og:description" content="${escapeHtml(opts.description)}">
   <meta property="og:image" content="${escapeHtml(ogImage)}">
+  <meta name="pinterest:image" content="${escapeHtml(ogImage)}">
+  <meta name="pinterest:description" content="${escapeHtml(opts.description)}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${escapeHtml(opts.title)}">
   <meta name="twitter:description" content="${escapeHtml(opts.description)}">
   <meta name="twitter:image" content="${escapeHtml(ogImage)}">
-  <link rel="stylesheet" href="/css/fichas.css?v=1">
+  <link rel="stylesheet" href="/css/fichas.css?v=2">
   ${schemas}
 </head>
 <body class="mdc-tpl">
@@ -137,9 +161,12 @@ ${renderFooter()}${extraScript}
 
 module.exports = {
   SITE_URL,
+  PINTEREST_SVG,
   escapeHtml,
   formatBRL,
   fmtScore,
+  buildPinterestUrl,
+  renderPinterestButton,
   renderHeader,
   renderFooter,
   renderPage
