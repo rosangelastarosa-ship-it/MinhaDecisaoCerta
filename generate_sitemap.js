@@ -59,10 +59,16 @@ function getPageConfig(fileName) {
     }
 
     // Categorias principais e hubs de alta conversão
+    if (fileName === 'ofertas.html') {
+        return { priority: '0.9', changefreq: 'daily' };
+    }
+
     const highTrafficHubs = [
         'eletronicos.html',
         'achadinhos.html',
         'celulares.html',
+        'comparador.html',
+        'fichas-celulares.html',
         'notebooks.html',
         'tvs.html',
         'airfryers.html',
@@ -132,24 +138,28 @@ function generateSitemap() {
     xml += '        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9\n';
     xml += '        http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">\n';
 
-    const today = new Date().toISOString().split('T')[0];
+    const seenUrls = new Set();
+    let totalUrls = 0;
 
-    htmlFiles.forEach(file => {
-        const stats = fs.statSync(path.join(ROOT_DIR, file));
-        const fileDate = stats.mtime.toISOString().split('T')[0];
-        // Se o arquivo foi modificado hoje ou é recente, usa a data do arquivo
-        const lastmod = fileDate;
-
-        const config = getPageConfig(file);
-        const slug = file.replace(/\.html$/i, '');
-        const loc = file === 'index.html' ? BASE_URL : `${BASE_URL}${slug}`;
-
+    function pushUrl(loc, lastmod, changefreq, priority) {
+        if (seenUrls.has(loc)) return;
+        seenUrls.add(loc);
+        totalUrls++;
         xml += '  <url>\n';
         xml += `    <loc>${loc}</loc>\n`;
         xml += `    <lastmod>${lastmod}</lastmod>\n`;
-        xml += `    <changefreq>${config.changefreq}</changefreq>\n`;
-        xml += `    <priority>${config.priority}</priority>\n`;
+        xml += `    <changefreq>${changefreq}</changefreq>\n`;
+        xml += `    <priority>${priority}</priority>\n`;
         xml += '  </url>\n';
+    }
+
+    htmlFiles.forEach(file => {
+        const stats = fs.statSync(path.join(ROOT_DIR, file));
+        const lastmod = stats.mtime.toISOString().split('T')[0];
+        const config = getPageConfig(file);
+        const slug = file.replace(/\.html$/i, '');
+        const loc = file === 'index.html' ? BASE_URL : `${BASE_URL}${slug}`;
+        pushUrl(loc, lastmod, config.changefreq, config.priority);
     });
 
     // Adicionar páginas especiais de subdiretório (apenas se existirem no disco)
@@ -158,19 +168,31 @@ function generateSitemap() {
         if (!fs.existsSync(fullSpPath)) return;
         const stats = fs.statSync(fullSpPath);
         const lastmod = stats.mtime.toISOString().split('T')[0];
-        xml += '  <url>\n';
-        xml += `    <loc>${sp.url}</loc>\n`;
-        xml += `    <lastmod>${lastmod}</lastmod>\n`;
-        xml += `    <changefreq>${sp.changefreq}</changefreq>\n`;
-        xml += `    <priority>${sp.priority}</priority>\n`;
-        xml += '  </url>\n';
+        pushUrl(sp.url, lastmod, sp.changefreq, sp.priority);
     });
+
+    // Adicionar rotas geradas automaticamente por templates (fichas técnicas e duelos)
+    const generatedManifestPath = path.join(ROOT_DIR, 'data', 'generated-routes.json');
+    if (fs.existsSync(generatedManifestPath)) {
+        try {
+            const manifest = JSON.parse(fs.readFileSync(generatedManifestPath, 'utf8'));
+            (manifest.routes || []).forEach(route => {
+                const fullPath = path.join(ROOT_DIR, route.relPath);
+                if (!fs.existsSync(fullPath)) return;
+                const stats = fs.statSync(fullPath);
+                const lastmod = stats.mtime.toISOString().split('T')[0];
+                pushUrl(route.url, lastmod, route.changefreq || 'weekly', route.priority || '0.80');
+            });
+        } catch (err) {
+            console.warn('Aviso ao ler data/generated-routes.json:', err.message);
+        }
+    }
 
     xml += '</urlset>\n';
 
     const sitemapPath = path.join(ROOT_DIR, 'sitemap.xml');
     fs.writeFileSync(sitemapPath, xml, 'utf8');
-    console.log(`✅ sitemap.xml gerado com sucesso com ${htmlFiles.length} páginas indexáveis!`);
+    console.log(`✅ sitemap.xml gerado com sucesso com ${totalUrls} páginas indexáveis!`);
 }
 
 generateSitemap();

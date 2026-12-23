@@ -37,8 +37,8 @@ if (fs.existsSync(envPath)) {
   });
 }
 
-const SHOPEE_APP_ID = process.env.SHOPEE_APP_ID || "18312910009";
-const SHOPEE_SECRET = process.env.SHOPEE_SECRET || "OFXWN5FVLGYYUHJZDKXBCZUJEXMROUGC";
+const SHOPEE_APP_ID = (process.env.SHOPEE_APP_ID || "").trim();
+const SHOPEE_SECRET = (process.env.SHOPEE_SECRET || "").trim();
 const GRAPHQL_ENDPOINT = "https://open-api.affiliate.shopee.com.br/graphql";
 
 function acquireLock() {
@@ -89,6 +89,10 @@ function generateShopeeAuthHeader(payload) {
 
 async function buscarProdutosShopee(termo) {
   if (!termo) return [];
+  if (!SHOPEE_APP_ID || !SHOPEE_SECRET) {
+    console.warn('[Shopee API] SHOPEE_APP_ID / SHOPEE_SECRET não configurados no ambiente; pulando consulta ao vivo.');
+    return [];
+  }
   const query = `
   query {
     productOfferV2(keyword: "${termo}", page: 1, limit: 3, sortType: 1) {

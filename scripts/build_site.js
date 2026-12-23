@@ -1,0 +1,162 @@
+/**
+ * Motor de Build Estático do Minha Decisão Certa (npm run build).
+ *
+ * A partir da fonte única de verdade data/celulares.json:
+ *  1. Valida o catálogo e gera data/celulares.js
+ *  2. Gera 40 páginas estáticas de Ficha Técnica (/celular/<id>)
+ *  3. Gera 30 páginas estáticas indexáveis de Duelos (/comparar/<id-a>-vs-<id-b>)
+ *  4. Gera o hub /fichas-celulares (fichas-celulares.html)
+ *  5. Salva data/generated-routes.json e atualiza sitemap.xml automaticamente
+ *
+ * Mantém 100% das 158 páginas e URLs existentes intactas.
+ */
+'use strict';
+
+const fs = require('fs');
+const path = require('path');
+const { execFileSync } = require('child_process');
+
+const ROOT = path.resolve(__dirname, '..');
+
+// 1. Validar JSON e atualizar data/celulares.js
+execFileSync(process.execPath, [path.join(__dirname, 'build_celulares_bundle.js')], { stdio: 'inherit' });
+
+// 1b. Garantir base inicial de histórico de preços (sem inventar histórico passado)
+const historyJsonPath = path.join(ROOT, 'data', 'price-history.json');
+if (!fs.existsSync(historyJsonPath)) {
+  execFileSync(process.execPath, [path.join(__dirname, 'monitor_prices.js'), '--seed'], { stdio: 'inherit' });
+}
+const priceHistoryDb = JSON.parse(fs.readFileSync(historyJsonPath, 'utf8'));
+
+const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'celulares.json'), 'utf8'));
+const app = require(path.join(ROOT, 'app.js'));
+const { renderPhonePage } = require(path.join(ROOT, 'templates', 'ficha-celular.js'));
+const { renderDuelPage } = require(path.join(ROOT, 'templates', 'duelo-celular.js'));
+const { renderHubFichasPage } = require(path.join(ROOT, 'templates', 'hub-fichas.js'));
+const { renderRadarOfertasPage } = require(path.join(ROOT, 'templates', 'radar-ofertas.js'));
+
+const allPhones = app.productsOf('celulares');
+const byId = new Map(allPhones.map(p => [p.id, p]));
+
+// 2. Duelos de alta intenção de busca no Brasil (popularDuels + cruzamentos estratégicos por faixa)
+const EXTRA_DUEL_PAIRS = [
+  ['galaxy-a57-5g', 'galaxy-a56-5g'],
+  ['galaxy-a57-5g', 'galaxy-a37-5g'],
+  ['galaxy-a57-5g', 'edge-60-pro'],
+  ['galaxy-a57-5g', 'galaxy-s24-fe'],
+  ['galaxy-a57-5g', 'redmi-note-14-pro-5g'],
+  ['galaxy-a37-5g', 'galaxy-a36-5g'],
+  ['galaxy-a37-5g', 'moto-g86-5g'],
+  ['galaxy-a37-5g', 'edge-60-fusion'],
+  ['galaxy-a37-5g', 'edge-50-neo'],
+  ['galaxy-a26-5g', 'moto-g56-5g'],
+  ['galaxy-a26-5g', 'galaxy-m35-5g'],
+  ['galaxy-a17-5g', 'galaxy-a16-5g'],
+  ['galaxy-a06-5g', 'moto-g35-5g'],
+  ['galaxy-a06-5g', 'redmi-14c'],
+  ['redmi-note-15', 'redmi-note-14-pro-5g'],
+  ['redmi-note-15', 'poco-x7-pro'],
+  ['redmi-note-14', 'poco-c85'],
+  ['poco-x8-pro', 'poco-x7-pro'],
+  ['poco-x8-pro', 'poco-f8-pro'],
+  ['poco-x8-pro', 'poco-x8-pro-max'],
+  ['edge-70-fusion', 'edge-60-fusion'],
+  ['edge-70-fusion', 'galaxy-a57-5g'],
+  ['galaxy-s26-fe', 'galaxy-s25'],
+  ['galaxy-s26', 'galaxy-s25'],
+  ['galaxy-s26-ultra', 'galaxy-s25-ultra'],
+  ['galaxy-s26-ultra', 'iphone-17-pro'],
+  ['iphone-16', 'iphone-17'],
+  ['iphone-15', 'iphone-16e'],
+  ['iphone-17', 'iphone-17-pro'],
+  ['moto-g75-5g', 'galaxy-a26-5g']
+];
+
+const duelsIndex = [];
+const seenPairKeys = new Set();
+
+function addDuel(idA, idB) {
+  const a = byId.get(idA);
+  const b = byId.get(idB);
+  if (!a || !b || a.id === b.id) return;
+  const pairKey = [a.id, b.id].sort().join('::');
+  if (seenPairKeys.has(pairKey)) return;
+  seenPairKeys.add(pairKey);
+  duelsIndex.push({
+    slug: `${a.id}-vs-${b.id}`,
+    a,
+    b
+  });
+}
+
+(catalog.popularDuels || []).forEach(d => {
+  if (d.ids && d.ids.length >= 2) addDuel(d.ids[0], d.ids[1]);
+});
+EXTRA_DUEL_PAIRS.forEach(([a, b]) => addDuel(a, b));
+
+// Limita a 30 duelos principais bem curados (mantendo todos os popularDuels)
+const finalDuels = duelsIndex.slice(0, 30);
+const duelSlugSet = new Set(finalDuels.map(d => d.slug));
+
+const ctx = {
+  app,
+  allPhones,
+  duelsIndex: finalDuels,
+  duelSlugSet,
+  priceHistoryDb
+};
+
+function writeHtml(relPath, html) {
+  const fullPath = path.join(ROOT, relPath);
+  fs.mkdirSync(path.dirname(fullPath), { recursive: true });
+  fs.writeFileSync(fullPath, html, 'utf8');
+}
+
+const generatedRoutes = [];
+
+// 3. Gerar 40 páginas de Ficha Técnica (/celular/<id>)
+allPhones.forEach(phone => {
+  const relPath = path.join('celular', phone.id, 'index.html');
+  const html = renderPhonePage(phone, ctx);
+  writeHtml(relPath, html);
+  generatedRoutes.push({
+    url: `https://www.minhadecisaocerta.com.br/celular/${phone.id}`,
+    relPath: relPath.replace(/\\/g, '/'),
+    priority: '0.85',
+    changefreq: 'weekly'
+  });
+});
+
+// 4. Gerar 30 páginas estáticas de Duelos (/comparar/<id-a>-vs-<id-b>)
+finalDuels.forEach(duel => {
+  const relPath = path.join('comparar', duel.slug, 'index.html');
+  const html = renderDuelPage(duel, ctx);
+  writeHtml(relPath, html);
+  generatedRoutes.push({
+    url: `https://www.minhadecisaocerta.com.br/comparar/${duel.slug}`,
+    relPath: relPath.replace(/\\/g, '/'),
+    priority: '0.80',
+    changefreq: 'weekly'
+  });
+});
+
+// 5. Gerar hub /fichas-celulares e Radar de Ofertas /ofertas
+writeHtml('fichas-celulares.html', renderHubFichasPage(ctx));
+writeHtml('ofertas.html', renderRadarOfertasPage(ctx));
+
+// 6. Salvar manifesto de rotas geradas (usado pelo generate_sitemap.js)
+fs.writeFileSync(
+  path.join(ROOT, 'data', 'generated-routes.json'),
+  JSON.stringify({
+    generatedAt: new Date().toISOString(),
+    phonesCount: allPhones.length,
+    duelsCount: finalDuels.length,
+    routes: generatedRoutes
+  }, null, 2) + '\n',
+  'utf8'
+);
+
+// 7. Regenerar sitemap.xml automaticamente
+execFileSync(process.execPath, [path.join(ROOT, 'generate_sitemap.js')], { stdio: 'inherit' });
+
+console.log(`\n🚀 Build concluído: ${allPhones.length} fichas técnicas + ${finalDuels.length} duelos indexáveis + /fichas-celulares + /ofertas.`);

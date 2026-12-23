@@ -1,0 +1,52 @@
+name: Minha Decisao Certa - Daily Price Monitor
+
+on:
+  schedule:
+    # Executa todos os dias às 11:00 UTC (08:00 America/Sao_Paulo)
+    - cron: '0 11 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  monitor-and-rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Run Daily Price Monitor (Shopee + Mercado Livre)
+        env:
+          SHOPEE_APP_ID: ${{ secrets.SHOPEE_APP_ID }}
+          SHOPEE_SECRET: ${{ secrets.SHOPEE_SECRET }}
+          ML_ACCESS_TOKEN: ${{ secrets.ML_ACCESS_TOKEN }}
+        run: |
+          npm run monitor:prices
+
+      - name: Rebuild Spec Sheets, Duels, Radar & Sitemap
+        run: |
+          npm run build:site
+          npm test
+
+      - name: Commit and Push Updated Price History
+        run: |
+          git config --global user.name "MDC Price Monitor"
+          git config --global user.email "rosangelastarosa@gmail.com"
+
+          if [[ -n $(git status -s data/price-history.json data/price-history.js data/ofertas-radar.json ofertas.html celular/ comparar/ sitemap.xml) ]]; then
+            echo "Novos preços registrados! Comitando histórico e atualizando deploy da Vercel..."
+            git add data/price-history.json data/price-history.js data/ofertas-radar.json data/generated-routes.json ofertas.html celular/ comparar/ fichas-celulares.html sitemap.xml
+            git commit -m "chore(prices): atualizacao diaria do historico e radar de ofertas"
+            git push origin main
+          else
+            echo "Nenhuma alteracao de preco hoje."
+          fi
