@@ -923,24 +923,42 @@ var wishlist = {};
 
 function el(id) { return document.getElementById(id); }
 
+function getPriceHistoryRecord(productId) {
+  if (typeof window !== 'undefined' && window.MDC_PRICE_HISTORY && window.MDC_PRICE_HISTORY.products) {
+    return window.MDC_PRICE_HISTORY.products[productId] || null;
+  }
+  return null;
+}
+
 function effectivePrice(p) {
   var live = state.live[p.id];
   if (live && live.price && live.price > 0) {
     return { price: live.price, source: 'Preço ao vivo via Shopee' };
+  }
+  var hist = getPriceHistoryRecord(p.id);
+  if (hist && hist.currentPrice && hist.currentPrice > 0) {
+    return { price: hist.currentPrice, source: (hist.currentStore || p.store || 'Guia') + ' • ' + (hist.lastChecked || p.priceDate || 'Dez/2026') };
   }
   return { price: (p && p.price && p.price > 0) ? p.price : 0, source: (p.store || 'Guia') + ' • ' + (p.priceDate || 'Dez/2026') };
 }
 
 function priceHtml(p) {
   var live = state.live[p.id];
+  var hist = getPriceHistoryRecord(p.id);
+  var histBadge = '';
+  if (hist && hist.isLowest30d) {
+    histBadge = '<span class="live-badge">🔥 Menor 30d</span>';
+  } else if (hist && hist.dropPctFromMax >= 5) {
+    histBadge = '<span class="live-badge">📉 -' + hist.dropPctFromMax + '%</span>';
+  }
   if (live && live.price && live.price > 0) {
     return '<p class="product-price">' + formatBRL(live.price) +
-      '<span class="live-badge">AO VIVO</span>' +
+      '<span class="live-badge">AO VIVO</span>' + histBadge +
       '<small>Preço ao vivo via Shopee — confira na loja</small></p>';
   }
-  var fallbackPrice = (p && p.price && p.price > 0) ? p.price : 0;
-  return '<p class="product-price">' + formatBRL(fallbackPrice) +
-    '<small>' + escapeHtml(p.store || 'Guia') + ' • ' + escapeHtml(p.priceDate || 'Dez/2026') + '</small></p>';
+  var eff = effectivePrice(p);
+  return '<p class="product-price">' + formatBRL(eff.price) + histBadge +
+    '<small>' + escapeHtml(eff.source) + '</small></p>';
 }
 
 /* Preview SVG elegante para modelos sem foto individual em img/ */
@@ -1485,6 +1503,15 @@ function openSpecModal(productId) {
     '</div>';
   });
   html += '</div>';
+
+  var histRec = getPriceHistoryRecord(p.id);
+  if (histRec) {
+    html += '<div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:10px 12px;margin-bottom:14px;font-size:.86rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;">' +
+      '<span>📈 <strong>Histórico 30d:</strong> Mín ' + formatBRL(histRec.min30d) + ' · Média ' + formatBRL(histRec.avg30d) + ' · Máx ' + formatBRL(histRec.max30d) +
+      (histRec.isLowest30d ? ' · <strong style="color:#15803d;">🔥 Menor preço 30d!</strong>' : '') + '</span>' +
+      '<a href="/celular/' + escapeHtml(p.id) + '#historico-preco" style="font-weight:700;color:#1e40af;">Ver gráfico →</a>' +
+    '</div>';
+  }
 
   if ((p.pros && p.pros.length) || (p.cons && p.cons.length)) {
     html += '<div class="modal-pros-cons">' +

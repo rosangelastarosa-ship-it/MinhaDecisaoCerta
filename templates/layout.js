@@ -30,11 +30,11 @@ function renderHeader(activeNav) {
     { href: '/', label: 'Início', key: 'home' },
     { href: '/comparador', label: '⚖️ Comparador', key: 'comparador', cls: 'accent' },
     { href: '/fichas-celulares', label: '📋 Fichas Técnicas', key: 'fichas' },
+    { href: '/ofertas', label: '🔥 Ofertas', key: 'ofertas' },
     { href: '/celulares', label: 'Smartphones', key: 'celulares' },
     { href: '/notebooks', label: 'Notebooks', key: 'notebooks' },
     { href: '/tvs', label: 'Smart TVs', key: 'tvs' },
     { href: '/airfryers', label: 'Air Fryers', key: 'airfryers' },
-    { href: '/ferramentas', label: '🧮 Calculadoras', key: 'ferramentas' },
     { href: '/blog', label: 'Blog', key: 'blog' }
   ];
 
@@ -69,10 +69,10 @@ function renderFooter() {
       <div class="tpl-footer-links">
         <a href="/comparador">Comparador</a>
         <a href="/fichas-celulares">Fichas Técnicas</a>
+        <a href="/ofertas">Radar de Ofertas</a>
         <a href="/celulares">Guia de Celulares</a>
         <a href="/como-testamos">Metodologia</a>
         <a href="/divulgacao-afiliados">Afiliados</a>
-        <a href="/sobre">Sobre</a>
       </div>
     </div>
   </footer>`;

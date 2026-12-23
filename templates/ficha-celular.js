@@ -7,6 +7,7 @@
 'use strict';
 
 const { SITE_URL, escapeHtml, formatBRL, fmtScore, renderPage } = require('./layout');
+const { renderPriceHistorySection } = require('./price-chart');
 
 function shortName(name) {
   return String(name || '').replace(/ \(.*?\)$/, '').trim();
@@ -36,8 +37,10 @@ function buildFaqItems(phone, scores) {
 }
 
 function renderPhonePage(phone, ctx) {
-  const { app, allPhones, duelsIndex, duelSlugSet } = ctx;
-  const scores = app.computePhoneScores(phone);
+  const { app, allPhones, duelsIndex, duelSlugSet, priceHistoryDb } = ctx;
+  const historyRecord = (priceHistoryDb && priceHistoryDb.products && priceHistoryDb.products[phone.id]) || null;
+  const effectivePrice = (historyRecord && historyRecord.currentPrice > 0) ? historyRecord.currentPrice : phone.price;
+  const scores = app.computePhoneScores(phone, effectivePrice);
   const name = shortName(phone.name);
   const canonicalPath = `/celular/${phone.id}`;
   const faqs = buildFaqItems(phone, scores);
@@ -177,6 +180,8 @@ function renderPhonePage(phone, ctx) {
       <div class="tpl-bars-grid">${barsHtml}
       </div>
     </section>
+
+    ${renderPriceHistorySection(phone, historyRecord)}
 
     <section class="tpl-section">
       <h2>✅ Prós e Contras do ${escapeHtml(name)}</h2>

@@ -21,11 +21,19 @@ const ROOT = path.resolve(__dirname, '..');
 // 1. Validar JSON e atualizar data/celulares.js
 execFileSync(process.execPath, [path.join(__dirname, 'build_celulares_bundle.js')], { stdio: 'inherit' });
 
+// 1b. Garantir base inicial de histórico de preços (sem inventar histórico passado)
+const historyJsonPath = path.join(ROOT, 'data', 'price-history.json');
+if (!fs.existsSync(historyJsonPath)) {
+  execFileSync(process.execPath, [path.join(__dirname, 'monitor_prices.js'), '--seed'], { stdio: 'inherit' });
+}
+const priceHistoryDb = JSON.parse(fs.readFileSync(historyJsonPath, 'utf8'));
+
 const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'celulares.json'), 'utf8'));
 const app = require(path.join(ROOT, 'app.js'));
 const { renderPhonePage } = require(path.join(ROOT, 'templates', 'ficha-celular.js'));
 const { renderDuelPage } = require(path.join(ROOT, 'templates', 'duelo-celular.js'));
 const { renderHubFichasPage } = require(path.join(ROOT, 'templates', 'hub-fichas.js'));
+const { renderRadarOfertasPage } = require(path.join(ROOT, 'templates', 'radar-ofertas.js'));
 
 const allPhones = app.productsOf('celulares');
 const byId = new Map(allPhones.map(p => [p.id, p]));
@@ -94,7 +102,8 @@ const ctx = {
   app,
   allPhones,
   duelsIndex: finalDuels,
-  duelSlugSet
+  duelSlugSet,
+  priceHistoryDb
 };
 
 function writeHtml(relPath, html) {
@@ -131,8 +140,9 @@ finalDuels.forEach(duel => {
   });
 });
 
-// 5. Gerar hub /fichas-celulares (fichas-celulares.html)
+// 5. Gerar hub /fichas-celulares e Radar de Ofertas /ofertas
 writeHtml('fichas-celulares.html', renderHubFichasPage(ctx));
+writeHtml('ofertas.html', renderRadarOfertasPage(ctx));
 
 // 6. Salvar manifesto de rotas geradas (usado pelo generate_sitemap.js)
 fs.writeFileSync(
@@ -149,4 +159,4 @@ fs.writeFileSync(
 // 7. Regenerar sitemap.xml automaticamente
 execFileSync(process.execPath, [path.join(ROOT, 'generate_sitemap.js')], { stdio: 'inherit' });
 
-console.log(`\n🚀 Build concluído: ${allPhones.length} fichas técnicas + ${finalDuels.length} duelos indexáveis + 1 hub (/fichas-celulares).`);
+console.log(`\n🚀 Build concluído: ${allPhones.length} fichas técnicas + ${finalDuels.length} duelos indexáveis + /fichas-celulares + /ofertas.`);

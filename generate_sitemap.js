@@ -59,6 +59,10 @@ function getPageConfig(fileName) {
     }
 
     // Categorias principais e hubs de alta conversão
+    if (fileName === 'ofertas.html') {
+        return { priority: '0.9', changefreq: 'daily' };
+    }
+
     const highTrafficHubs = [
         'eletronicos.html',
         'achadinhos.html',
