@@ -41,7 +41,7 @@ if (fs.existsSync(envPath)) {
 }
 
 const SHOPEE_APP_ID = (process.env.SHOPEE_APP_ID || '').trim();
-const SHOPEE_SECRET = (process.env.SHOPEE_SECRET || '').trim();
+const SHOPEE_SECRET = (process.env.SHOPEE_SECRET || process.env.SHOPEE_APP_SECRET || '').trim();
 const ML_ACCESS_TOKEN = (process.env.ML_ACCESS_TOKEN || '').trim();
 const SHOPEE_ENDPOINT = 'https://open-api.affiliate.shopee.com.br/graphql';
 const RETENTION_DAYS = 90;

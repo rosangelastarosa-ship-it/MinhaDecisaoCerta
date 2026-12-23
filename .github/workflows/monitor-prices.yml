@@ -27,7 +27,7 @@ jobs:
       - name: Run Daily Price Monitor (Shopee + Mercado Livre)
         env:
           SHOPEE_APP_ID: ${{ secrets.SHOPEE_APP_ID }}
-          SHOPEE_SECRET: ${{ secrets.SHOPEE_SECRET }}
+          SHOPEE_SECRET: ${{ secrets.SHOPEE_SECRET || secrets.SHOPEE_APP_SECRET }}
           ML_ACCESS_TOKEN: ${{ secrets.ML_ACCESS_TOKEN }}
         run: |
           npm run monitor:prices

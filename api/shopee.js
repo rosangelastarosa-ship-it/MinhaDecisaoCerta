@@ -21,7 +21,7 @@ module.exports = async function handler(req, res) {
   }
 
   const appId = (process.env.SHOPEE_APP_ID || '').replace(/[^\x20-\x7E]/g, '').trim();
-  const secret = (process.env.SHOPEE_SECRET || '').replace(/[^\x20-\x7E]/g, '').trim();
+  const secret = (process.env.SHOPEE_SECRET || process.env.SHOPEE_APP_SECRET || '').replace(/[^\x20-\x7E]/g, '').trim();
 
   // Sem as variáveis configuradas, avisa honestamente sem quebrar a página
   if (!appId || !secret || appId === 'SEU_APP_ID_AQUI' || secret === 'SEU_SECRET_KEY_AQUI') {

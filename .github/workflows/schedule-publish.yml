@@ -27,7 +27,7 @@ jobs:
       - name: Run MDC Publisher Engine
         env:
           SHOPEE_APP_ID: ${{ secrets.SHOPEE_APP_ID }}
-          SHOPEE_SECRET: ${{ secrets.SHOPEE_SECRET }}
+          SHOPEE_SECRET: ${{ secrets.SHOPEE_SECRET || secrets.SHOPEE_APP_SECRET }}
         run: |
           node scripts/publisher.js
 
