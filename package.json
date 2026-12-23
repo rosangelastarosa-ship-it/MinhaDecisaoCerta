@@ -7,11 +7,8 @@
     "bundle:celulares": "node scripts/build_celulares_bundle.js",
     "monitor:prices": "node scripts/monitor_prices.js",
     "monitor:seed": "node scripts/monitor_prices.js --seed",
-    "build": "node scripts/build_site.js",
+    "build:site": "node scripts/build_site.js",
     "sitemap": "node generate_sitemap.js",
     "test": "node scripts/test-comparador.js && node scripts/test-templates.js && node scripts/test-price-monitor.js"
-  },
-  "engines": {
-    "node": ">=18"
   }
 }

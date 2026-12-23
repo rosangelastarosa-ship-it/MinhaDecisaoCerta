@@ -34,7 +34,7 @@ jobs:
 
       - name: Rebuild Spec Sheets, Duels, Radar & Sitemap
         run: |
-          npm run build
+          npm run build:site
           npm test
 
       - name: Commit and Push Updated Price History
