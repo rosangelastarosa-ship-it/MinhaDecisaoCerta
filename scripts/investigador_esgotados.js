@@ -15,8 +15,8 @@ const https = require('https');
 const crypto = require('crypto');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
-const SHOPEE_APP_ID = process.env.SHOPEE_APP_ID || "18312910009";
-const SHOPEE_SECRET = process.env.SHOPEE_SECRET || "OFXWN5FVLGYYUHJZDKXBCZUJEXMROUGC";
+const SHOPEE_APP_ID = (process.env.SHOPEE_APP_ID || "").trim();
+const SHOPEE_SECRET = (process.env.SHOPEE_SECRET || "").trim();
 
 // Cores para o terminal
 const CORES = {

@@ -24,9 +24,9 @@ if (fs.existsSync(envPath)) {
     });
 }
 
-// Credenciais da Shopee Open API (Portal Afiliados)
-const SHOPEE_APP_ID = process.env.SHOPEE_APP_ID || "18312910009";
-const SHOPEE_SECRET = process.env.SHOPEE_SECRET || "OFXWN5FVLGYYUHJZDKXBCZUJEXMROUGC";
+// Credenciais da Shopee Open API (Portal Afiliados) — configure em .env.local ou variáveis de ambiente
+const SHOPEE_APP_ID = (process.env.SHOPEE_APP_ID || "").trim();
+const SHOPEE_SECRET = (process.env.SHOPEE_SECRET || "").trim();
 const GRAPHQL_ENDPOINT = "https://open-api.affiliate.shopee.com.br/graphql";
 
 function generateShopeeAuthHeader(payload) {
@@ -56,12 +56,12 @@ async function queryShopee(query) {
 async function sincronizarProdutosShopee() {
     console.log("=== Sincronizador Automático Shopee Afiliados ===");
 
-    if (SHOPEE_APP_ID === "SEU_APP_ID_AQUI" || SHOPEE_SECRET === "SEU_SECRET_KEY_AQUI") {
-        console.log("\n⚠️ ATENÇÃO: As chaves da Shopee ainda não foram inseridas.");
+    if (!SHOPEE_APP_ID || !SHOPEE_SECRET || SHOPEE_APP_ID === "SEU_APP_ID_AQUI" || SHOPEE_SECRET === "SEU_SECRET_KEY_AQUI") {
+        console.log("\n⚠️ ATENÇÃO: As variáveis SHOPEE_APP_ID e SHOPEE_SECRET não estão configuradas.");
         console.log("👉 Para a API buscar as ofertas e gerar os seus links automaticamente:");
         console.log("1. Pegue o seu App ID e Secret no portal: https://affiliate.shopee.com.br/open_api");
-        console.log("2. Cole-os no .env.local ou passe aqui no chat.");
-        console.log("3. O script puxará as fotos oficiais, menores preços e gerará seus links na hora!\n");
+        console.log("2. Configure SHOPEE_APP_ID e SHOPEE_SECRET no arquivo .env.local (não versionado) ou nos Secrets.");
+        console.log("3. Execute o script novamente.\n");
         return;
     }
 

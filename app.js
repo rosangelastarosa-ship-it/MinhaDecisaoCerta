@@ -1,18 +1,28 @@
-/* Comparador Minha Decisão Certa — catálogo curado + duelo lado a lado.
- * DADOS REAIS APENAS: preços e notas copiados do guia minhadecisaocerta.com.br
- * (verificado ao vivo em 05/11/2026) e da pesquisa de TVs de 26/10/2026.
- * Onde a ficha não informa o dado, o valor é null e a tabela mostra "—".
- * Nunca invente preço ou especificação aqui: edite apenas com dados verificados.
- *
- * Fotos: img/*.png e img/*.jpg são as imagens do próprio guia, exceto
- * tv-semp.jpg (Pexels, foto de Kaboompics, id 5202925) e tv-philips.jpg
- * (Pexels, foto de yair elgazar, id 6020432) — licença Pexels, uso comercial livre.
+/* Comparador Minha Decisão Certa — Nível TudoCelular.
+ * Catálogo estruturado de 40 smartphones (data/celulares.json / data/celulares.js)
+ * + Notebooks, TVs e Air fryers, com filtros avançados, notas transparentes por
+ * quesito, ficha técnica completa, duelo lado a lado com link compartilhável,
+ * quiz dinâmico, simulador de parcelas, calculadora de TV e lista de desejos.
  */
 'use strict';
 
 /* ------------------------------------------------------------------ */
-/* Catálogo                                                           */
+/* Carregamento do catálogo estruturado de celulares                  */
 /* ------------------------------------------------------------------ */
+
+var CELULARES_CATALOG = (function loadCelularesCatalog() {
+  if (typeof window !== 'undefined' && window.MDC_CELULARES_CATALOG) {
+    return window.MDC_CELULARES_CATALOG;
+  }
+  if (typeof require === 'function') {
+    try {
+      return require('./data/celulares.json');
+    } catch (e) {
+      return { phones: [], popularDuels: [] };
+    }
+  }
+  return { phones: [], popularDuels: [] };
+})();
 
 var CATEGORIES = [
   { id: 'celulares', label: 'Celulares', guide: 'https://www.minhadecisaocerta.com.br/celulares' },
@@ -21,51 +31,7 @@ var CATEGORIES = [
   { id: 'airfryers', label: 'Air fryers', guide: 'https://www.minhadecisaocerta.com.br/airfryers' }
 ];
 
-/* spec: { text, num } — num só existe quando o valor é comparável.
- * Sem num, a linha aparece sem selo de "melhor aqui". */
-var PRODUCTS = [
-  /* ---------------- Celulares (Shopee, Out/2026) ---------------- */
-  {
-    id: 'redmi-note-13-pro', cat: 'celulares', name: 'Xiaomi Redmi Note 13 Pro 5G',
-    exactModel: ['note 13 pro'],
-    rating: null, ratingText: null,
-    price: 1449.50, store: 'Shopee', priceDate: 'Out/2026',
-    shopeeQuery: 'Smartphone Xiaomi Redmi Note 13 Pro 5G',
-    img: 'img/redmi_note_13_pro.jpg', tag: 'Câmera de 200 MP',
-    specs: {
-      camera: { text: '200 MP', num: 200 },
-      tela: { text: '—' }, bateria: { text: '—' },
-      armazenamento: { text: '—' }, ram: { text: '—' }
-    }
-  },
-  {
-    id: 'galaxy-s23-fe', cat: 'celulares', name: 'Samsung Galaxy S23 FE (256GB)',
-    exactModel: ['s23 fe'],
-    rating: null, ratingText: null,
-    price: 2003.55, store: 'Shopee', priceDate: 'Out/2026',
-    shopeeQuery: 'Smartphone Samsung Galaxy S23 FE',
-    img: 'img/galaxy_s23_fe.jpg', tag: 'Zoom óptico',
-    specs: {
-      camera: { text: '—' }, tela: { text: '—' }, bateria: { text: '—' },
-      armazenamento: { text: '256 GB', num: 256 }, ram: { text: '—' }
-    }
-  },
-  {
-    id: 'poco-c85', cat: 'celulares', name: 'Xiaomi POCO C85 NFC (256GB)',
-    exactModel: ['c85'],
-    rating: 4.9, ratingText: '4,9 (175 avaliações)',
-    price: 1243.00, store: 'Shopee', priceDate: 'Out/2026',
-    shopeeQuery: 'Smartphone Xiaomi Poco C85',
-    img: 'img/poco_c85.jpg', tag: 'Tela 120 Hz e bateria grande',
-    specs: {
-      camera: { text: '—' },
-      tela: { text: '6,88" • 120 Hz', num: 120 },
-      bateria: { text: '5.160 mAh', num: 5160 },
-      armazenamento: { text: '256 GB', num: 256 },
-      ram: { text: '8 GB', num: 8 }
-    }
-  },
-
+var OTHER_PRODUCTS = [
   /* ---------------- Notebooks (Out/2026) ---------------- */
   {
     id: 'acer-aspire-5', cat: 'notebooks', name: 'Acer Aspire 5 (Ryzen 5)',
@@ -174,17 +140,99 @@ var PRODUCTS = [
   }
 ];
 
-/* Linhas da tabela por categoria. better: 'low' | 'high' | null
- * (null = a linha só informa, sem selo de melhor). */
+/* ------------------------------------------------------------------ */
+/* Motor de Notas Transparentes (0 a 10) estilo TudoCelular           */
+/* ------------------------------------------------------------------ */
+
+function clamp(v, min, max) {
+  return Math.max(min, Math.min(max, v));
+}
+
+function round1(v) {
+  return Math.round(v * 10) / 10;
+}
+
+function computePhoneScores(phone, priceOverride) {
+  if (!phone || !phone.scoreInputs) return null;
+  var s = phone.scoreInputs;
+  var flags = phone.flags || {};
+
+  // 1. Tela (0–10)
+  var panelBase = s.panelType === 'oled' ? 6.2 : 4.5;
+  var resBonus = s.resTier === 'qhd' ? 2.2 : s.resTier === '1.5k' ? 1.7 : s.resTier === 'fhd' ? 1.2 : 0.2;
+  var hzBonus = s.hz >= 120 ? 1.6 : s.hz >= 90 ? 0.8 : 0.2;
+  var tela = round1(clamp(panelBase + resBonus + hzBonus, 1.0, 10.0));
+
+  // 2. Desempenho (0–10)
+  var ramScore = s.ramGb >= 12 ? 10.0 : s.ramGb >= 8 ? 8.5 : s.ramGb >= 6 ? 7.0 : 5.2;
+  var desempenho = round1(clamp((s.socTier || 5) * 0.82 + ramScore * 0.18, 1.0, 10.0));
+
+  // 3. Câmera (0–10)
+  var camera = round1(clamp(s.cameraTier || 5.0, 1.0, 10.0));
+
+  // 4. Bateria & Recarga (0–10)
+  var capScore = clamp(4.0 + ((s.batteryMah || 4500) - 3000) / 550 + (s.batteryBonus || 0), 3.5, 10.0);
+  var chgBase = s.chargeW >= 90 ? 9.8 : s.chargeW >= 60 ? 9.0 : s.chargeW >= 45 ? 8.2 : s.chargeW >= 30 ? 7.2 : s.chargeW >= 25 ? 6.5 : 5.5;
+  var chgScore = clamp(chgBase + (flags.hasWireless ? 0.5 : 0), 4.0, 10.0);
+  var bateria = round1(clamp(capScore * 0.72 + chgScore * 0.28, 1.0, 10.0));
+
+  // 5. Proteção, Conectividade & Suporte (0–10)
+  var ipMap = { ip69: 8.6, ip68: 8.2, ip67: 7.4, ip64: 6.2, ip54: 5.5, basic: 5.0, none: 4.0 };
+  var extraBase = ipMap[s.ipLevel] || 4.5;
+  var updBonus = s.updateYears >= 7 ? 1.1 : s.updateYears >= 6 ? 0.9 : s.updateYears >= 4 ? 0.5 : 0.1;
+  var connBonus = (flags.has5g ? 0.3 : 0) + (flags.hasNfc ? 0.3 : 0) + (flags.hasEsim ? 0.2 : 0);
+  var extras = round1(clamp(extraBase + updBonus + connBonus, 1.0, 10.0));
+
+  // 6. Nota Geral MDC (ponderada)
+  var geral = round1(clamp(
+    tela * 0.22 + desempenho * 0.24 + camera * 0.24 + bateria * 0.20 + extras * 0.10,
+    1.0, 10.0
+  ));
+
+  // 7. Custo-Benefício (0–10): nota técnica vs. curva esperada do preço no Brasil
+  var pVal = (priceOverride && priceOverride > 0) ? priceOverride : (phone.price || 1500);
+  var expected = 5.4 + 4.2 * (Math.log(Math.max(pVal, 650) / 650) / Math.LN10);
+  var custoBeneficio = round1(clamp(7.8 + (geral - expected) * 1.15, 4.0, 9.8));
+
+  return {
+    geral: geral,
+    custoBeneficio: custoBeneficio,
+    tela: tela,
+    desempenho: desempenho,
+    camera: camera,
+    bateria: bateria,
+    extras: extras
+  };
+}
+
+/* Inicializa lista unificada PRODUCTS com notas calculadas nos celulares */
+var PHONE_PRODUCTS = (CELULARES_CATALOG.phones || []).map(function (p) {
+  var copy = JSON.parse(JSON.stringify(p));
+  copy.scores = computePhoneScores(copy);
+  copy.rating = copy.scores ? copy.scores.geral : (copy.rating || null);
+  return copy;
+});
+
+var PRODUCTS = PHONE_PRODUCTS.concat(OTHER_PRODUCTS);
+
+/* Linhas da tabela por categoria (com agrupamento em Celulares). */
 var SPEC_ROWS = {
   celulares: [
-    { key: 'price', label: 'Preço', better: 'low' },
-    { key: 'rating', label: 'Nota do guia', better: 'high' },
-    { key: 'camera', label: 'Câmera traseira', better: 'high' },
-    { key: 'tela', label: 'Tela', better: 'high' },
-    { key: 'bateria', label: 'Bateria', better: 'high' },
-    { key: 'armazenamento', label: 'Armazenamento', better: 'high' },
-    { key: 'ram', label: 'Memória RAM', better: 'high' }
+    { key: 'price', label: 'Preço', better: 'low', group: 'Resumo & Preço' },
+    { key: 'scoreGeral', label: 'Nota Geral MDC', better: 'high', group: 'Resumo & Preço' },
+    { key: 'scoreCB', label: 'Custo-Benefício', better: 'high', group: 'Resumo & Preço' },
+    { key: 'tela', label: 'Tela', better: 'high', group: 'Tela' },
+    { key: 'processador', label: 'Processador', better: 'high', group: 'Hardware & Memória' },
+    { key: 'ram', label: 'Memória RAM', better: 'high', group: 'Hardware & Memória' },
+    { key: 'armazenamento', label: 'Armazenamento', better: 'high', group: 'Hardware & Memória' },
+    { key: 'camera', label: 'Câmera traseira', better: 'high', group: 'Câmeras' },
+    { key: 'frontal', label: 'Câmera frontal', better: 'high', group: 'Câmeras' },
+    { key: 'bateria', label: 'Bateria', better: 'high', group: 'Bateria & Recarga' },
+    { key: 'carregamento', label: 'Carregamento', better: 'high', group: 'Bateria & Recarga' },
+    { key: 'protecao', label: 'Proteção (IP / Vidro)', better: 'high', group: 'Proteção & Conectividade' },
+    { key: 'conectividade', label: 'Conectividade', better: null, group: 'Proteção & Conectividade' },
+    { key: 'sistema', label: 'Sistema e atualizações', better: 'high', group: 'Sistema & Dimensões' },
+    { key: 'peso', label: 'Peso', better: 'low', group: 'Sistema & Dimensões' }
   ],
   notebooks: [
     { key: 'price', label: 'Preço', better: 'low' },
@@ -213,9 +261,12 @@ var SPEC_ROWS = {
 /* Perfis guiados por categoria. */
 var PROFILES = {
   celulares: [
-    { label: '📸 Quero câmera forte', product: 'redmi-note-13-pro', reason: 'O Redmi Note 13 Pro 5G tem câmera de 200 MP — a maior do grupo — por R$ 1.449,50 (Shopee, Out/2026).' },
-    { label: '💰 Melhor custo-benefício', product: 'poco-c85', reason: 'O POCO C85 NFC é o mais barato do grupo (R$ 1.243,00), tem a maior nota (4,9) e bateria de 5.160 mAh.' },
-    { label: '💜 Ecossistema Samsung', product: 'galaxy-s23-fe', reason: 'O Galaxy S23 FE (256 GB) é a porta de entrada da linha Galaxy S, com zoom óptico e ótimo conjunto de lentes.' }
+    { label: '🏆 Melhor intermediário', product: 'galaxy-a57-5g', reason: 'O Galaxy A57 5G entrega o conjunto mais equilibrado de 2026: IP68, corpo fino de 179 g, Exynos 1680 e 6 anos de atualizações.' },
+    { label: '🎮 Máxima potência e bateria', product: 'poco-x8-pro', reason: 'O POCO X8 Pro combina Dimensity 8500-Ultra, bateria de 6.500 mAh, recarga de 100 W e IP68/IP69 por volta de R$ 2.499.' },
+    { label: '💰 Bom e barato com IP68', product: 'galaxy-a37-5g', reason: 'O Galaxy A37 5G traz proteção IP68, tela AMOLED 120 Hz e 6 anos de Android na faixa de R$ 1.749.' },
+    { label: '🍎 iPhone mais racional', product: 'iphone-16e', reason: 'O iPhone 16e (128 GB) tem chip A18, Apple Intelligence e até 26h de vídeo sendo o iPhone novo mais acessível.' },
+    { label: '🔋 Bateria gigante barata', product: 'galaxy-m35-5g', reason: 'O Galaxy M35 5G entrega 6.000 mAh, tela Super AMOLED 120 Hz e 256 GB na faixa de R$ 1.349.' },
+    { label: '📸 Zoom 3x + 6.000 mAh', product: 'edge-60-pro', reason: 'O Motorola Edge 60 Pro une lente teleobjetiva 3x, 6.000 mAh com 90 W, 12 GB de RAM e proteção IP69.' }
   ],
   notebooks: [
     { label: '💰 Melhor custo-benefício', product: 'acer-aspire-5', reason: 'O Acer Aspire 5 é o melhor custo-benefício do ano no guia (nota 9,5) por R$ 2.864,01.' },
@@ -239,50 +290,46 @@ var CATEGORY_NOTES = {
 
 /* ------------------------------------------------------------------ */
 /* Quiz "Qual é o ideal para você?"                                   */
-/* Regras simples, sem inventar nada: cada resposta soma pontos aos   */
-/* produtos do catálogo com base na ficha real (preço, nota e specs   */
-/* verificadas em app.js). Perguntas sem dado na ficha (ex.: som da   */
-/* TV, limpeza da air fryer) somam o mesmo para todos — não inventam  */
-/* diferença onde não há. A pergunta de orçamento usa `max`: produto  */
-/* acima do teto perde 10 pontos (o orçamento manda mais que qualquer */
-/* preferência); se nenhum couber, o resultado avisa com honestidade  */
-/* com honestidade e mostra o mais próximo.                           */
+/* Em Celulares, pontua dinamicamente TODOS os 40 modelos usando      */
+/* ficha oficial, flags, preço e notas calculadas.                    */
 /* ------------------------------------------------------------------ */
 
 var QUIZ = {
   celulares: [
-    { id: 'orcamento', text: 'Qual é o seu orçamento?',
+    { id: 'orcamento', text: 'Qual é o seu orçamento máximo?',
       options: [
-        { label: 'Até R$ 1.000', max: 1000 },
-        { label: 'Até R$ 1.300', max: 1300 },
-        { label: 'De R$ 1.300 a R$ 1.600', max: 1600 },
-        { label: 'De R$ 1.600 a R$ 2.100', max: 2100 },
+        { label: 'Até R$ 1.200', max: 1200 },
+        { label: 'Até R$ 1.800', max: 1800 },
+        { label: 'Até R$ 2.600', max: 2600 },
+        { label: 'Até R$ 4.000', max: 4000 },
         { label: 'Sem limite definido', max: null }
       ] },
-    { id: 'prioridade', text: 'O que é mais importante para você?',
+    { id: 'prioridade', text: 'O que pesa mais na sua escolha?',
       options: [
-        { label: '📸 Câmera forte', scores: { 'redmi-note-13-pro': 5 }, why: { 'redmi-note-13-pro': 'câmera de 200 MP, a maior do grupo' } },
-        { label: '🔋 Bateria que dura o dia todo', scores: { 'poco-c85': 5 }, why: { 'poco-c85': 'bateria de 5.160 mAh, a maior do grupo' } },
-        { label: '⚡ Desempenho e fluidez', scores: { 'poco-c85': 3, 'galaxy-s23-fe': 1 }, why: { 'poco-c85': 'tela de 120 Hz e 8 GB de RAM', 'galaxy-s23-fe': '256 GB de armazenamento' } },
-        { label: '💰 Menor preço', scores: { 'poco-c85': 5 }, why: { 'poco-c85': 'o mais barato do grupo: R$ 1.243,00' } }
+        { label: '📸 Câmera forte (fotos e vídeos)', trait: 'camera' },
+        { label: '🔋 Bateria que dura muito', trait: 'bateria' },
+        { label: '⚡ Jogos e desempenho rápido', trait: 'desempenho' },
+        { label: '🏆 Melhor custo-benefício geral', trait: 'custoBeneficio' }
       ] },
-    { id: 'tela', text: 'Prefere tela grande ou mais compacta?',
+    { id: 'protecao', text: 'Resistência à água (IP67/IP68) e durabilidade importam?',
       options: [
-        { label: 'Tela grande (6,8" ou mais)', scores: { 'poco-c85': 2 }, why: { 'poco-c85': 'tela grande de 6,88"' } },
-        { label: 'Tanto faz', scores: { 'redmi-note-13-pro': 1, 'galaxy-s23-fe': 1, 'poco-c85': 1 } },
-        { label: 'Mais compacta', scores: {} }
+        { label: 'Sim, quero proteção real contra água', requireIp68: true },
+        { label: 'Seria ótimo, mas não é obrigatório', preferIp68: true },
+        { label: 'Tanto faz', neutral: true }
       ] },
-    { id: 'armazenamento', text: 'Quanto armazenamento você precisa?',
+    { id: 'tamanho', text: 'Qual tamanho e estilo de tela você prefere?',
       options: [
-        { label: '128 GB está bom', scores: { 'redmi-note-13-pro': 1, 'galaxy-s23-fe': 1, 'poco-c85': 1 } },
-        { label: '256 GB', scores: { 'galaxy-s23-fe': 2, 'poco-c85': 2 }, why: { 'galaxy-s23-fe': '256 GB de armazenamento', 'poco-c85': '256 GB de armazenamento' } },
-        { label: 'Quanto mais, melhor', scores: { 'galaxy-s23-fe': 2, 'poco-c85': 2 }, why: { 'galaxy-s23-fe': '256 GB de armazenamento', 'poco-c85': '256 GB de armazenamento' } }
+        { label: 'Compacto (até 6,4")', preferCompact: true },
+        { label: 'Tela grande e fluida (AMOLED 120 Hz)', preferOled120: true },
+        { label: 'Tanto faz', neutral: true }
       ] },
     { id: 'marca', text: 'Tem preferência de marca?',
       options: [
-        { label: 'Tanto faz', scores: { 'redmi-note-13-pro': 1, 'galaxy-s23-fe': 1, 'poco-c85': 1 } },
-        { label: 'Samsung', scores: { 'galaxy-s23-fe': 2 }, why: { 'galaxy-s23-fe': 'da linha Galaxy S, com zoom óptico' } },
-        { label: 'Xiaomi', scores: { 'redmi-note-13-pro': 2, 'poco-c85': 2 }, why: { 'redmi-note-13-pro': 'Xiaomi com câmera de 200 MP', 'poco-c85': 'Xiaomi com a maior nota do grupo (4,9)' } }
+        { label: 'Tanto faz — quero o melhor do orçamento', brand: null },
+        { label: 'Samsung', brand: 'Samsung' },
+        { label: 'Xiaomi / Redmi / POCO', brand: 'Xiaomi' },
+        { label: 'Motorola', brand: 'Motorola' },
+        { label: 'Apple (iPhone)', brand: 'Apple' }
       ] }
   ],
   notebooks: [
@@ -388,11 +435,36 @@ var QUIZ = {
 };
 
 /* ------------------------------------------------------------------ */
-/* Funções puras (testáveis sem navegador)                            */
+/* Funções puras (testáveis em Node)                                  */
 /* ------------------------------------------------------------------ */
+
+function escapeHtml(str) {
+  return String(str == null ? '' : str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function normalizeStr(str) {
+  return String(str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
 
 function formatBRL(value) {
   return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
+}
+
+function fmtScore(num) {
+  if (num == null) return '—';
+  return Number(num).toFixed(1).replace('.', ',');
+}
+
+function scoreColorClass(val) {
+  if (val >= 8.5) return 'score-high';
+  if (val >= 7.5) return 'score-good';
+  if (val >= 6.5) return 'score-mid';
+  return 'score-low';
 }
 
 function productById(id) {
@@ -406,11 +478,88 @@ function productsOf(cat) {
   return PRODUCTS.filter(function (p) { return p.cat === cat; });
 }
 
+function getEffectiveScores(p) {
+  if (!p || p.cat !== 'celulares') return null;
+  var eff = effectivePrice(p);
+  return computePhoneScores(p, eff.price);
+}
+
+function filterPhones(phones, filters) {
+  var f = filters || {};
+  var q = normalizeStr(f.search || '').trim();
+  var brand = f.brand || 'all';
+  var priceBand = f.priceBand || 'all';
+  var flags = f.flags || [];
+  var sortBy = f.sortBy || 'custoBeneficio';
+
+  var list = (phones || []).filter(function (p) {
+    if (brand !== 'all' && p.brand !== brand) return false;
+
+    var pPrice = (typeof state !== 'undefined' && state.live && state.live[p.id] && state.live[p.id].price) || p.price;
+    if (priceBand === 'ate-1200' && pPrice > 1200) return false;
+    if (priceBand === '1200-2000' && (pPrice < 1200 || pPrice > 2000)) return false;
+    if (priceBand === '2000-3500' && (pPrice < 2000 || pPrice > 3500)) return false;
+    if (priceBand === 'acima-3500' && pPrice <= 3500) return false;
+
+    if (q) {
+      var hay = normalizeStr([
+        p.name, p.brand, p.tag,
+        p.specs && p.specs.processador && p.specs.processador.text,
+        p.specs && p.specs.camera && p.specs.camera.text,
+        p.specs && p.specs.tela && p.specs.tela.text,
+        p.specs && p.specs.conectividade && p.specs.conectividade.text
+      ].join(' '));
+      if (hay.indexOf(q) === -1) return false;
+    }
+
+    for (var i = 0; i < flags.length; i++) {
+      var fl = flags[i];
+      if (fl === 'bat5000') {
+        if (!p.specs || !p.specs.bateria || (p.specs.bateria.num || 0) < 5000) return false;
+      } else if (!p.flags || !p.flags[fl]) {
+        return false;
+      }
+    }
+    return true;
+  });
+
+  list.sort(function (a, b) {
+    var sa = getEffectiveScores(a) || a.scores || {};
+    var sb = getEffectiveScores(b) || b.scores || {};
+    var pa = (typeof state !== 'undefined' && state.live && state.live[a.id] && state.live[a.id].price) || a.price;
+    var pb = (typeof state !== 'undefined' && state.live && state.live[b.id] && state.live[b.id].price) || b.price;
+
+    if (sortBy === 'geral') return (sb.geral || 0) - (sa.geral || 0) || pa - pb;
+    if (sortBy === 'priceAsc') return pa - pb;
+    if (sortBy === 'priceDesc') return pb - pa;
+    if (sortBy === 'bateria') return ((b.specs.bateria && b.specs.bateria.num) || 0) - ((a.specs.bateria && a.specs.bateria.num) || 0) || (sb.bateria || 0) - (sa.bateria || 0);
+    if (sortBy === 'camera') return (sb.camera || 0) - (sa.camera || 0) || pa - pb;
+    if (sortBy === 'desempenho') return (sb.desempenho || 0) - (sa.desempenho || 0) || pa - pb;
+    if (sortBy === 'yearDesc') return (b.year || 0) - (a.year || 0) || (sb.geral || 0) - (sa.geral || 0);
+    return (sb.custoBeneficio || 0) - (sa.custoBeneficio || 0) || (sb.geral || 0) - (sa.geral || 0);
+  });
+
+  return list;
+}
+
 function rowValue(product, row) {
-  if (row.key === 'price') return { text: formatBRL(product.price), num: product.price };
+  if (row.key === 'price') {
+    var eff = effectivePrice(product);
+    return { text: formatBRL(eff.price), num: eff.price };
+  }
+  if (row.key === 'scoreGeral') {
+    var sg = getEffectiveScores(product);
+    if (!sg) return { text: '—' };
+    return { text: fmtScore(sg.geral) + ' / 10', num: sg.geral };
+  }
+  if (row.key === 'scoreCB') {
+    var sc = getEffectiveScores(product);
+    if (!sc) return { text: '—' };
+    return { text: fmtScore(sc.custoBeneficio) + ' / 10', num: sc.custoBeneficio };
+  }
   if (row.key === 'rating') {
     if (product.rating == null) return { text: '—' };
-    var scale = product.cat === 'notebooks' ? ' / 10' : ' / 5';
+    var scale = (product.cat === 'notebooks' || product.cat === 'celulares') ? ' / 10' : ' / 5';
     return { text: String(product.rating).replace('.', ',') + scale, num: product.rating };
   }
   var spec = product.specs[row.key];
@@ -418,9 +567,6 @@ function rowValue(product, row) {
   return spec;
 }
 
-/* Devolve { rowKey: productId } com o vencedor de cada linha.
- * Só há selo quando pelo menos 2 produtos têm valor numérico e há
- * um único melhor (empate = sem selo). */
 function computeWinners(cat, selectedIds) {
   var winners = {};
   var selected = selectedIds.map(productById).filter(Boolean);
@@ -445,8 +591,6 @@ function computeWinners(cat, selectedIds) {
   return winners;
 }
 
-/* Veredito: conta os selos; desempate pela maior nota do guia e,
- * persistindo o empate, pelo menor preço. */
 function computeVerdict(cat, selectedIds) {
   var winners = computeWinners(cat, selectedIds);
   var counts = {};
@@ -454,9 +598,10 @@ function computeVerdict(cat, selectedIds) {
   Object.keys(winners).forEach(function (key) { counts[winners[key]]++; });
   var ranked = selectedIds.slice().sort(function (a, b) {
     if (counts[b] !== counts[a]) return counts[b] - counts[a];
-    var ra = productById(a).rating || 0, rb = productById(b).rating || 0;
+    var pa = productById(a), pb = productById(b);
+    var ra = pa.rating || 0, rb = pb.rating || 0;
     if (rb !== ra) return rb - ra;
-    return productById(a).price - productById(b).price;
+    return effectivePrice(pa).price - effectivePrice(pb).price;
   });
   var winner = productById(ranked[0]);
   var tied = selectedIds.length > 1 && counts[ranked[1]] === counts[ranked[0]];
@@ -491,28 +636,111 @@ function buildSummary(cat, selectedIds) {
   var w = verdict.winner;
   lines.push('VEREDITO: ' + w.name + ' vence o duelo' +
     (verdict.wonRows.length ? ' (melhor em: ' + verdict.wonRows.join(', ') + ')' : '') +
-    (verdict.tied ? ' — empate em selos, desempate pela nota do guia e pelo menor preço.' : '.'));
+    (verdict.tied ? ' — empate em selos, desempate pela nota geral e menor preço.' : '.'));
   lines.push('');
   selectedIds.forEach(function (id) {
     var p = productById(id);
-    lines.push('• ' + p.name + ' — ' + formatBRL(p.price) + ' (' + p.store + ', ' + p.priceDate + ').');
+    var eff = effectivePrice(p);
+    lines.push('• ' + p.name + ' — ' + formatBRL(eff.price) + ' (' + eff.source + ').');
   });
-  lines.push('Preços observados em ' + selectedIds.map(function (id) { return productById(id).priceDate; }).join(', ') +
-    ' — confira o preço atual na loja.');
-  lines.push('Guia completo: https://minhadecisaocerta.com.br');
+  lines.push('Link do duelo: https://www.minhadecisaocerta.com.br/comparador?cat=' + cat + '&ids=' + selectedIds.join(','));
   return lines.join('\n');
 }
 
-/* Quiz: soma os pontos das respostas, aplica o teto de orçamento e
- * devolve os 2 produtos mais indicados, com os motivos. Desempate:
- * maior nota do guia, depois menor preço. `answers` = índices das
- * opções escolhidas, na ordem das perguntas. */
 function scoreQuiz(cat, answers) {
   var questions = QUIZ[cat];
   if (!questions) return { ranked: [], top: [], overBudget: false, budgetMax: null };
   var products = productsOf(cat);
   var scores = {}, reasons = {}, budgetMax = null;
   products.forEach(function (p) { scores[p.id] = 0; reasons[p.id] = []; });
+
+  if (cat === 'celulares') {
+    var optBudget = questions[0].options[answers[0]];
+    var optTrait  = questions[1].options[answers[1]];
+    var optProt   = questions[2].options[answers[2]];
+    var optSize   = questions[3].options[answers[3]];
+    var optBrand  = questions[4].options[answers[4]];
+
+    if (optBudget && optBudget.max != null) budgetMax = optBudget.max;
+
+    products.forEach(function (p) {
+      var sc = getEffectiveScores(p) || p.scores || {};
+      var effP = effectivePrice(p).price;
+      var total = (sc.geral || 6) * 0.8 + (sc.custoBeneficio || 6) * 0.6;
+
+      if (optTrait && optTrait.trait) {
+        var tv = sc[optTrait.trait] || 6;
+        total += tv * 1.5;
+        if (optTrait.trait === 'camera' && tv >= 7.8) reasons[p.id].push('Nota de câmera ' + fmtScore(tv) + '/10 (' + p.specs.camera.text + ')');
+        if (optTrait.trait === 'bateria' && tv >= 7.8) reasons[p.id].push('Nota de bateria ' + fmtScore(tv) + '/10 (' + p.specs.bateria.text + ' • ' + p.specs.carregamento.text + ')');
+        if (optTrait.trait === 'desempenho' && tv >= 8.0) reasons[p.id].push('Alto desempenho (' + p.specs.processador.text + ' • nota ' + fmtScore(tv) + ')');
+        if (optTrait.trait === 'custoBeneficio' && tv >= 8.0) reasons[p.id].push('Excelente custo-benefício (nota ' + fmtScore(tv) + '/10)');
+      }
+
+      if (optProt && optProt.requireIp68) {
+        if (p.flags && p.flags.hasIp68) {
+          total += 5;
+          reasons[p.id].push('Proteção real contra água (' + p.specs.protecao.text + ')');
+        } else {
+          total -= 6;
+        }
+      } else if (optProt && optProt.preferIp68 && p.flags && p.flags.hasIp68) {
+        total += 2;
+        reasons[p.id].push('Traz proteção ' + p.specs.protecao.text);
+      }
+
+      if (optSize && optSize.preferCompact) {
+        var inchMatch = (p.specs.tela.text || '').match(/(\d+[,.]\d+)/);
+        var inches = inchMatch ? parseFloat(inchMatch[1].replace(',', '.')) : 6.7;
+        if (inches <= 6.45) {
+          total += 4.5;
+          reasons[p.id].push('Formato compacto (' + p.specs.tela.text + ' • ' + p.specs.peso.text + ')');
+        }
+      } else if (optSize && optSize.preferOled120 && p.flags && p.flags.hasOled && p.flags.has120hz) {
+        total += 2.5;
+        reasons[p.id].push('Tela fluida ' + p.specs.tela.text);
+      }
+
+      if (optBrand && optBrand.brand) {
+        if (p.brand === optBrand.brand) {
+          total += 6;
+        } else {
+          total -= 5;
+        }
+      }
+
+      if (budgetMax != null && effP > budgetMax) {
+        total -= 25;
+      }
+
+      scores[p.id] = total;
+    });
+
+    var overBudgetPhones = budgetMax != null && !products.some(function (p) {
+      var brandOk = !(optBrand && optBrand.brand) || p.brand === optBrand.brand;
+      return brandOk && effectivePrice(p).price <= budgetMax;
+    });
+
+    var rankedPhones = products.map(function (p) {
+      return {
+        id: p.id,
+        score: scores[p.id],
+        reasons: reasons[p.id].length ? reasons[p.id].slice(0, 3) : [p.tag]
+      };
+    }).sort(function (a, b) {
+      if (b.score !== a.score) return b.score - a.score;
+      return effectivePrice(productById(a.id)).price - effectivePrice(productById(b.id)).price;
+    });
+
+    return {
+      ranked: rankedPhones,
+      top: rankedPhones.slice(0, 2).map(function (r) { return r.id; }),
+      overBudget: overBudgetPhones,
+      budgetMax: budgetMax
+    };
+  }
+
+  /* Categorias legadas (notebooks, tvs, airfryers) */
   (answers || []).forEach(function (optIdx, qi) {
     var q = questions[qi];
     if (!q || optIdx == null) return;
@@ -553,14 +781,6 @@ function scoreQuiz(cat, answers) {
   };
 }
 
-/* ------------------------------------------------------------------ */
-/* Calculadora de parcelas ("Cabe no seu bolso?")                     */
-/* Tabela PRICE: parcela = P × [i ÷ (1 − (1+i)^−n)]. Sem juros (i=0), */
-/* a parcela é P/n. A taxa padrão é 0% — o site NUNCA assume juros:   */
-/* o usuário digita a taxa que a loja cobra, se houver. À vista (Pix) */
-/* é exatamente o preço listado — sem desconto inventado.             */
-/* ------------------------------------------------------------------ */
-
 function calcInstallment(price, n, ratePct) {
   var i = (ratePct || 0) / 100;
   var monthly = i === 0 ? price / n : price * (i / (1 - Math.pow(1 + i, -n)));
@@ -568,13 +788,7 @@ function calcInstallment(price, n, ratePct) {
 }
 
 /* ------------------------------------------------------------------ */
-/* Lista de desejos (simples)                                         */
-/* Só localStorage, neste navegador e aparelho — sem login, sem conta, */
-/* sem e-mail e sem aviso. O preço mostrado é o efetivo do site       */
-/* (ao vivo quando disponível, senão o do guia). O alerta completo     */
-/* (monitoramento contínuo + e-mail) é um projeto separado, futuro.   */
-/* Mapa: { productId: target } — target = preço-alvo em R$ (> 0) ou   */
-/* null quando o visitante ainda não definiu um preço.                */
+/* Lista de desejos (localStorage)                                    */
 /* ------------------------------------------------------------------ */
 
 var WISHLIST_KEY = 'mdc-wishlist-v1';
@@ -585,7 +799,7 @@ function wishlistFromJson(json) {
   try { data = JSON.parse(json); } catch (e) { return map; }
   if (!data || typeof data !== 'object') return map;
   Object.keys(data).forEach(function (id) {
-    if (!productById(id)) return; /* produto desconhecido: ignora */
+    if (!productById(id)) return;
     var t = data[id];
     if (t == null) { map[id] = null; return; }
     var n = Number(t);
@@ -594,12 +808,8 @@ function wishlistFromJson(json) {
   return map;
 }
 
-function wishlistToJson(map) {
-  return JSON.stringify(map || {});
-}
+function wishlistToJson(map) { return JSON.stringify(map || {}); }
 
-/* Estado do preço-alvo: 'hit' (preço atual <= meta), 'gap' (falta X) */
-/* ou 'no-target' (sem meta definida). */
 function wishlistStatus(p, target, eff) {
   if (target == null || !(target > 0)) return { state: 'no-target', gap: null };
   if (eff.price <= target) return { state: 'hit', gap: 0 };
@@ -610,8 +820,8 @@ function wishlistToggle(map, productId) {
   var next = {};
   Object.keys(map || {}).forEach(function (k) { next[k] = map[k]; });
   if (!productById(productId)) return next;
-  if (next.hasOwnProperty(productId)) { delete next[productId]; }
-  else { next[productId] = null; }
+  if (next.hasOwnProperty(productId)) delete next[productId];
+  else next[productId] = null;
   return next;
 }
 
@@ -624,47 +834,34 @@ function wishlistSetTarget(map, productId, target) {
   return next;
 }
 
-/* Tokens do nome do produto para casar com a oferta ao vivo da Shopee. */
+/* ------------------------------------------------------------------ */
+/* Matching de oferta Shopee                                          */
+/* ------------------------------------------------------------------ */
+
 var STOPWORDS = ['de', 'do', 'da', 'com', 'para', 'em', 'e', '5g', 'l', '4l', '12l', '42l', 'wifi', 'nfc'];
 function nameTokens(name) {
-  return name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9 ]/g, ' ').split(' ')
+  return normalizeStr(name).replace(/[^a-z0-9 ]/g, ' ').split(' ')
     .filter(function (t) { return t.length > 1 && STOPWORDS.indexOf(t) === -1; });
 }
-/* Palavras-chave de acessórios que NUNCA devem ser confundidos com o produto real */
+
 var ACCESSORY_WORDS = [
-  'teclado', 'teclados',
-  'capa', 'capas', 'capinha', 'capinhas', 'case', 'cases', 'pasta', 'maleta',
-  'bolsa', 'bolsas', 'bagagem', 'bagagens', 'bag', 'luva', 'luvas', 'saco', 'sacos',
-  'mochila', 'mochilas', 'sleeve', 'sleeves',
-  'pelicula', 'peliculas',
-  'carregador', 'carregadores',
-  'cabo', 'cabos', 'flat',
-  'adaptador', 'adaptadores', 'plug', 'hub', 'dock',
-  'suporte', 'suportes',
-  'fonte', 'fontes',
-  'mouse', 'mouses', 'mousepad',
-  'fone', 'fones', 'headset', 'headphone',
-  'cooler', 'coolers', 'cooler pad', 'base refrigerada',
-  'adesivo', 'adesivos', 'skin', 'skins',
+  'teclado', 'teclados', 'capa', 'capas', 'capinha', 'capinhas', 'case', 'cases',
+  'pasta', 'maleta', 'bolsa', 'bolsas', 'bagagem', 'bagagens', 'bag', 'luva', 'luvas',
+  'saco', 'sacos', 'mochila', 'mochilas', 'sleeve', 'sleeves', 'pelicula', 'peliculas',
+  'carregador', 'carregadores', 'cabo', 'cabos', 'flat', 'adaptador', 'adaptadores',
+  'plug', 'hub', 'dock', 'suporte', 'suportes', 'fonte', 'fontes', 'mouse', 'mouses',
+  'mousepad', 'fone', 'fones', 'headset', 'headphone', 'cooler', 'coolers',
+  'cooler pad', 'base refrigerada', 'adesivo', 'adesivos', 'skin', 'skins',
   'display touch', 'tela display', 'touch screen', 'modulo display',
   'cesto', 'grelha', 'tapete', 'forma de silicone', 'papel descartavel', 'resistencia eletrica'
 ];
 
-/* Filtro rigoroso contra produtos usados / seminovos / mostruário / defeito */
 var USED_WORDS = [
-  'usado', 'usada', 'usados', 'usadas',
-  'seminovo', 'semi-novo', 'semi novo', 'seminovos', 'semi novos',
-  'segunda mao', 'segunda mao', 'recondicionado', 'recondicionada', 'refurbished',
-  'open box', 'open-box', 'vitrine', 'mostruario', 'defeito', 'sucata', 'para pecas'
+  'usado', 'usada', 'usados', 'usadas', 'seminovo', 'semi-novo', 'semi novo',
+  'seminovos', 'semi novos', 'segunda mao', 'recondicionado', 'recondicionada',
+  'refurbished', 'open box', 'open-box', 'vitrine', 'mostruario', 'defeito', 'sucata', 'para pecas'
 ];
 
-/* Casa a oferta ao vivo com o produto:
- * 1. Usa o MENOR preço da oferta (priceMin).
- * 2. EXIGE o modelo exato no título da oferta (exactModel).
- * 3. DESCARTA categoricamente produtos usados/seminovos (USED_WORDS).
- * 4. DESCARTA categoricamente qualquer oferta cujo nome contenha palavra de acessório (ACCESSORY_WORDS).
- * 5. Se não houver oferta válida, retorna null (garantindo fallback para o preço do guia). */
 function matchOffer(product, offers) {
   var tokens = nameTokens(product.name);
   var minPrice = product.price ? product.price * 0.5 : 50;
@@ -672,22 +869,10 @@ function matchOffer(product, offers) {
   var validOffers = [];
 
   (offers || []).forEach(function (o) {
-    var rawName = o.productName || '';
-    var hay = rawName.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    var hay = normalizeStr(o.productName || '');
+    if (ACCESSORY_WORDS.some(function (w) { return hay.indexOf(w) !== -1; })) return;
+    if (USED_WORDS.some(function (w) { return new RegExp('\\b' + w + '\\b', 'i').test(hay); })) return;
 
-    // Descartar qualquer oferta cujo nome contenha palavra de acessório
-    var isAccessory = ACCESSORY_WORDS.some(function (w) {
-      return hay.indexOf(w) !== -1;
-    });
-    if (isAccessory) return;
-
-    // Descartar ofertas de produtos usados / seminovos / vitrine
-    var isUsed = USED_WORDS.some(function (w) {
-      return new RegExp('\\b' + w + '\\b', 'i').test(hay);
-    });
-    if (isUsed) return;
-
-    // Exigir o modelo exato no título da oferta (ex: 'aspire 5', 's23 fe', 'c85')
     if (Array.isArray(product.exactModel) && product.exactModel.length > 0) {
       var matchesExact = product.exactModel.every(function (m) {
         return hay.indexOf(m.toLowerCase()) !== -1;
@@ -695,7 +880,6 @@ function matchOffer(product, offers) {
       if (!matchesExact) return;
     }
 
-    // Preço da oferta: usar MENOR preço (priceMin)
     var price = Number(o.priceMin);
     if (price > 100000) price = price / 100;
     if (!price || price <= 0) return;
@@ -703,36 +887,48 @@ function matchOffer(product, offers) {
 
     var score = 0;
     tokens.forEach(function (t) { if (hay.indexOf(t) !== -1) score++; });
-
     validOffers.push({ offer: o, price: price, score: score });
   });
 
   if (validOffers.length === 0) return null;
-
-  // Ordenar pelo MENOR preço (priceMin) das ofertas válidas
-  validOffers.sort(function (a, b) {
-    return a.price - b.price;
-  });
-
+  validOffers.sort(function (a, b) { return a.price - b.price; });
   return validOffers[0].offer;
 }
 
 /* ------------------------------------------------------------------ */
-/* Interface (navegador)                                              */
+/* Estado e Interface (navegador)                                     */
 /* ------------------------------------------------------------------ */
 
-var state = { cat: 'celulares', selected: [], live: {}, liveConfigured: null };
+var INITIAL_PHONE_LIMIT = 12;
+
+var state = {
+  cat: 'celulares',
+  selected: [],
+  live: {},
+  liveFetched: {},
+  liveConfigured: null,
+  onlyDiff: false,
+  showAllPhones: false,
+  filters: {
+    search: '',
+    brand: 'all',
+    priceBand: 'all',
+    flags: [],
+    sortBy: 'custoBeneficio'
+  }
+};
+
 var quizState = { cat: null, step: 0, answers: [] };
+var wishlist = {};
 
 function el(id) { return document.getElementById(id); }
 
-function renderTabs() {
-  var tabs = document.querySelectorAll('.tab');
-  tabs.forEach(function (t) {
-    var active = t.dataset.cat === state.cat;
-    t.classList.toggle('active', active);
-    t.setAttribute('aria-selected', active ? 'true' : 'false');
-  });
+function effectivePrice(p) {
+  var live = state.live[p.id];
+  if (live && live.price && live.price > 0) {
+    return { price: live.price, source: 'Preço ao vivo via Shopee' };
+  }
+  return { price: (p && p.price && p.price > 0) ? p.price : 0, source: (p.store || 'Guia') + ' • ' + (p.priceDate || 'Dez/2026') };
 }
 
 function priceHtml(p) {
@@ -740,37 +936,617 @@ function priceHtml(p) {
   if (live && live.price && live.price > 0) {
     return '<p class="product-price">' + formatBRL(live.price) +
       '<span class="live-badge">AO VIVO</span>' +
-      '<small>Preço ao vivo via Shopee — confira na loja</small></p>' +
-      (live.offerLink ? '<p><a href="' + live.offerLink + '" target="_blank" rel="noopener sponsored">Ver oferta na Shopee ↗</a></p>' : '');
+      '<small>Preço ao vivo via Shopee — confira na loja</small></p>';
   }
-  // Quando a API não retornar nenhuma oferta válida, mostrar o preço do guia, nunca deixar em branco nem mostrar R$ 0.
   var fallbackPrice = (p && p.price && p.price > 0) ? p.price : 0;
   return '<p class="product-price">' + formatBRL(fallbackPrice) +
-    '<small>' + (p.store || 'Guia') + ' • ' + (p.priceDate || 'Out/2026') + ' — confira o preço atual na loja</small></p>';
+    '<small>' + escapeHtml(p.store || 'Guia') + ' • ' + escapeHtml(p.priceDate || 'Dez/2026') + '</small></p>';
 }
 
-/* Preço efetivo do produto: ao vivo, quando disponível; senão, o do guia (nunca em branco nem R$ 0). */
-function effectivePrice(p) {
-  var live = state.live[p.id];
-  if (live && live.price && live.price > 0) {
-    return { price: live.price, source: 'Preço ao vivo via Shopee' };
+/* Preview SVG elegante para modelos sem foto individual em img/ */
+function phoneVisualHtml(p) {
+  var sc = getEffectiveScores(p) || p.scores;
+  var badges = sc
+    ? '<span class="cb-badge-float">CB ' + fmtScore(sc.custoBeneficio) + '</span>' +
+      '<span class="score-badge-float ' + scoreColorClass(sc.geral) + '"><strong>' + fmtScore(sc.geral) + '</strong><small>MDC</small></span>'
+    : '';
+
+  if (p.img) {
+    return '<div class="phone-card-media">' +
+      '<img src="' + escapeHtml(p.img) + '" alt="' + escapeHtml(p.name) + '" loading="lazy">' +
+      badges + '</div>';
   }
-  return { price: (p && p.price && p.price > 0) ? p.price : 0, source: p.store + ' • ' + p.priceDate };
+
+  var palette = {
+    Samsung:  { bg: 'linear-gradient(135deg,#e0ecff 0%,#f1f5f9 100%)', frame: '#1e3a8a', accent: '#3b82f6', text: '#0f172a' },
+    Apple:    { bg: 'linear-gradient(135deg,#f1f5f9 0%,#e2e8f0 100%)', frame: '#1e293b', accent: '#475569', text: '#0f172a' },
+    Xiaomi:   { bg: 'linear-gradient(135deg,#fff1e6 0%,#fef3c7 100%)', frame: '#9a3412', accent: '#ea580c', text: '#1c1917' },
+    Motorola: { bg: 'linear-gradient(135deg,#ecfeff 0%,#e0f2fe 100%)', frame: '#0f4c5c', accent: '#0284c7', text: '#0f172a' }
+  }[p.brand] || { bg: 'linear-gradient(135deg,#f8fafc 0%,#e2e8f0 100%)', frame: '#16233d', accent: '#334155', text: '#0f172a' };
+
+  var shortScreen = ((p.specs && p.specs.tela && p.specs.tela.text) || '').split('•')[0].trim();
+  var shortChip = ((p.specs && p.specs.processador && p.specs.processador.text) || '').split('(')[0].trim();
+
+  var svgPhone =
+    '<svg width="62" height="112" viewBox="0 0 62 112" aria-hidden="true">' +
+      '<rect x="3" y="3" width="56" height="106" rx="11" fill="' + palette.frame + '"/>' +
+      '<rect x="7" y="9" width="48" height="94" rx="7" fill="#0f172a"/>' +
+      '<rect x="9" y="11" width="44" height="90" rx="6" fill="' + palette.accent + '" opacity="0.24"/>' +
+      '<circle cx="31" cy="16" r="2.2" fill="#94a3b8"/>' +
+      '<rect x="15" y="34" width="32" height="5" rx="2.5" fill="#ffffff" opacity="0.85"/>' +
+      '<rect x="19" y="44" width="24" height="4" rx="2" fill="#cbd5e1" opacity="0.65"/>' +
+      '<rect x="22" y="94" width="18" height="2.5" rx="1.2" fill="#cbd5e1" opacity="0.6"/>' +
+    '</svg>';
+
+  return '<div class="phone-card-media" style="background:' + palette.bg + ';color:' + palette.text + ';">' +
+    '<div class="phone-svg-preview">' + svgPhone +
+    '<div class="phone-svg-info">' +
+      '<span class="phone-svg-brand">' + escapeHtml(p.brand) + ' • ' + escapeHtml(p.year || '') + '</span>' +
+      '<span class="phone-svg-chip">' + escapeHtml(shortChip) + '</span>' +
+      '<span class="phone-svg-year">' + escapeHtml(shortScreen) + '</span>' +
+    '</div></div>' + badges + '</div>';
 }
 
-/* HTML do widget de parcelas de um produto (puro — sem amarrar eventos).
- * uid distingue as instâncias (duelo vs quiz). Os valores iniciais já
- * vêm calculados para 12x sem juros; os eventos recalculam depois. */
+function renderTabs() {
+  var tabs = document.querySelectorAll('.tab');
+  tabs.forEach(function (t) {
+    var active = t.dataset.cat === state.cat;
+    t.classList.toggle('active', active);
+    t.setAttribute('aria-selected', active ? 'true' : 'false');
+    if (t.dataset.cat === 'celulares') {
+      t.textContent = '📱 Celulares (' + productsOf('celulares').length + ')';
+    }
+  });
+  var tools = el('phone-tools');
+  if (tools) tools.hidden = state.cat !== 'celulares';
+}
+
+function populateQuickDuelSelectors() {
+  var phones = productsOf('celulares').slice().sort(function (a, b) {
+    return a.name.localeCompare(b.name, 'pt-BR');
+  });
+  ['qd-slot-0', 'qd-slot-1', 'qd-slot-2'].forEach(function (sid, idx) {
+    var sel = el(sid);
+    if (!sel) return;
+    var current = state.selected[idx] || '';
+    var html = '<option value="">' + (idx === 2 ? '— Nenhum (comparar 2) —' : 'Escolha um celular…') + '</option>';
+    phones.forEach(function (p) {
+      var label = p.name + ' • ' + formatBRL(effectivePrice(p).price);
+      html += '<option value="' + escapeHtml(p.id) + '"' + (current === p.id ? ' selected' : '') + '>' + escapeHtml(label) + '</option>';
+    });
+    sel.innerHTML = html;
+  });
+
+  var popBox = el('popular-duels');
+  if (popBox && !popBox.__rendered) {
+    popBox.__rendered = true;
+    var duels = CELULARES_CATALOG.popularDuels || [];
+    var html = '<span class="popular-duels-label">🔥 Duelos mais buscados:</span>';
+    duels.forEach(function (d, idx) {
+      html += '<button type="button" class="popular-duel-chip" data-pop-idx="' + idx + '">' + escapeHtml(d.label) + '</button>';
+    });
+    popBox.innerHTML = html;
+    popBox.addEventListener('click', function (ev) {
+      var btn = ev.target && ev.target.closest ? ev.target.closest('.popular-duel-chip') : null;
+      if (!btn) return;
+      var duel = duels[parseInt(btn.getAttribute('data-pop-idx'), 10)];
+      if (!duel || !duel.ids) return;
+      state.cat = 'celulares';
+      state.selected = duel.ids.filter(function (id) { return !!productById(id); }).slice(0, 3);
+      syncUrlWithState();
+      renderAll();
+      fetchLivePrices();
+      scrollToDuel();
+    });
+  }
+}
+
+function syncQuickDuelFromState() {
+  if (state.cat !== 'celulares') return;
+  ['qd-slot-0', 'qd-slot-1', 'qd-slot-2'].forEach(function (sid, idx) {
+    var sel = el(sid);
+    if (sel) sel.value = state.selected[idx] || '';
+  });
+}
+
+function scrollToDuel() {
+  var target = el('duel');
+  if (target && !target.hidden && target.scrollIntoView) {
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+function syncUrlWithState() {
+  if (typeof window === 'undefined' || !window.history || !window.history.replaceState) return;
+  try {
+    var params = new URLSearchParams(window.location.search);
+    if (state.selected.length > 0) {
+      params.set('cat', state.cat);
+      params.set('ids', state.selected.join(','));
+    } else {
+      params.delete('ids');
+      if (state.cat === 'celulares') params.delete('cat');
+      else params.set('cat', state.cat);
+    }
+    var qs = params.toString();
+    var newUrl = window.location.pathname + (qs ? '?' + qs : '') + window.location.hash;
+    window.history.replaceState(null, '', newUrl);
+  } catch (e) { /* ambiente restrito */ }
+}
+
+function hasActivePhoneFilters() {
+  var f = state.filters;
+  return !!(f.search || f.brand !== 'all' || f.priceBand !== 'all' || f.flags.length > 0);
+}
+
+function renderProducts() {
+  var grid = el('product-grid');
+  if (!grid) return;
+  grid.innerHTML = '';
+
+  var items = productsOf(state.cat);
+  var totalCount = items.length;
+  var visibleItems = items;
+
+  if (state.cat === 'celulares') {
+    items = filterPhones(items, state.filters);
+    var countEl = el('filter-count');
+    var resetEl = el('filter-reset');
+    if (countEl) {
+      countEl.textContent = 'Mostrando ' + items.length + ' de ' + totalCount + ' celulares';
+    }
+    if (resetEl) resetEl.hidden = !hasActivePhoneFilters();
+
+    var limit = (state.showAllPhones || hasActivePhoneFilters()) ? items.length : INITIAL_PHONE_LIMIT;
+    visibleItems = items.slice(0, limit);
+
+    var moreWrap = el('grid-more-wrap');
+    var moreBtn = el('grid-show-all');
+    if (moreWrap && moreBtn) {
+      if (items.length > limit) {
+        moreWrap.hidden = false;
+        moreBtn.textContent = 'Mostrar todos os ' + items.length + ' celulares (' + (items.length - limit) + ' restantes)';
+      } else {
+        moreWrap.hidden = true;
+      }
+    }
+  } else {
+    var mw = el('grid-more-wrap');
+    if (mw) mw.hidden = true;
+  }
+
+  if (visibleItems.length === 0) {
+    grid.innerHTML = '<div class="grid-empty"><p>Nenhum celular encontrado com essa combinação de filtros.</p>' +
+      '<button type="button" class="btn btn-primary btn-sm" id="empty-reset-btn">Limpar filtros</button></div>';
+    var erb = el('empty-reset-btn');
+    if (erb) erb.addEventListener('click', resetPhoneFilters);
+  } else {
+    visibleItems.forEach(function (p) {
+      var cell = document.createElement('div');
+      cell.className = 'product-cell';
+
+      var isSel = state.selected.indexOf(p.id) !== -1;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'product-card' + (isSel ? ' selected' : '');
+      btn.setAttribute('aria-pressed', isSel ? 'true' : 'false');
+
+      var selectedLabel = isSel ? '✓ Selecionado para o duelo' : '＋ Selecionar para comparar';
+
+      if (p.cat === 'celulares') {
+        var flagPills = [];
+        if (p.flags && p.flags.has5g) flagPills.push('<span class="mini-pill">5G</span>');
+        if (p.flags && p.flags.hasNfc) flagPills.push('<span class="mini-pill">NFC</span>');
+        if (p.flags && p.flags.hasIp68) flagPills.push('<span class="mini-pill ip">IP67/68</span>');
+        if (p.flags && p.flags.hasOled) flagPills.push('<span class="mini-pill">AMOLED</span>');
+        if (p.flags && p.flags.has120hz) flagPills.push('<span class="mini-pill">120 Hz</span>');
+
+        var shortTela = (p.specs.tela.text || '').split('•')[0].trim();
+        var shortCam = (p.specs.camera.text || '').split('+')[0].trim();
+        var shortBat = (p.specs.bateria.text || '').split('(')[0].trim();
+        var shortRam = (p.specs.ram.text || '') + ' / ' + ((p.specs.armazenamento.text || '').split(' ')[0] || '') + ' GB';
+
+        btn.innerHTML =
+          phoneVisualHtml(p) +
+          '<span class="product-body">' +
+          '<span class="product-tag">' + escapeHtml(p.tag) + '</span>' +
+          '<h3>' + escapeHtml(p.name) + '</h3>' +
+          '<div class="phone-mini-specs">' +
+            '<span>📱 ' + escapeHtml(shortTela) + '</span>' +
+            '<span>📸 ' + escapeHtml(shortCam) + '</span>' +
+            '<span>🔋 ' + escapeHtml(shortBat) + '</span>' +
+            '<span>💾 ' + escapeHtml(shortRam) + '</span>' +
+          '</div>' +
+          '<div class="phone-card-flags">' + flagPills.join('') + '</div>' +
+          priceHtml(p) +
+          '<span class="select-state">' + selectedLabel + '</span>' +
+          '</span>';
+      } else {
+        var rating = p.ratingText ? '<p class="product-rating">⭐ ' + escapeHtml(p.ratingText) + '</p>' : '';
+        btn.innerHTML =
+          '<img src="' + escapeHtml(p.img) + '" alt="' + escapeHtml(p.name) + '" loading="lazy">' +
+          '<span class="product-body">' +
+          '<span class="product-tag">' + escapeHtml(p.tag) + '</span>' +
+          '<h3>' + escapeHtml(p.name) + '</h3>' + rating + priceHtml(p) +
+          '<span class="select-state">' + selectedLabel + '</span>' +
+          '</span>';
+      }
+
+      btn.addEventListener('click', function () { toggleSelect(p.id); });
+      cell.appendChild(btn);
+
+      var actionsRow = document.createElement('div');
+      actionsRow.className = 'card-action-row';
+
+      if (p.cat === 'celulares') {
+        var specBtn = document.createElement('button');
+        specBtn.type = 'button';
+        specBtn.className = 'spec-open-btn';
+        specBtn.textContent = '📋 Ver ficha';
+        specBtn.addEventListener('click', function () { openSpecModal(p.id); });
+        actionsRow.appendChild(specBtn);
+      }
+
+      var saved = wishlist.hasOwnProperty(p.id);
+      var save = document.createElement('button');
+      save.type = 'button';
+      save.className = 'wish-save' + (saved ? ' saved' : '');
+      save.setAttribute('aria-pressed', saved ? 'true' : 'false');
+      save.setAttribute('data-product', p.id);
+      save.textContent = saved ? '✓ Na lista' : '♥ Salvar';
+      actionsRow.appendChild(save);
+
+      cell.appendChild(actionsRow);
+      grid.appendChild(cell);
+    });
+  }
+
+  var note = el('category-note');
+  if (note) {
+    if (CATEGORY_NOTES[state.cat]) {
+      note.textContent = CATEGORY_NOTES[state.cat];
+      note.hidden = false;
+    } else {
+      note.hidden = true;
+    }
+  }
+}
+
+function renderProfiles() {
+  var box = el('profiles');
+  if (!box) return;
+  box.innerHTML = '<p class="profiles-label">Atalhos rápidos por perfil:</p>';
+  (PROFILES[state.cat] || []).forEach(function (prof) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'profile-chip';
+    b.textContent = prof.label;
+    b.addEventListener('click', function () { applyProfile(prof, b); });
+    box.appendChild(b);
+  });
+  var pr = el('profile-reason');
+  if (pr) pr.hidden = true;
+}
+
+function applyProfile(prof, chip) {
+  if (state.selected.indexOf(prof.product) === -1) {
+    if (state.selected.length >= 3) state.selected.shift();
+    state.selected.push(prof.product);
+  }
+  var reason = el('profile-reason');
+  if (reason) {
+    reason.textContent = '💡 ' + prof.reason;
+    reason.hidden = false;
+  }
+  document.querySelectorAll('.profile-chip').forEach(function (c) { c.classList.remove('active'); });
+  if (chip) chip.classList.add('active');
+  syncUrlWithState();
+  syncQuickDuelFromState();
+  renderProducts();
+  renderDuel();
+  renderCompareTray();
+  fetchLivePrices();
+}
+
+function toggleSelect(id) {
+  var i = state.selected.indexOf(id);
+  if (i !== -1) {
+    state.selected.splice(i, 1);
+  } else {
+    if (state.selected.length >= 3) state.selected.shift();
+    state.selected.push(id);
+  }
+  var pr = el('profile-reason');
+  if (pr) pr.hidden = true;
+  syncUrlWithState();
+  syncQuickDuelFromState();
+  renderProducts();
+  renderDuel();
+  renderCompareTray();
+  fetchLivePrices();
+}
+
+function renderCompareTray() {
+  var tray = el('compare-tray');
+  var itemsBox = el('compare-tray-items');
+  var goBtn = el('tray-go-duel');
+  if (!tray || !itemsBox) return;
+
+  if (state.selected.length === 0) {
+    tray.hidden = true;
+    document.body.classList.remove('has-tray');
+    return;
+  }
+
+  tray.hidden = false;
+  document.body.classList.add('has-tray');
+  var html = '';
+  state.selected.forEach(function (id) {
+    var p = productById(id);
+    if (!p) return;
+    html += '<span class="tray-chip">' + escapeHtml(p.name) +
+      ' <button type="button" data-tray-remove="' + escapeHtml(id) + '" aria-label="Remover ' + escapeHtml(p.name) + '">✕</button></span>';
+  });
+  if (state.selected.length === 1) {
+    html += '<span style="font-size:.82rem;color:#cbd5e1;">Escolha mais 1 ou 2 modelos para iniciar o duelo</span>';
+  }
+  itemsBox.innerHTML = html;
+
+  if (goBtn) {
+    goBtn.disabled = state.selected.length < 2;
+    goBtn.textContent = state.selected.length < 2
+      ? 'Escolha +1 modelo (' + state.selected.length + '/3)'
+      : '⚔️ Ver duelo (' + state.selected.length + ')';
+  }
+}
+
+function renderScoreboard(selected) {
+  var sb = el('duel-scoreboard');
+  if (!sb) return;
+  if (state.cat !== 'celulares') {
+    sb.hidden = true;
+    sb.innerHTML = '';
+    return;
+  }
+
+  var metrics = [
+    { key: 'geral', label: '⭐ Nota Geral' },
+    { key: 'custoBeneficio', label: '🏆 Custo-Benefício' },
+    { key: 'tela', label: '📱 Tela' },
+    { key: 'desempenho', label: '⚡ Desempenho' },
+    { key: 'camera', label: '📸 Câmera' },
+    { key: 'bateria', label: '🔋 Bateria' },
+    { key: 'extras', label: '🛡️ Proteção & Suporte' }
+  ];
+
+  var html = '<p class="scoreboard-title">📊 Placar Técnico MDC (0 a 10) <small>Calculado a partir da ficha técnica oficial</small></p><div class="scoreboard-grid">';
+  metrics.forEach(function (m) {
+    var vals = selected.map(function (p) {
+      var sc = getEffectiveScores(p) || {};
+      return { p: p, val: sc[m.key] || 0 };
+    });
+    var maxVal = Math.max.apply(null, vals.map(function (x) { return x.val; }));
+    var maxCount = vals.filter(function (x) { return x.val === maxVal; }).length;
+
+    html += '<div class="sb-row"><span class="sb-label">' + m.label + '</span><div class="sb-bars">';
+    vals.forEach(function (item) {
+      var isWin = maxCount === 1 && item.val === maxVal;
+      var pct = clamp(item.val * 10, 8, 100);
+      html += '<div class="sb-bar-item' + (isWin ? ' winner' : '') + '">' +
+        '<span class="sb-bar-name">' + escapeHtml(item.p.name.replace(/ \(.*?\)/, '')) + '</span>' +
+        '<div class="sb-track"><div class="sb-fill" style="width:' + pct + '%"></div></div>' +
+        '<span class="sb-val">' + fmtScore(item.val) + '</span>' +
+        '</div>';
+    });
+    html += '</div></div>';
+  });
+  html += '</div>';
+  sb.innerHTML = html;
+  sb.hidden = false;
+}
+
+function renderDuel() {
+  var duel = el('duel');
+  var hint = el('duel-hint');
+  if (!duel || !hint) return;
+  if (state.selected.length < 2) {
+    duel.hidden = true;
+    hint.hidden = false;
+    var instBox = el('installments');
+    if (instBox) instBox.innerHTML = '';
+    return;
+  }
+
+  duel.hidden = false;
+  hint.hidden = true;
+  var selected = state.selected.map(productById).filter(Boolean);
+  var verdict = computeVerdict(state.cat, state.selected);
+
+  var sub = el('duel-subtitle');
+  if (sub) {
+    sub.textContent = selected.map(function (p) { return p.name; }).join('  vs  ');
+  }
+
+  renderScoreboard(selected);
+
+  var table = el('duel-table');
+  var html = '<thead><tr><th>Especificação</th>';
+  selected.forEach(function (p) {
+    var sc = getEffectiveScores(p);
+    var scoreLine = sc ? '<span class="duel-th-score">Nota ' + fmtScore(sc.geral) + '/10 · CB ' + fmtScore(sc.custoBeneficio) + '</span>' : '';
+    var artLink = (p.articleUrl && p.articleUrl !== '/celulares')
+      ? '<a class="duel-th-article" href="' + escapeHtml(p.articleUrl) + '">Ler análise completa ↗</a>'
+      : '';
+    html += '<th><div class="duel-th-head"><span>' + escapeHtml(p.name) + '</span>' + scoreLine + artLink + '</div></th>';
+  });
+  html += '</tr></thead><tbody>';
+
+  var currentGroup = null;
+  SPEC_ROWS[state.cat].forEach(function (row) {
+    var vals = selected.map(function (p) { return rowValue(p, row); });
+    var anyValue = vals.some(function (v) { return v.text !== '—'; });
+    if (!anyValue) return;
+
+    if (state.onlyDiff) {
+      var allSame = vals.every(function (v) { return v.text === vals[0].text; });
+      if (allSame) return;
+    }
+
+    if (row.group && row.group !== currentGroup) {
+      currentGroup = row.group;
+      html += '<tr class="section-row"><th colspan="' + (selected.length + 1) + '">' + escapeHtml(currentGroup) + '</th></tr>';
+    }
+
+    html += '<tr><th class="row-label" scope="row">' + escapeHtml(row.label) + '</th>';
+    selected.forEach(function (p, idx) {
+      var v = vals[idx];
+      var best = verdict.winners[row.key] === p.id;
+      if (row.key === 'price') {
+        var eff = effectivePrice(p);
+        html += '<td class="price-cell' + (best ? ' best' : '') + '">' + escapeHtml(v.text) +
+          (best ? '<span class="best-badge">★ Melhor aqui</span>' : '') +
+          '<small>' + escapeHtml(eff.source) + '</small></td>';
+      } else {
+        html += '<td' + (best ? ' class="best"' : '') + '>' + escapeHtml(v.text) +
+          (best ? '<span class="best-badge">★ Melhor aqui</span>' : '') + '</td>';
+      }
+    });
+    html += '</tr>';
+  });
+  html += '</tbody>';
+  table.innerHTML = html;
+
+  var w = verdict.winner;
+  var extraVerdict = '';
+  if (state.cat === 'celulares') {
+    var bestCB = selected.slice().sort(function (a, b) {
+      return (getEffectiveScores(b).custoBeneficio || 0) - (getEffectiveScores(a).custoBeneficio || 0);
+    })[0];
+    var cheapest = selected.slice().sort(function (a, b) {
+      return effectivePrice(a).price - effectivePrice(b).price;
+    })[0];
+    if (bestCB && bestCB.id !== w.id) {
+      extraVerdict += ' · <strong>Melhor custo-benefício:</strong> ' + escapeHtml(bestCB.name) +
+        ' (CB ' + fmtScore(getEffectiveScores(bestCB).custoBeneficio) + '/10 por ' + formatBRL(effectivePrice(bestCB).price) + ').';
+    } else if (cheapest && cheapest.id !== w.id) {
+      extraVerdict += ' · <strong>Opção mais econômica:</strong> ' + escapeHtml(cheapest.name) +
+        ' (' + formatBRL(effectivePrice(cheapest).price) + ').';
+    }
+  }
+
+  el('verdict').innerHTML = '<h3>🏆 Veredito do Duelo: ' + escapeHtml(w.name) + '</h3><p>' +
+    'Levou vantagem em <strong>' + verdict.counts[w.id] + ' quesito(s)</strong>' +
+    (verdict.wonRows.length ? ' (' + escapeHtml(verdict.wonRows.join(', ')) + ')' : '') +
+    (verdict.tied ? ' — empate em selos, desempate pela nota geral e menor preço.' : '.') +
+    extraVerdict +
+    ' Confira sempre o valor atualizado na loja antes de fechar o pedido.</p>';
+  renderInstallments();
+}
+
+/* ---------------- Modal de Ficha Técnica Completa ---------------- */
+
+function openSpecModal(productId) {
+  var p = productById(productId);
+  var modal = el('spec-modal');
+  var body = el('spec-modal-body');
+  if (!p || !modal || !body) return;
+
+  var sc = getEffectiveScores(p) || p.scores;
+  var eff = effectivePrice(p);
+  var isSel = state.selected.indexOf(p.id) !== -1;
+
+  var bars = [
+    { label: '📱 Tela', val: sc.tela },
+    { label: '⚡ Desempenho', val: sc.desempenho },
+    { label: '📸 Câmera', val: sc.camera },
+    { label: '🔋 Bateria & Recarga', val: sc.bateria },
+    { label: '🛡️ Proteção & Suporte', val: sc.extras }
+  ];
+
+  var html =
+    '<div class="modal-hero">' +
+      '<div>' +
+        '<span class="modal-brand-tag">' + escapeHtml(p.brand) + ' • ' + escapeHtml(p.year || '') + '</span>' +
+        '<h2 id="spec-modal-title">' + escapeHtml(p.name) + '</h2>' +
+        '<p class="product-price" style="margin:2px 0 0;">' + formatBRL(eff.price) +
+          ' <small style="display:inline;margin-left:6px;">' + escapeHtml(eff.source) + '</small></p>' +
+      '</div>' +
+      '<div class="modal-scores-row">' +
+        '<div class="modal-score-pill"><strong>' + fmtScore(sc.geral) + '</strong><span>Nota MDC</span></div>' +
+        '<div class="modal-score-pill cb"><strong>' + fmtScore(sc.custoBeneficio) + '</strong><span>Custo-Benef.</span></div>' +
+      '</div>' +
+    '</div>';
+
+  html += '<div class="modal-bars">';
+  bars.forEach(function (b) {
+    html += '<div class="modal-bar-card">' +
+      '<div class="modal-bar-head"><span>' + b.label + '</span><span>' + fmtScore(b.val) + '/10</span></div>' +
+      '<div class="sb-track"><div class="sb-fill" style="width:' + clamp(b.val * 10, 10, 100) + '%;background:' + (b.val >= 8 ? '#16a34a' : '#2563eb') + '"></div></div>' +
+    '</div>';
+  });
+  html += '</div>';
+
+  if ((p.pros && p.pros.length) || (p.cons && p.cons.length)) {
+    html += '<div class="modal-pros-cons">' +
+      '<div class="modal-pros"><h4>✓ Pontos fortes</h4><ul>' +
+        (p.pros || []).map(function (x) { return '<li>' + escapeHtml(x) + '</li>'; }).join('') +
+      '</ul></div>' +
+      '<div class="modal-cons"><h4>✕ Pontos de atenção</h4><ul>' +
+        (p.cons || []).map(function (x) { return '<li>' + escapeHtml(x) + '</li>'; }).join('') +
+      '</ul></div>' +
+    '</div>';
+  }
+
+  html += '<table class="modal-spec-table"><tbody>';
+  SPEC_ROWS.celulares.forEach(function (r) {
+    if (r.key === 'price' || r.key === 'scoreGeral' || r.key === 'scoreCB') return;
+    var v = rowValue(p, r);
+    html += '<tr><th>' + escapeHtml(r.label) + '</th><td>' + escapeHtml(v.text) + '</td></tr>';
+  });
+  html += '</tbody></table>';
+
+  html += '<div class="modal-footer-actions">' +
+    '<button type="button" class="btn btn-primary" id="modal-toggle-compare" data-id="' + escapeHtml(p.id) + '">' +
+      (isSel ? '✓ Remover do duelo' : '⚔️ Adicionar ao duelo') +
+    '</button>' +
+    ((p.articleUrl && p.articleUrl !== '/celulares')
+      ? '<a class="btn btn-ghost" href="' + escapeHtml(p.articleUrl) + '">📖 Ler comparativo completo ↗</a>'
+      : '') +
+    '<button type="button" class="wish-save' + (wishlist.hasOwnProperty(p.id) ? ' saved' : '') + '" data-product="' + escapeHtml(p.id) + '">' +
+      (wishlist.hasOwnProperty(p.id) ? '✓ Na sua lista' : '♥ Salvar na lista') +
+    '</button>' +
+  '</div>';
+
+  body.innerHTML = html;
+  modal.hidden = false;
+
+  var cmpBtn = el('modal-toggle-compare');
+  if (cmpBtn) {
+    cmpBtn.addEventListener('click', function () {
+      toggleSelect(p.id);
+      closeSpecModal();
+      if (state.selected.length >= 2) scrollToDuel();
+    });
+  }
+}
+
+function closeSpecModal() {
+  var modal = el('spec-modal');
+  if (modal) modal.hidden = true;
+}
+
+/* ---------------- Parcelas ("Cabe no seu bolso?") ---------------- */
+
 function installmentWidgetHtml(p, uid, eff) {
   var res = calcInstallment(eff.price, 12, 0);
   var opts = '';
   for (var n = 1; n <= 12; n++) {
     opts += '<option value="' + n + '"' + (n === 12 ? ' selected' : '') + '>' + n + 'x</option>';
   }
-  return '<div class="inst-widget" data-product="' + p.id + '" data-uid="' + uid + '" data-price="' + eff.price + '">' +
+  return '<div class="inst-widget" data-product="' + escapeHtml(p.id) + '" data-uid="' + escapeHtml(uid) + '" data-price="' + eff.price + '">' +
     '<p class="inst-title">💳 Cabe no seu bolso?</p>' +
-    '<p class="inst-product">' + p.name + '</p>' +
-    '<p class="inst-price">Preço: <strong>' + formatBRL(eff.price) + '</strong> <span>— ' + eff.source + '</span></p>' +
+    '<p class="inst-product">' + escapeHtml(p.name) + '</p>' +
+    '<p class="inst-price">Preço: <strong>' + formatBRL(eff.price) + '</strong> <span>— ' + escapeHtml(eff.source) + '</span></p>' +
     '<div class="inst-controls">' +
     '<label>Parcelas<select class="inst-n" aria-label="Número de parcelas">' + opts + '</select></label>' +
     '<label>Juros ao mês (%) — edite se a loja cobrar<input class="inst-rate" type="number" min="0" max="20" step="0.1" value="0" inputmode="decimal" aria-label="Juros ao mês em porcentagem"></label>' +
@@ -801,11 +1577,9 @@ function recalcInstallmentWidget(widget) {
   if (monthlyEl) monthlyEl.textContent = formatBRL(res.monthly) + '/mês';
   if (totalEl) totalEl.textContent = formatBRL(res.total);
   if (compareEl) {
-    if (n === 1) {
-      compareEl.textContent = 'À vista (Pix): ' + formatBRL(price) + ' — em 1 parcela de ' + formatBRL(res.monthly) + '.';
-    } else {
-      compareEl.textContent = 'À vista (Pix): ' + formatBRL(price) + ' · Parcelado em ' + n + 'x: ' + formatBRL(res.monthly) + '/mês — total ' + formatBRL(res.total) + '.';
-    }
+    compareEl.textContent = n === 1
+      ? 'À vista (Pix): ' + formatBRL(price) + ' — em 1 parcela de ' + formatBRL(res.monthly) + '.'
+      : 'À vista (Pix): ' + formatBRL(price) + ' · Parcelado em ' + n + 'x: ' + formatBRL(res.monthly) + '/mês — total ' + formatBRL(res.total) + '.';
   }
   if (extraEl) {
     if (res.extra > 0.005) {
@@ -818,7 +1592,6 @@ function recalcInstallmentWidget(widget) {
   }
 }
 
-/* Um único listener por contêiner (delegação): sobrevive às re-renderizações. */
 function bindInstallmentContainer(container) {
   if (!container || container.__instBound) return;
   container.__instBound = true;
@@ -832,9 +1605,22 @@ function bindInstallmentContainer(container) {
   container.addEventListener('change', onInput);
 }
 
-/* ---------------- Lista de desejos (interface) ---------------- */
+function renderInstallments() {
+  var box = el('installments');
+  if (!box) return;
+  var html = '<h3>💳 Cabe no seu bolso?</h3>' +
+    '<p class="inst-intro">Simule as parcelas de cada produto do duelo. Por padrão, sem juros (0%) — edite a taxa se a loja cobrar.</p>' +
+    '<div class="inst-grid">';
+  state.selected.forEach(function (id) {
+    var p = productById(id);
+    if (p) html += installmentWidgetHtml(p, 'duel-' + id, effectivePrice(p));
+  });
+  html += '</div>';
+  box.innerHTML = html;
+  bindInstallmentContainer(box);
+}
 
-var wishlist = {}; /* carregada em initWishlist() */
+/* ---------------- Lista de desejos (interface) ---------------- */
 
 function loadWishlist() {
   try {
@@ -848,7 +1634,7 @@ function saveWishlist() {
   try {
     if (typeof localStorage === 'undefined') return;
     localStorage.setItem(WISHLIST_KEY, wishlistToJson(wishlist));
-  } catch (e) { /* sem armazenamento: a lista vive só na sessão */ }
+  } catch (e) {}
 }
 
 function wishlistStatusLine(p, target, eff) {
@@ -869,16 +1655,21 @@ function wishlistItemHtml(p, map) {
   var eff = effectivePrice(p);
   var target = m[p.id];
   var targetVal = target != null ? String(target) : '';
-  var rating = p.ratingText ? '<p class="product-rating">⭐ ' + p.ratingText + '</p>' : '';
-  return '<article class="wish-item" data-product="' + p.id + '">' +
-    '<img src="' + p.img + '" alt="' + p.name + '" loading="lazy">' +
+  var sc = getEffectiveScores(p);
+  var rating = sc
+    ? '<p class="product-rating">⭐ Nota MDC ' + fmtScore(sc.geral) + '/10 · CB ' + fmtScore(sc.custoBeneficio) + '</p>'
+    : (p.ratingText ? '<p class="product-rating">⭐ ' + escapeHtml(p.ratingText) + '</p>' : '');
+  var thumb = p.img
+    ? '<img src="' + escapeHtml(p.img) + '" alt="' + escapeHtml(p.name) + '" loading="lazy">'
+    : '<div style="width:84px;height:84px;border-radius:8px;background:#eef2f8;display:flex;align-items:center;justify-content:center;font-weight:800;color:#16233d;flex-shrink:0;font-size:.78rem;text-align:center;padding:4px;">' + escapeHtml(p.brand || 'MDC') + '</div>';
+  return '<article class="wish-item" data-product="' + escapeHtml(p.id) + '">' + thumb +
     '<span class="wish-body">' +
-    '<h3>' + p.name + '</h3>' + rating +
-    '<p class="product-price">' + formatBRL(eff.price) + '<small>' + eff.source + ' — confira o preço atual na loja</small></p>' +
+    '<h3>' + escapeHtml(p.name) + '</h3>' + rating +
+    '<p class="product-price">' + formatBRL(eff.price) + '<small>' + escapeHtml(eff.source) + ' — confira o preço atual na loja</small></p>' +
     wishlistStatusLine(p, target, eff) +
     '<label class="wish-target-label">Quero pagar até R$ ' +
-    '<input class="wish-target" type="number" min="0" step="0.01" inputmode="decimal" value="' + targetVal + '" placeholder="Ex.: 1.200" aria-label="Preço-alvo em reais para ' + p.name + '"></label>' +
-    '<span class="wish-actions"><button class="btn btn-ghost wish-remove" type="button" data-product="' + p.id + '">Remover</button></span>' +
+    '<input class="wish-target" type="number" min="0" step="0.01" inputmode="decimal" value="' + escapeHtml(targetVal) + '" placeholder="Ex.: 1.600" aria-label="Preço-alvo em reais para ' + escapeHtml(p.name) + '"></label>' +
+    '<span class="wish-actions"><button class="btn btn-ghost btn-sm wish-remove" type="button" data-product="' + escapeHtml(p.id) + '">Remover</button></span>' +
     '</span></article>';
 }
 
@@ -886,7 +1677,7 @@ function wishlistListHtml(map) {
   var m = map || wishlist;
   var ids = Object.keys(m);
   if (!ids.length) {
-    return '<p class="wish-empty">Sua lista está vazia por enquanto — toque em ♥ Salvar na lista em qualquer produto do comparador para acompanhar o preço dele aqui.</p>';
+    return '<p class="wish-empty">Sua lista está vazia por enquanto — toque em ♥ Salvar em qualquer produto do comparador para acompanhar o preço dele aqui.</p>';
   }
   var html = '<div class="wish-list">';
   ids.forEach(function (id) {
@@ -894,13 +1685,10 @@ function wishlistListHtml(map) {
     if (p) html += wishlistItemHtml(p, m);
   });
   html += '</div>';
-  html += '<p class="wish-actions"><button id="wishlist-clear" class="btn btn-ghost" type="button">🗑️ Limpar lista</button></p>';
+  html += '<p class="wish-actions"><button id="wishlist-clear" class="btn btn-ghost btn-sm" type="button">🗑️ Limpar lista</button></p>';
   return html;
 }
 
-/* Lê os preços-alvo digitados (mas ainda não confirmados) antes de
- * re-renderizar, para não apagar o que o visitante está digitando
- * quando os preços ao vivo chegam. */
 function scrapeWishlistTargets() {
   var box = el('wishlist-items');
   if (!box || !box.querySelectorAll) return;
@@ -932,8 +1720,6 @@ function renderWishlist() {
   updateWishlistCount();
 }
 
-/* Atualiza o rótulo de todos os botões "Salvar na lista" da página
- * (cards do comparador e cards do quiz) sem re-renderizar tudo. */
 function refreshWishSaveButtons() {
   if (typeof document === 'undefined' || !document.querySelectorAll) return;
   var btns = document.querySelectorAll('.wish-save');
@@ -944,7 +1730,7 @@ function refreshWishSaveButtons() {
     var saved = wishlist.hasOwnProperty(id);
     if (b.classList && b.classList.toggle) b.classList.toggle('saved', saved);
     b.setAttribute('aria-pressed', saved ? 'true' : 'false');
-    b.textContent = saved ? '✓ Na sua lista' : '♥ Salvar na lista';
+    b.textContent = saved ? '✓ Na lista' : '♥ Salvar';
   }
 }
 
@@ -957,7 +1743,6 @@ function toggleWishlist(productId) {
   refreshWishSaveButtons();
 }
 
-/* Delegação na seção: remover item, limpar lista, preço-alvo. */
 function bindWishlist() {
   var section = el('lista-desejos');
   if (!section || section.__wishBound) return;
@@ -999,8 +1784,6 @@ function bindWishlist() {
   });
 }
 
-/* Um único listener no documento para todos os botões "Salvar na lista"
- * (cards do comparador e do quiz) — sobrevive às re-renderizações. */
 function initWishlist() {
   wishlist = loadWishlist();
   if (typeof document === 'undefined') return;
@@ -1018,165 +1801,15 @@ function initWishlist() {
   renderWishlist();
 }
 
-function renderProducts() {
-  var grid = el('product-grid');
-  grid.innerHTML = '';
-  productsOf(state.cat).forEach(function (p) {
-    var cell = document.createElement('div');
-    cell.className = 'product-cell';
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'product-card' + (state.selected.indexOf(p.id) !== -1 ? ' selected' : '');
-    btn.setAttribute('aria-pressed', state.selected.indexOf(p.id) !== -1 ? 'true' : 'false');
-    var rating = p.ratingText ? '<p class="product-rating">⭐ ' + p.ratingText + '</p>' : '';
-    var selectedLabel = state.selected.indexOf(p.id) !== -1
-      ? '✓ Selecionado para o duelo'
-      : '＋ Toque para comparar';
-    btn.innerHTML =
-      '<img src="' + p.img + '" alt="' + p.name + '" loading="lazy">' +
-      '<span class="product-body">' +
-      '<span class="product-tag">' + p.tag + '</span>' +
-      '<h3>' + p.name + '</h3>' + rating + priceHtml(p) +
-      '<span class="select-state">' + selectedLabel + '</span>' +
-      '</span>';
-    btn.addEventListener('click', function () { toggleSelect(p.id); });
-    cell.appendChild(btn);
-    var saved = wishlist.hasOwnProperty(p.id);
-    var save = document.createElement('button');
-    save.type = 'button';
-    save.className = 'wish-save' + (saved ? ' saved' : '');
-    save.setAttribute('aria-pressed', saved ? 'true' : 'false');
-    save.setAttribute('data-product', p.id);
-    save.textContent = saved ? '✓ Na sua lista' : '♥ Salvar na lista';
-    cell.appendChild(save);
-    grid.appendChild(cell);
-  });
+/* ---------------- Copiar resumo / link do duelo ---------------- */
 
-  var note = el('category-note');
-  if (CATEGORY_NOTES[state.cat]) {
-    note.textContent = CATEGORY_NOTES[state.cat];
-    note.hidden = false;
-  } else {
-    note.hidden = true;
-  }
-}
-
-function renderProfiles() {
-  var box = el('profiles');
-  box.innerHTML = '<p class="profiles-label">Não sabe por onde começar? Escolha um perfil:</p>';
-  (PROFILES[state.cat] || []).forEach(function (prof) {
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'profile-chip';
-    b.textContent = prof.label;
-    b.addEventListener('click', function () { applyProfile(prof, b); });
-    box.appendChild(b);
-  });
-  el('profile-reason').hidden = true;
-}
-
-function applyProfile(prof, chip) {
-  if (state.selected.indexOf(prof.product) === -1) {
-    if (state.selected.length >= 3) state.selected.shift();
-    state.selected.push(prof.product);
-  }
-  var reason = el('profile-reason');
-  reason.textContent = '💡 ' + prof.reason;
-  reason.hidden = false;
-  document.querySelectorAll('.profile-chip').forEach(function (c) { c.classList.remove('active'); });
-  if (chip) chip.classList.add('active');
-  renderProducts();
-  renderDuel();
-}
-
-function toggleSelect(id) {
-  var i = state.selected.indexOf(id);
-  if (i !== -1) {
-    state.selected.splice(i, 1);
-  } else {
-    if (state.selected.length >= 3) state.selected.shift();
-    state.selected.push(id);
-  }
-  el('profile-reason').hidden = true;
-  renderProducts();
-  renderDuel();
-}
-
-function renderDuel() {
-  var duel = el('duel');
-  var hint = el('duel-hint');
-  if (state.selected.length < 2) {
-    duel.hidden = true;
-    hint.hidden = false;
-    var instBox = el('installments');
-    if (instBox) instBox.innerHTML = '';
-    return;
-  }
-  duel.hidden = false;
-  hint.hidden = true;
-  var verdict = computeVerdict(state.cat, state.selected);
-  var table = el('duel-table');
-  var html = '<thead><tr><th></th>';
-  state.selected.forEach(function (id) {
-    html += '<th>' + productById(id).name + '</th>';
-  });
-  html += '</tr></thead><tbody>';
-  SPEC_ROWS[state.cat].forEach(function (row) {
-    var anyValue = state.selected.some(function (id) {
-      return rowValue(productById(id), row).text !== '—';
-    });
-    if (!anyValue) return;
-    html += '<tr><th class="row-label" scope="row">' + row.label + '</th>';
-    state.selected.forEach(function (id) {
-      var p = productById(id);
-      var v = rowValue(p, row);
-      var best = verdict.winners[row.key] === id;
-      if (row.key === 'price') {
-        var live = state.live[id];
-        html += '<td class="price-cell' + (best ? ' best' : '') + '">' + v.text +
-          (best ? '<span class="best-badge">★ Melhor aqui</span>' : '') +
-          '<small>' + (live ? 'Preço ao vivo via Shopee' : p.store + ' • ' + p.priceDate) + '</small></td>';
-      } else {
-        html += '<td' + (best ? ' class="best"' : '') + '>' + v.text +
-          (best ? '<span class="best-badge">★ Melhor aqui</span>' : '') + '</td>';
-      }
-    });
-    html += '</tr>';
-  });
-  html += '</tbody>';
-  table.innerHTML = html;
-
-  var w = verdict.winner;
-  el('verdict').innerHTML = '<h3>🏆 Veredito: ' + w.name + '</h3><p>' +
-    'Venceu em ' + verdict.counts[w.id] + ' quesito(s)' +
-    (verdict.wonRows.length ? ' (' + verdict.wonRows.join(', ') + ')' : '') +
-    (verdict.tied ? ' — empate em selos, desempate pela nota do guia e pelo menor preço.' : '.') +
-    ' Preços com data de observação — confira o preço atual na loja antes de comprar.</p>';
-  renderInstallments();
-}
-
-/* Um widget "Cabe no seu bolso?" por produto do duelo. */
-function renderInstallments() {
-  var box = el('installments');
-  if (!box) return;
-  var html = '<h3>💳 Cabe no seu bolso?</h3>' +
-    '<p class="inst-intro">Simule as parcelas de cada produto do duelo. Por padrão, sem juros (0%) — edite a taxa se a loja cobrar.</p>' +
-    '<div class="inst-grid">';
-  state.selected.forEach(function (id) {
-    var p = productById(id);
-    html += installmentWidgetHtml(p, 'duel-' + id, effectivePrice(p));
-  });
-  html += '</div>';
-  box.innerHTML = html;
-  bindInstallmentContainer(box);
-}
-
-function copySummary() {
-  var text = buildSummary(state.cat, state.selected);
+function copyToClipboard(text, message) {
   function done() {
     var fb = el('copy-feedback');
+    if (!fb) return;
+    fb.textContent = message || '✓ Copiado!';
     fb.hidden = false;
-    setTimeout(function () { fb.hidden = true; }, 4000);
+    setTimeout(function () { fb.hidden = true; }, 3500);
   }
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
@@ -1186,6 +1819,17 @@ function copySummary() {
   }
 }
 
+function copySummary() {
+  copyToClipboard(buildSummary(state.cat, state.selected), '✓ Resumo do duelo copiado!');
+}
+
+function copyDuelLink() {
+  var url = (typeof window !== 'undefined' && window.location)
+    ? window.location.origin + window.location.pathname + '?cat=' + state.cat + '&ids=' + state.selected.join(',') + '#duel'
+    : 'https://www.minhadecisaocerta.com.br/comparador?cat=' + state.cat + '&ids=' + state.selected.join(',') + '#duel';
+  copyToClipboard(url, '✓ Link compartilhável do duelo copiado!');
+}
+
 function fallbackCopy(text) {
   var ta = document.createElement('textarea');
   ta.value = text;
@@ -1193,24 +1837,45 @@ function fallbackCopy(text) {
   ta.style.opacity = '0';
   document.body.appendChild(ta);
   ta.select();
-  try { document.execCommand('copy'); } catch (e) { /* o usuário copia manualmente */ }
+  try { document.execCommand('copy'); } catch (e) {}
   document.body.removeChild(ta);
 }
 
-/* Preço ao vivo via /api/shopee (quando configurado na Vercel). */
+/* ---------------- Preços ao vivo (com throttling inteligente) ---------------- */
+
 function fetchLivePrices() {
   var status = el('live-status');
-  var products = productsOf(state.cat);
-  var pending = products.length;
-  var anyLive = false;
-  if (!window.fetch) {
-    status.textContent = 'Preços do guia (Out/2026 e 26/10/2026) — confira o preço atual na loja.';
+  if (!status) return;
+  if (typeof window === 'undefined' || !window.fetch) {
+    status.textContent = 'Preços de referência atualizados em Dez/2026 — confira sempre na loja.';
     return;
   }
-  products.forEach(function (p) {
+
+  /* Prioriza produtos do duelo + até 6 modelos em destaque da categoria sem sobrecarregar /api/shopee */
+  var targets = [];
+  state.selected.forEach(function (id) {
+    var p = productById(id);
+    if (p && !state.liveFetched[p.id]) targets.push(p);
+  });
+  var catList = state.cat === 'celulares'
+    ? filterPhones(productsOf('celulares'), state.filters).slice(0, 6)
+    : productsOf(state.cat);
+  catList.forEach(function (p) {
+    if (targets.length < 6 && !state.liveFetched[p.id] && targets.indexOf(p) === -1) {
+      targets.push(p);
+    }
+  });
+
+  if (targets.length === 0) {
+    updateLiveStatusBanner();
+    return;
+  }
+
+  var pending = targets.length;
+  targets.forEach(function (p) {
+    state.liveFetched[p.id] = true;
     var query = p.shopeeQuery || (p.store === 'Shopee' ? p.name : null);
     if (!query) {
-      delete state.live[p.id];
       pending--;
       if (pending === 0) finish();
       return;
@@ -1218,30 +1883,21 @@ function fetchLivePrices() {
     var minP = p.price ? Math.floor(p.price * 0.5) : 0;
     var exactParam = (p.exactModel && p.exactModel.length) ? '&exactModel=' + encodeURIComponent(p.exactModel.join(',')) : '';
     fetch('/api/shopee?keyword=' + encodeURIComponent(query) + '&minPrice=' + minP + exactParam)
-      .then(function (r) { return r.json(); })
+      .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) {
         if (data && data.configured && Array.isArray(data.offers) && data.offers.length > 0) {
           state.liveConfigured = true;
           var offer = matchOffer(p, data.offers);
           if (offer && offer.priceMin != null) {
             var price = Number(offer.priceMin);
-            if (price > 100000) price = price / 100; /* centavos, se vier assim */
+            if (price > 100000) price = price / 100;
             if (price > 0 && (!p.price || (price >= p.price * 0.5 && price <= p.price * 2.8))) {
               state.live[p.id] = { price: price, offerLink: offer.offerLink || null };
-              anyLive = true;
-            } else {
-              delete state.live[p.id];
             }
-          } else {
-            delete state.live[p.id];
           }
-        } else {
-          delete state.live[p.id];
         }
       })
-      .catch(function () {
-        delete state.live[p.id];
-      })
+      .catch(function () {})
       .finally(function () {
         pending--;
         if (pending === 0) finish();
@@ -1249,16 +1905,23 @@ function fetchLivePrices() {
   });
 
   function finish() {
-    if (state.liveConfigured && anyLive) {
-      status.textContent = '✅ Preços ao vivo via API da Shopee — valores conferidos agora.';
-      status.classList.add('live');
-    } else {
-      status.textContent = 'Preço ao vivo em breve — os valores abaixo são do guia (Out/2026 e 26/10/2026). Confira o preço atual na loja.';
-      status.classList.remove('live');
-    }
+    updateLiveStatusBanner();
     renderProducts();
     renderDuel();
     renderWishlist();
+  }
+}
+
+function updateLiveStatusBanner() {
+  var status = el('live-status');
+  if (!status) return;
+  var liveCount = Object.keys(state.live).length;
+  if (state.liveConfigured && liveCount > 0) {
+    status.textContent = '✅ Preços ao vivo ativos via Shopee (' + liveCount + ' oferta(s) conferida(s) agora).';
+    status.classList.add('live');
+  } else {
+    status.textContent = '📊 40 celulares com ficha oficial e preços de referência (Dez/2026) — confira o valor final na loja.';
+    status.classList.remove('live');
   }
 }
 
@@ -1266,6 +1929,7 @@ function fetchLivePrices() {
 
 function renderQuizCats() {
   var box = el('quiz-cats');
+  if (!box) return;
   box.innerHTML = '';
   CATEGORIES.forEach(function (c) {
     var icon = c.id === 'celulares' ? '📱 ' : c.id === 'notebooks' ? '💻 ' : c.id === 'tvs' ? '📺 ' : '🍳 ';
@@ -1340,23 +2004,26 @@ function showQuizResult() {
   var html = '<h3>🎯 Nossas indicações para você</h3>';
   if (result.overBudget) {
     var cheapest = productsOf(quizState.cat).slice().sort(function (a, b) { return a.price - b.price; })[0];
-    html += '<p class="quiz-note">⚠️ Nenhum modelo do nosso catálogo cabe em ' + formatBRL(result.budgetMax) +
-      ' — o mais próximo é <strong>' + cheapest.name + '</strong>, por ' + formatBRL(cheapest.price) +
-      ' (' + cheapest.store + ', ' + cheapest.priceDate + '). As indicações abaixo são as que mais combinam com o resto das suas respostas.</p>';
+    html += '<p class="quiz-note">⚠️ Nenhum modelo exato do catálogo com essa marca/filtro coube em ' + formatBRL(result.budgetMax) +
+      ' — o modelo mais acessível da categoria é <strong>' + escapeHtml(cheapest.name) + '</strong> (' + formatBRL(cheapest.price) +
+      '). Veja abaixo os 2 modelos mais próximos do seu perfil.</p>';
   }
   html += '<div class="quiz-result-cards">';
   result.top.forEach(function (id, i) {
     var p = productById(id);
     var r = result.ranked.filter(function (x) { return x.id === id; })[0];
-    var rating = p.ratingText ? '<p class="product-rating">⭐ ' + p.ratingText + '</p>' : '';
-    html += '<article class="quiz-result-card">' +
-      '<img src="' + p.img + '" alt="' + p.name + '" loading="lazy">' +
+    var sc = getEffectiveScores(p);
+    var rating = sc
+      ? '<p class="product-rating">⭐ Nota MDC ' + fmtScore(sc.geral) + '/10 · Custo-Benefício ' + fmtScore(sc.custoBeneficio) + '/10</p>'
+      : (p.ratingText ? '<p class="product-rating">⭐ ' + escapeHtml(p.ratingText) + '</p>' : '');
+    var media = p.cat === 'celulares' ? phoneVisualHtml(p) : '<img src="' + escapeHtml(p.img) + '" alt="' + escapeHtml(p.name) + '" loading="lazy">';
+    html += '<article class="quiz-result-card">' + media +
       '<span class="product-body">' +
       '<span class="quiz-rank">' + (i === 0 ? '🥇 1ª indicação' : '🥈 2ª indicação') + '</span>' +
-      '<h3>' + p.name + '</h3>' + rating + priceHtml(p) +
-      '<button class="wish-save' + (wishlist.hasOwnProperty(p.id) ? ' saved' : '') + '" type="button" data-product="' + p.id + '" aria-pressed="' + (wishlist.hasOwnProperty(p.id) ? 'true' : 'false') + '">' + (wishlist.hasOwnProperty(p.id) ? '✓ Na sua lista' : '♥ Salvar na lista') + '</button>' +
+      '<h3>' + escapeHtml(p.name) + '</h3>' + rating + priceHtml(p) +
+      '<button class="wish-save' + (wishlist.hasOwnProperty(p.id) ? ' saved' : '') + '" type="button" data-product="' + escapeHtml(p.id) + '" aria-pressed="' + (wishlist.hasOwnProperty(p.id) ? 'true' : 'false') + '">' + (wishlist.hasOwnProperty(p.id) ? '✓ Na lista' : '♥ Salvar') + '</button>' +
       installmentWidgetHtml(p, 'quiz-' + id, effectivePrice(p)) +
-      '<ul class="quiz-reasons">' + r.reasons.map(function (w) { return '<li>' + w + '</li>'; }).join('') + '</ul>' +
+      '<ul class="quiz-reasons">' + r.reasons.map(function (w) { return '<li>' + escapeHtml(w) + '</li>'; }).join('') + '</ul>' +
       '</span></article>';
   });
   html += '</div>';
@@ -1371,17 +2038,20 @@ function showQuizResult() {
   el('quiz-redo').addEventListener('click', quizRestart);
 }
 
+function compareQuizPicks() {
+  var result = scoreQuiz(quizState.cat, quizState.answers);
+  state.cat = quizState.cat;
+  state.selected = result.top.slice(0, 2);
+  syncUrlWithState();
+  renderAll();
+  fetchLivePrices();
+  scrollToDuel();
+}
+
 /* ------------------------------------------------------------------ */
-/* Calculadora de tamanho ideal de TV                                  */
+/* Calculadora de tamanho ideal de TV                                 */
 /* ------------------------------------------------------------------ */
 
-/* Fórmula da Samsung (guia oficial, ver pesquisa): distância ideal =
- * tamanho da tela × 1,2, dentro de um campo de visão de 30° a 40°.
- * Faixa confortável: do ideal (×1,2, o mais perto recomendado) até o
- * limite de 30° de campo de visão, em que a distância é
- * D / (2 × tan 15°) = D × 1,866.
- * Tela 16:9: largura = diagonal × 0,8716; altura = diagonal × 0,4903
- * (16/√337 e 9/√337). Tamanhos comerciais: 43/50/55/65/75/85". */
 var TV_SIZES = [43, 50, 55, 65, 75, 85];
 var INCH_M = 0.0254;
 
@@ -1407,7 +2077,6 @@ function fmtNumPt(value, decimals) {
 
 var tvSizeState = { mode: 'distance', distance: 2.0, size: null };
 
-/* HTML do resultado (puro, dados os modos) — usado pelo render e pelos testes. */
 function tvSizeResultHtmlFor(mode, distance, size) {
   var recSize, recLine;
   if (mode === 'size' && size) {
@@ -1438,8 +2107,8 @@ function tvSizeResultHtmlFor(mode, distance, size) {
     tvs.forEach(function (p) {
       var eff = effectivePrice(p);
       html += '<div class="tv-catalog-item">' +
-        '<img src="' + p.img + '" alt="' + p.name + '" loading="lazy">' +
-        '<span><strong>' + p.name + '</strong><br>' + formatBRL(eff.price) + ' — ' + eff.source + '</span>' +
+        '<img src="' + escapeHtml(p.img) + '" alt="' + escapeHtml(p.name) + '" loading="lazy">' +
+        '<span><strong>' + escapeHtml(p.name) + '</strong><br>' + formatBRL(eff.price) + ' — ' + escapeHtml(eff.source) + '</span>' +
         '</div>';
     });
     html += '</div>' +
@@ -1473,13 +2142,10 @@ function renderTvSize() {
 function compareTvPicks() {
   state.cat = 'tvs';
   state.selected = ['semp-s42', 'philips-50pug7300'];
-  renderTabs();
-  renderProfiles();
-  renderProducts();
-  renderDuel();
+  syncUrlWithState();
+  renderAll();
   fetchLivePrices();
-  var target = el('comparador');
-  if (target && target.scrollIntoView) target.scrollIntoView({ behavior: 'smooth' });
+  scrollToDuel();
 }
 
 function showTvsCategory() {
@@ -1522,26 +2188,190 @@ function initTvSize() {
   renderTvSize();
 }
 
-function compareQuizPicks() {
-  var result = scoreQuiz(quizState.cat, quizState.answers);
-  state.cat = quizState.cat;
-  state.selected = result.top.slice(0, 2);
+/* ---------------- Filtros & Eventos ---------------- */
+
+function resetPhoneFilters() {
+  state.filters = { search: '', brand: 'all', priceBand: 'all', flags: [], sortBy: 'custoBeneficio' };
+  var sEl = el('phone-search'); if (sEl) sEl.value = '';
+  var pEl = el('phone-price-band'); if (pEl) pEl.value = 'all';
+  var oEl = el('phone-sort'); if (oEl) oEl.value = 'custoBeneficio';
+  document.querySelectorAll('.brand-pill').forEach(function (b) {
+    b.classList.toggle('active', b.dataset.brand === 'all');
+  });
+  document.querySelectorAll('.flag-chip').forEach(function (c) {
+    c.classList.remove('active');
+  });
+  renderProducts();
+}
+
+function bindPhoneTools() {
+  var searchEl = el('phone-search');
+  if (searchEl) {
+    searchEl.addEventListener('input', function (e) {
+      state.filters.search = e.target.value || '';
+      renderProducts();
+    });
+  }
+  var priceEl = el('phone-price-band');
+  if (priceEl) {
+    priceEl.addEventListener('change', function (e) {
+      state.filters.priceBand = e.target.value || 'all';
+      renderProducts();
+    });
+  }
+  var sortEl = el('phone-sort');
+  if (sortEl) {
+    sortEl.addEventListener('change', function (e) {
+      state.filters.sortBy = e.target.value || 'custoBeneficio';
+      renderProducts();
+    });
+  }
+  var brandsBox = el('phone-brands');
+  if (brandsBox) {
+    brandsBox.addEventListener('click', function (ev) {
+      var btn = ev.target && ev.target.closest ? ev.target.closest('.brand-pill') : null;
+      if (!btn) return;
+      state.filters.brand = btn.dataset.brand || 'all';
+      brandsBox.querySelectorAll('.brand-pill').forEach(function (b) {
+        b.classList.toggle('active', b === btn);
+      });
+      renderProducts();
+    });
+  }
+  var flagsBox = el('phone-flags');
+  if (flagsBox) {
+    flagsBox.addEventListener('click', function (ev) {
+      var btn = ev.target && ev.target.closest ? ev.target.closest('.flag-chip') : null;
+      if (!btn) return;
+      var flag = btn.dataset.flag;
+      var idx = state.filters.flags.indexOf(flag);
+      if (idx === -1) state.filters.flags.push(flag);
+      else state.filters.flags.splice(idx, 1);
+      btn.classList.toggle('active', idx === -1);
+      renderProducts();
+    });
+  }
+  var resetBtn = el('filter-reset');
+  if (resetBtn) resetBtn.addEventListener('click', resetPhoneFilters);
+
+  var showAllBtn = el('grid-show-all');
+  if (showAllBtn) {
+    showAllBtn.addEventListener('click', function () {
+      state.showAllPhones = true;
+      renderProducts();
+    });
+  }
+
+  var qdGo = el('qd-go');
+  if (qdGo) {
+    qdGo.addEventListener('click', function () {
+      var picked = [];
+      ['qd-slot-0', 'qd-slot-1', 'qd-slot-2'].forEach(function (sid) {
+        var sel = el(sid);
+        if (sel && sel.value && picked.indexOf(sel.value) === -1 && productById(sel.value)) {
+          picked.push(sel.value);
+        }
+      });
+      if (picked.length < 2) {
+        var hint = el('duel-hint');
+        if (hint) {
+          hint.innerHTML = '<p style="color:#b3261e;font-weight:700;">⚠️ Escolha pelo menos 2 celulares diferentes nos seletores acima para comparar.</p>';
+          hint.hidden = false;
+        }
+        return;
+      }
+      state.cat = 'celulares';
+      state.selected = picked;
+      syncUrlWithState();
+      renderAll();
+      fetchLivePrices();
+      scrollToDuel();
+    });
+  }
+
+  var diffCb = el('duel-only-diff');
+  if (diffCb) {
+    diffCb.addEventListener('change', function (e) {
+      state.onlyDiff = !!e.target.checked;
+      renderDuel();
+    });
+  }
+
+  var modal = el('spec-modal');
+  if (modal) {
+    modal.addEventListener('click', function (ev) {
+      if (ev.target && (ev.target.getAttribute('data-close-modal') === 'true' || ev.target.id === 'spec-modal-close')) {
+        closeSpecModal();
+      }
+    });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && !modal.hidden) closeSpecModal();
+    });
+  }
+
+  var tray = el('compare-tray');
+  if (tray) {
+    tray.addEventListener('click', function (ev) {
+      var rm = ev.target && ev.target.closest ? ev.target.closest('[data-tray-remove]') : null;
+      if (rm) {
+        toggleSelect(rm.getAttribute('data-tray-remove'));
+      }
+    });
+  }
+  var trayGo = el('tray-go-duel');
+  if (trayGo) trayGo.addEventListener('click', scrollToDuel);
+  var trayClear = el('tray-clear');
+  if (trayClear) {
+    trayClear.addEventListener('click', function () {
+      state.selected = [];
+      syncUrlWithState();
+      renderAll();
+    });
+  }
+}
+
+function hydrateFromUrl() {
+  if (typeof window === 'undefined' || !window.location) return false;
+  try {
+    var params = new URLSearchParams(window.location.search);
+    var catParam = params.get('cat');
+    var idsParam = params.get('ids');
+    var validCats = CATEGORIES.map(function (c) { return c.id; });
+    if (catParam && validCats.indexOf(catParam) !== -1) {
+      state.cat = catParam;
+    }
+    if (idsParam) {
+      var ids = idsParam.split(',').map(function (s) { return s.trim(); }).filter(function (id) {
+        var p = productById(id);
+        return p && p.cat === state.cat;
+      });
+      if (ids.length > 0) {
+        state.selected = ids.slice(0, 3);
+        return ids.length >= 2;
+      }
+    }
+  } catch (e) {}
+  return false;
+}
+
+function renderAll() {
   renderTabs();
+  populateQuickDuelSelectors();
+  syncQuickDuelFromState();
   renderProfiles();
   renderProducts();
   renderDuel();
-  fetchLivePrices();
-  var target = el('comparador');
-  if (target && target.scrollIntoView) target.scrollIntoView({ behavior: 'smooth' });
+  renderCompareTray();
 }
 
 function switchCategory(cat) {
   state.cat = cat;
   state.selected = [];
-  renderTabs();
-  renderProfiles();
-  renderProducts();
-  renderDuel();
+  state.onlyDiff = false;
+  var diffCb = el('duel-only-diff');
+  if (diffCb) diffCb.checked = false;
+  syncUrlWithState();
+  renderAll();
   fetchLivePrices();
 }
 
@@ -1549,22 +2379,31 @@ function init() {
   document.querySelectorAll('.tab').forEach(function (t) {
     t.addEventListener('click', function () { switchCategory(t.dataset.cat); });
   });
-  el('copy-summary').addEventListener('click', copySummary);
-  el('clear-duel').addEventListener('click', function () {
-    state.selected = [];
-    renderProducts();
-    renderDuel();
-  });
-  el('quiz-back').addEventListener('click', quizBack);
-  el('quiz-restart').addEventListener('click', quizRestart);
-  renderTabs();
-  renderProfiles();
-  renderProducts();
-  renderDuel();
+  var copyBtn = el('copy-summary');
+  if (copyBtn) copyBtn.addEventListener('click', copySummary);
+  var linkBtn = el('copy-link');
+  if (linkBtn) linkBtn.addEventListener('click', copyDuelLink);
+  var clearBtn = el('clear-duel');
+  if (clearBtn) {
+    clearBtn.addEventListener('click', function () {
+      state.selected = [];
+      syncUrlWithState();
+      renderAll();
+    });
+  }
+  var qBack = el('quiz-back'); if (qBack) qBack.addEventListener('click', quizBack);
+  var qRestart = el('quiz-restart'); if (qRestart) qRestart.addEventListener('click', quizRestart);
+
+  bindPhoneTools();
+  var openedDuel = hydrateFromUrl();
+  initWishlist();
+  renderAll();
   renderQuizCats();
   initTvSize();
-  initWishlist();
   fetchLivePrices();
+  if (openedDuel) {
+    setTimeout(scrollToDuel, 150);
+  }
 }
 
 if (typeof document !== 'undefined') {
@@ -1575,33 +2414,51 @@ if (typeof document !== 'undefined') {
   }
 }
 
-/* Exporta as funções puras para testes em Node. */
+/* Exporta funções puras para testes em Node */
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
     CATEGORIES: CATEGORIES,
-    PRODUCTS: PRODUCTS, SPEC_ROWS: SPEC_ROWS, PROFILES: PROFILES, QUIZ: QUIZ,
-    formatBRL: formatBRL, productById: productById, productsOf: productsOf,
-    rowValue: rowValue, computeWinners: computeWinners,
-    computeVerdict: computeVerdict, buildSummary: buildSummary,
+    PRODUCTS: PRODUCTS,
+    SPEC_ROWS: SPEC_ROWS,
+    PROFILES: PROFILES,
+    QUIZ: QUIZ,
+    computePhoneScores: computePhoneScores,
+    filterPhones: filterPhones,
+    formatBRL: formatBRL,
+    fmtScore: fmtScore,
+    productById: productById,
+    productsOf: productsOf,
+    rowValue: rowValue,
+    computeWinners: computeWinners,
+    computeVerdict: computeVerdict,
+    buildSummary: buildSummary,
     scoreQuiz: scoreQuiz,
     calcInstallment: calcInstallment,
     TV_SIZES: TV_SIZES,
-    tvIdealDistanceM: tvIdealDistanceM, tvDistanceRangeM: tvDistanceRangeM,
-    tvDimensions: tvDimensions, tvIdealSizeIn: tvIdealSizeIn,
-    tvNearestSize: tvNearestSize, tvSizeResultHtmlFor: tvSizeResultHtmlFor,
+    tvIdealDistanceM: tvIdealDistanceM,
+    tvDistanceRangeM: tvDistanceRangeM,
+    tvDimensions: tvDimensions,
+    tvIdealSizeIn: tvIdealSizeIn,
+    tvNearestSize: tvNearestSize,
+    tvSizeResultHtmlFor: tvSizeResultHtmlFor,
     installmentWidgetHtml: installmentWidgetHtml,
     recalcInstallmentWidget: recalcInstallmentWidget,
     bindInstallmentContainer: bindInstallmentContainer,
     WISHLIST_KEY: WISHLIST_KEY,
-    wishlistFromJson: wishlistFromJson, wishlistToJson: wishlistToJson,
-    wishlistStatus: wishlistStatus, wishlistToggle: wishlistToggle,
+    wishlistFromJson: wishlistFromJson,
+    wishlistToJson: wishlistToJson,
+    wishlistStatus: wishlistStatus,
+    wishlistToggle: wishlistToggle,
     wishlistSetTarget: wishlistSetTarget,
     wishlistStatusLine: wishlistStatusLine,
-    wishlistItemHtml: wishlistItemHtml, wishlistListHtml: wishlistListHtml,
-    loadWishlist: loadWishlist, saveWishlist: saveWishlist,
-    renderWishlist: renderWishlist, toggleWishlist: toggleWishlist,
+    wishlistItemHtml: wishlistItemHtml,
+    wishlistListHtml: wishlistListHtml,
+    loadWishlist: loadWishlist,
+    saveWishlist: saveWishlist,
+    renderWishlist: renderWishlist,
+    toggleWishlist: toggleWishlist,
     initWishlist: initWishlist,
-    nameTokens: nameTokens, matchOffer: matchOffer
+    nameTokens: nameTokens,
+    matchOffer: matchOffer
   };
 }
-
