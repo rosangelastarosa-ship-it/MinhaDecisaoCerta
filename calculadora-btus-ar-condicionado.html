@@ -725,23 +725,58 @@
         if (!escolhido) {
           resultadoDicaEl.innerHTML = `<strong>Ambiente amplo (${fmtNum(totalBtus)} BTUs):</strong> acima de 30.000 BTUs, muitas vezes vale mais a pena instalar <strong>dois Splits Inverter</strong> (por exemplo, dois de 18.000 BTUs) para distribuir melhor o ar frio e economizar energia.`;
           if (btuModelsTitleEl && btuModelsListEl && ctaBtuPrimaryEl) {
-            btuModelsTitleEl.textContent = '🏆 Recomendação para ambientes acima de 30.000 BTUs';
+            btuModelsTitleEl.textContent = '🏆 3 linhas Inverter recomendadas (ex.: 2× 18.000 BTUs)';
+            btuModelsListEl.style.listStyle = 'none';
+            btuModelsListEl.style.paddingLeft = '0';
             btuModelsListEl.innerHTML = `
-              <li><strong>2× Splits Inverter de 18.000 BTUs:</strong> distribuição mais uniforme do ar frio em salas grandes.</li>
-              <li><strong>Linhas recomendadas:</strong> LG Dual Inverter Voice, Midea AI Ecomaster ou Daikin Inverter.</li>
+              <li style="margin-bottom:0.65rem;padding-bottom:0.65rem;border-bottom:1px solid #e2e8f0;">
+                <strong>LG Dual Inverter Voice 18.000 BTUs:</strong> silêncio e controle ativo de energia.<br>
+                <a href="https://www.amazon.com.br/s?k=ar+condicionado+18000+btus+inverter+LG+Dual+Inverter&tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" style="display:inline-block;margin-top:5px;padding:5px 10px;border-radius:7px;background:#f59e0b;color:#0f172a;font-weight:800;font-size:0.8rem;text-decoration:none;">Ver na Amazon →</a>
+              </li>
+              <li style="margin-bottom:0.65rem;padding-bottom:0.65rem;border-bottom:1px solid #e2e8f0;">
+                <strong>Midea AI Ecomaster 18.000 BTUs:</strong> foco em eficiência energética e Wi-Fi.<br>
+                <a href="https://www.amazon.com.br/s?k=ar+condicionado+18000+btus+inverter+Midea+Ecomaster&tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" style="display:inline-block;margin-top:5px;padding:5px 10px;border-radius:7px;background:#f59e0b;color:#0f172a;font-weight:800;font-size:0.8rem;text-decoration:none;">Ver na Amazon →</a>
+              </li>
+              <li>
+                <strong>Samsung WindFree 18.000 BTUs:</strong> conforto térmico sem vento direto.<br>
+                <a href="https://www.amazon.com.br/s?k=ar+condicionado+18000+btus+inverter+Samsung+WindFree&tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" style="display:inline-block;margin-top:5px;padding:5px 10px;border-radius:7px;background:#f59e0b;color:#0f172a;font-weight:800;font-size:0.8rem;text-decoration:none;">Ver na Amazon →</a>
+              </li>
             `;
-            ctaBtuPrimaryEl.textContent = 'Ver comparativo de Ar-Condicionados Inverter 2026 →';
+            ctaBtuPrimaryEl.href = '/artigo-melhor-ar-condicionado-inverter';
+            ctaBtuPrimaryEl.textContent = 'Ver comparativo de Ar-Condicionados Inverter 2027 →';
           }
         } else {
           resultadoDicaEl.innerHTML = `<strong>Dica prática:</strong> como a carga estimada ficou em <strong>${fmtNum(totalBtus)} BTUs</strong>, o ideal é escolher um modelo de <strong>${escolhido.label}</strong> (Inverter com gás R-32 e Selo A). Confira se o ponto elétrico do local é <strong>220V</strong>.`;
           if (btuModelsTitleEl && btuModelsListEl && ctaBtuPrimaryEl) {
-            btuModelsTitleEl.textContent = `🏆 Modelos Inverter mais indicados em ${escolhido.label}`;
+            const btuNum = escolhido.btu;
+            const shpMidea = btuNum === 9000 ? 'https://s.shopee.com.br/7fc2fCdz2D' : '';
+            const shpLg = btuNum === 9000 ? 'https://s.shopee.com.br/6L6f4kEGFs' : '';
+            const shpSamsung = btuNum === 9000 ? 'https://s.shopee.com.br/60Tokk5jRK' : (btuNum === 12000 ? 'https://s.shopee.com.br/3g5ttrAwp4' : '');
+            const btnStyleAmz = 'display:inline-block;margin:5px 6px 0 0;padding:5px 10px;border-radius:7px;background:#f59e0b;color:#0f172a;font-weight:800;font-size:0.8rem;text-decoration:none;';
+            const btnStyleShp = 'display:inline-block;margin:5px 0 0 0;padding:5px 10px;border-radius:7px;background:#ee4d2d;color:#ffffff;font-weight:800;font-size:0.8rem;text-decoration:none;';
+
+            btuModelsTitleEl.textContent = `🏆 Para os ${escolhido.label} que você calculou — 3 opções Inverter (preços mudam na loja)`;
+            btuModelsListEl.style.listStyle = 'none';
+            btuModelsListEl.style.paddingLeft = '0';
             btuModelsListEl.innerHTML = `
-              <li><strong>Midea AI Ecomaster ${escolhido.label}:</strong> foco em economia máxima na conta de luz (gás R-32).</li>
-              <li><strong>LG Dual Inverter Voice ${escolhido.label}:</strong> equilíbrio em silêncio, app ThinQ e assistência no Brasil.</li>
-              <li><strong>Samsung WindFree ${escolhido.label}:</strong> conforto sem vento gelado direto (ideal para quartos).</li>
+              <li style="margin-bottom:0.65rem;padding-bottom:0.65rem;border-bottom:1px solid #e2e8f0;">
+                <strong>1. Midea AI Ecomaster ${escolhido.label}:</strong> foco em economia na conta de luz e Wi-Fi.<br>
+                <a href="https://www.amazon.com.br/s?k=ar+condicionado+${btuNum}+btus+inverter+Midea+AI+Ecomaster&tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" style="${btnStyleAmz}">Ver na Amazon →</a>
+                ${shpMidea ? `<a href="${shpMidea}" target="_blank" rel="nofollow sponsored noopener noreferrer" style="${btnStyleShp}">🛍️ Ver na Shopee</a>` : ''}
+              </li>
+              <li style="margin-bottom:0.65rem;padding-bottom:0.65rem;border-bottom:1px solid #e2e8f0;">
+                <strong>2. LG Dual Inverter Voice ${escolhido.label}:</strong> silêncio no quarto e controle de energia no app ThinQ.<br>
+                <a href="https://www.amazon.com.br/s?k=ar+condicionado+${btuNum}+btus+inverter+LG+Dual+Inverter+Voice&tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" style="${btnStyleAmz}">Ver na Amazon →</a>
+                ${shpLg ? `<a href="${shpLg}" target="_blank" rel="nofollow sponsored noopener noreferrer" style="${btnStyleShp}">🛍️ Ver na Shopee</a>` : ''}
+              </li>
+              <li>
+                <strong>3. Samsung WindFree ${escolhido.label}:</strong> resfriamento suave sem vento gelado direto.<br>
+                <a href="https://www.amazon.com.br/s?k=ar+condicionado+${btuNum}+btus+inverter+Samsung+WindFree&tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" style="${btnStyleAmz}">Ver na Amazon →</a>
+                ${shpSamsung ? `<a href="${shpSamsung}" target="_blank" rel="nofollow sponsored noopener noreferrer" style="${btnStyleShp}">🛍️ Ver na Shopee</a>` : ''}
+              </li>
             `;
-            ctaBtuPrimaryEl.textContent = `Ver melhores Inverter de ${escolhido.label} →`;
+            ctaBtuPrimaryEl.href = btuNum === 9000 ? '/artigo-melhor-ar-condicionado-9000-btus-inverter-2027' : '/artigo-melhor-ar-condicionado-inverter';
+            ctaBtuPrimaryEl.textContent = `Ver guia completo de ${escolhido.label} Inverter →`;
           }
         }
 
