@@ -497,7 +497,7 @@
           <strong>Dica prática:</strong> como seu cálculo ficou em 10.200 BTUs, escolha <strong>12.000 BTUs</strong>. Antes de comprar, confira se o ponto de instalação é <strong>220V</strong> (padrão da maioria dos Splits Inverter).
         </div>
 
-        <div class="energy-box">
+        <div class="energy-box" id="energy-box">
           <h3>⚡ Estimativa mensal na conta de luz (<span id="energy-hours-label">8h/dia</span>)</h3>
           <div class="energy-compare">
             <div class="energy-pill inverter">
@@ -658,6 +658,7 @@
       const btuModelsTitleEl = document.getElementById('btu-models-title');
       const btuModelsListEl = document.getElementById('btu-models-list');
       const ctaBtuPrimaryEl = document.getElementById('cta-btu-primary');
+      const energyBoxEl = document.getElementById('energy-box');
       const copiarBtn = document.getElementById('copiar-resumo-btn');
 
       let state = {
@@ -705,7 +706,7 @@
           kwhInv = escolhido.kwhHoraInv;
           kwhConv = escolhido.kwhHoraConv;
         } else {
-          textoComercial = '30.000+ BTUs (ou 2 aparelhos)';
+          textoComercial = 'Acima de 30.000 BTUs (dimensionamento profissional)';
         }
 
         areaDisplay.textContent = state.area + ' m²';
@@ -722,76 +723,79 @@
         }
         breakdownListEl.innerHTML = itemsHtml;
 
+        const horas = Math.min(24, Math.max(1, state.horasDia || 8));
+        const tarifa = Math.min(3, Math.max(0.2, state.tarifa || 0.95));
+
         if (!escolhido) {
-          resultadoDicaEl.innerHTML = `<strong>Ambiente amplo (${fmtNum(totalBtus)} BTUs):</strong> acima de 30.000 BTUs, muitas vezes vale mais a pena instalar <strong>dois Splits Inverter</strong> (por exemplo, dois de 18.000 BTUs) para distribuir melhor o ar frio e economizar energia.`;
+          resultadoDicaEl.innerHTML = `<strong>Ambiente amplo (${fmtNum(totalBtus)} BTUs):</strong> acima de 30.000 BTUs, recomendamos <strong>dimensionamento profissional no local</strong> com técnico ou engenheiro de climatização para definir a combinação correta de equipamentos (split múltiplo, multi-split, piso-teto ou cassete) e a infraestrutura elétrica.`;
+          if (energyBoxEl) {
+            energyBoxEl.style.display = 'none';
+          }
           if (btuModelsTitleEl && btuModelsListEl && ctaBtuPrimaryEl) {
-            btuModelsTitleEl.textContent = '🏆 3 linhas Inverter recomendadas (ex.: 2× 18.000 BTUs)';
-            btuModelsListEl.style.listStyle = 'none';
-            btuModelsListEl.style.paddingLeft = '0';
+            btuModelsTitleEl.textContent = '📐 Projeto acima de 30.000 BTUs — Dimensionamento profissional';
+            btuModelsListEl.style.listStyle = 'disc';
+            btuModelsListEl.style.paddingLeft = '1.15rem';
             btuModelsListEl.innerHTML = `
-              <li style="margin-bottom:0.65rem;padding-bottom:0.65rem;border-bottom:1px solid #e2e8f0;">
-                <strong>LG Dual Inverter Voice 18.000 BTUs:</strong> silêncio e controle ativo de energia.<br>
-                <a href="https://www.amazon.com.br/s?k=ar+condicionado+18000+btus+inverter+LG+Dual+Inverter&tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" style="display:inline-block;margin-top:5px;padding:5px 10px;border-radius:7px;background:#f59e0b;color:#0f172a;font-weight:800;font-size:0.8rem;text-decoration:none;">Ver na Amazon →</a>
-              </li>
-              <li style="margin-bottom:0.65rem;padding-bottom:0.65rem;border-bottom:1px solid #e2e8f0;">
-                <strong>Midea AI Ecomaster 18.000 BTUs:</strong> foco em eficiência energética e Wi-Fi.<br>
-                <a href="https://www.amazon.com.br/s?k=ar+condicionado+18000+btus+inverter+Midea+Ecomaster&tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" style="display:inline-block;margin-top:5px;padding:5px 10px;border-radius:7px;background:#f59e0b;color:#0f172a;font-weight:800;font-size:0.8rem;text-decoration:none;">Ver na Amazon →</a>
-              </li>
-              <li>
-                <strong>Samsung WindFree 18.000 BTUs:</strong> conforto térmico sem vento direto.<br>
-                <a href="https://www.amazon.com.br/s?k=ar+condicionado+18000+btus+inverter+Samsung+WindFree&tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" style="display:inline-block;margin-top:5px;padding:5px 10px;border-radius:7px;background:#f59e0b;color:#0f172a;font-weight:800;font-size:0.8rem;text-decoration:none;">Ver na Amazon →</a>
-              </li>
+              <li><strong>Avaliação técnica obrigatória:</strong> acima de 30.000 BTUs, pé-direito, insolação das janelas e layout influenciam diretamente o número e o tipo de evaporadoras.</li>
+              <li><strong>Consumo mensal sob medida:</strong> a estimativa na conta de luz só é confiável após o técnico definir a configuração exata dos equipamentos.</li>
             `;
             ctaBtuPrimaryEl.href = '/artigo-melhor-ar-condicionado-inverter';
-            ctaBtuPrimaryEl.textContent = 'Ver comparativo de Ar-Condicionados Inverter 2027 →';
+            ctaBtuPrimaryEl.textContent = 'Ver guia de Ar-Condicionados Inverter 2027 →';
           }
+          state.lastSummary = `Calculadora de BTUs (Minha Decisão Certa): ambiente de ${state.area} m², ${state.btuPorM2 === 800 ? 'sol forte à tarde' : 'sombra/sol manhã'}, ${state.pessoas} pessoa(s) e ${state.eletronicos} eletrônico(s) -> Carga estimada: ${fmtNum(totalBtus)} BTUs | Recomendado: ${textoComercial}. Consumo mensal depende da configuração definida por um profissional. Calcule em https://www.minhadecisaocerta.com.br/calculadora-btus-ar-condicionado`;
         } else {
           resultadoDicaEl.innerHTML = `<strong>Dica prática:</strong> como a carga estimada ficou em <strong>${fmtNum(totalBtus)} BTUs</strong>, o ideal é escolher um modelo de <strong>${escolhido.label}</strong> (Inverter com gás R-32 e Selo A). Confira se o ponto elétrico do local é <strong>220V</strong>.`;
+          if (energyBoxEl) {
+            energyBoxEl.style.display = '';
+          }
           if (btuModelsTitleEl && btuModelsListEl && ctaBtuPrimaryEl) {
-            const btuNum = escolhido.btu;
+            const btuNum = escolhido.btus;
             const shpMidea = btuNum === 9000 ? 'https://s.shopee.com.br/7fc2fCdz2D' : '';
             const shpLg = btuNum === 9000 ? 'https://s.shopee.com.br/6L6f4kEGFs' : '';
             const shpSamsung = btuNum === 9000 ? 'https://s.shopee.com.br/60Tokk5jRK' : (btuNum === 12000 ? 'https://s.shopee.com.br/3g5ttrAwp4' : '');
             const btnStyleAmz = 'display:inline-block;margin:5px 6px 0 0;padding:5px 10px;border-radius:7px;background:#f59e0b;color:#0f172a;font-weight:800;font-size:0.8rem;text-decoration:none;';
             const btnStyleShp = 'display:inline-block;margin:5px 0 0 0;padding:5px 10px;border-radius:7px;background:#ee4d2d;color:#ffffff;font-weight:800;font-size:0.8rem;text-decoration:none;';
 
+            const mideaLabel = btuNum === 30000 ? `Midea Inverter ${escolhido.label}` : `Midea AI Ecomaster ${escolhido.label}`;
+            const mideaQuery = btuNum === 30000 ? `ar+condicionado+${btuNum}+btus+inverter+Midea` : `ar+condicionado+${btuNum}+btus+inverter+Midea+AI+Ecomaster`;
+            const samsungLabel = btuNum === 30000 ? `Samsung Digital Inverter ${escolhido.label}` : `Samsung WindFree ${escolhido.label}`;
+            const samsungQuery = btuNum === 30000 ? `ar+condicionado+${btuNum}+btus+inverter+Samsung` : `ar+condicionado+${btuNum}+btus+inverter+Samsung+WindFree`;
+
             btuModelsTitleEl.textContent = `🏆 Para os ${escolhido.label} que você calculou — 3 opções Inverter (preços mudam na loja)`;
             btuModelsListEl.style.listStyle = 'none';
             btuModelsListEl.style.paddingLeft = '0';
             btuModelsListEl.innerHTML = `
               <li style="margin-bottom:0.65rem;padding-bottom:0.65rem;border-bottom:1px solid #e2e8f0;">
-                <strong>1. Midea AI Ecomaster ${escolhido.label}:</strong> foco em economia na conta de luz e Wi-Fi.<br>
-                <a href="https://www.amazon.com.br/s?k=ar+condicionado+${btuNum}+btus+inverter+Midea+AI+Ecomaster&tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" style="${btnStyleAmz}">Ver na Amazon →</a>
+                <strong>1. ${mideaLabel}:</strong> foco em economia na conta de luz e eficiência Inverter.<br>
+                <a href="https://www.amazon.com.br/s?k=${mideaQuery}&tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" style="${btnStyleAmz}">Ver na Amazon →</a>
                 ${shpMidea ? `<a href="${shpMidea}" target="_blank" rel="nofollow sponsored noopener noreferrer" style="${btnStyleShp}">🛍️ Ver na Shopee</a>` : ''}
               </li>
               <li style="margin-bottom:0.65rem;padding-bottom:0.65rem;border-bottom:1px solid #e2e8f0;">
-                <strong>2. LG Dual Inverter Voice ${escolhido.label}:</strong> silêncio no quarto e controle de energia no app ThinQ.<br>
+                <strong>2. LG Dual Inverter Voice ${escolhido.label}:</strong> silêncio e controle de energia no app ThinQ.<br>
                 <a href="https://www.amazon.com.br/s?k=ar+condicionado+${btuNum}+btus+inverter+LG+Dual+Inverter+Voice&tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" style="${btnStyleAmz}">Ver na Amazon →</a>
                 ${shpLg ? `<a href="${shpLg}" target="_blank" rel="nofollow sponsored noopener noreferrer" style="${btnStyleShp}">🛍️ Ver na Shopee</a>` : ''}
               </li>
               <li>
-                <strong>3. Samsung WindFree ${escolhido.label}:</strong> resfriamento suave sem vento gelado direto.<br>
-                <a href="https://www.amazon.com.br/s?k=ar+condicionado+${btuNum}+btus+inverter+Samsung+WindFree&tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" style="${btnStyleAmz}">Ver na Amazon →</a>
+                <strong>3. ${samsungLabel}:</strong> conforto térmico e assistência ampla no Brasil.<br>
+                <a href="https://www.amazon.com.br/s?k=${samsungQuery}&tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" style="${btnStyleAmz}">Ver na Amazon →</a>
                 ${shpSamsung ? `<a href="${shpSamsung}" target="_blank" rel="nofollow sponsored noopener noreferrer" style="${btnStyleShp}">🛍️ Ver na Shopee</a>` : ''}
               </li>
             `;
             ctaBtuPrimaryEl.href = btuNum === 9000 ? '/artigo-melhor-ar-condicionado-9000-btus-inverter-2027' : '/artigo-melhor-ar-condicionado-inverter';
             ctaBtuPrimaryEl.textContent = `Ver guia completo de ${escolhido.label} Inverter →`;
           }
+
+          const mensalInv = kwhInv * horas * 30 * tarifa;
+          const mensalConv = kwhConv * horas * 30 * tarifa;
+          const economiaAno = Math.max(0, (mensalConv - mensalInv) * 12);
+
+          energyHoursLabel.textContent = horas + 'h/dia';
+          custoInverterEl.textContent = fmtBRL(mensalInv) + '/mês';
+          custoConvencionalEl.textContent = fmtBRL(mensalConv) + '/mês';
+          economiaAnualEl.textContent = 'Economia estimada com Inverter: ~' + fmtBRL(economiaAno) + '/ano';
+
+          state.lastSummary = `Calculadora de BTUs (Minha Decisão Certa): ambiente de ${state.area} m², ${state.btuPorM2 === 800 ? 'sol forte à tarde' : 'sombra/sol manhã'}, ${state.pessoas} pessoa(s) e ${state.eletronicos} eletrônico(s) -> Carga estimada: ${fmtNum(totalBtus)} BTUs | Recomendado: ${textoComercial}. Gasto estimado (${horas}h/dia): ${fmtBRL(mensalInv)}/mês no Inverter. Calcule em https://www.minhadecisaocerta.com.br/calculadora-btus-ar-condicionado`;
         }
-
-        const horas = Math.min(24, Math.max(1, state.horasDia || 8));
-        const tarifa = Math.min(3, Math.max(0.2, state.tarifa || 0.95));
-        const mensalInv = kwhInv * horas * 30 * tarifa;
-        const mensalConv = kwhConv * horas * 30 * tarifa;
-        const economiaAno = Math.max(0, (mensalConv - mensalInv) * 12);
-
-        energyHoursLabel.textContent = horas + 'h/dia';
-        custoInverterEl.textContent = fmtBRL(mensalInv) + '/mês';
-        custoConvencionalEl.textContent = fmtBRL(mensalConv) + '/mês';
-        economiaAnualEl.textContent = 'Economia estimada com Inverter: ~' + fmtBRL(economiaAno) + '/ano';
-
-        state.lastSummary = `Calculadora de BTUs (Minha Decisão Certa): ambiente de ${state.area} m², ${state.btuPorM2 === 800 ? 'sol forte à tarde' : 'sombra/sol manhã'}, ${state.pessoas} pessoa(s) e ${state.eletronicos} eletrônico(s) -> Carga estimada: ${fmtNum(totalBtus)} BTUs | Recomendado: ${textoComercial}. Gasto estimado (${horas}h/dia): ${fmtBRL(mensalInv)}/mês no Inverter. Calcule em https://www.minhadecisaocerta.com.br/calculadora-btus-ar-condicionado`;
       }
 
       areaSlider.addEventListener('input', function () {
