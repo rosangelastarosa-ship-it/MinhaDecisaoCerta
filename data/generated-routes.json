@@ -1,11 +1,13 @@
 {
-  "generatedAt": "2026-12-24T15:50:00.729Z",
+  "generatedAt": "2026-12-24T16:01:25.568Z",
   "phonesCount": 40,
   "duelsCount": 30,
   "tvsCount": 25,
   "tvDuelsCount": 20,
   "bikesCount": 17,
   "bikeDuelsCount": 15,
+  "washersCount": 15,
+  "washerDuelsCount": 15,
   "routes": [
     {
       "url": "https://www.minhadecisaocerta.com.br/celular/galaxy-a06-5g",
@@ -886,6 +888,186 @@
     {
       "url": "https://www.minhadecisaocerta.com.br/comparar-bicicleta/caloi-evibe-rush-eletrica-vs-oggi-hacker-sport-21v",
       "relPath": "comparar-bicicleta/caloi-evibe-rush-eletrica-vs-oggi-hacker-sport-21v/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/lavadora/midea-healthguard-11kg",
+      "relPath": "lavadora/midea-healthguard-11kg/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/lavadora/lg-vc4-12kg-ai-dd",
+      "relPath": "lavadora/lg-vc4-12kg-ai-dd/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/lavadora/samsung-wd11a-ecobubble",
+      "relPath": "lavadora/samsung-wd11a-ecobubble/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/lavadora/philco-12kg-inverter",
+      "relPath": "lavadora/philco-12kg-inverter/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/lavadora/midea-storm-wash-13kg",
+      "relPath": "lavadora/midea-storm-wash-13kg/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/lavadora/colormaq-15kg",
+      "relPath": "lavadora/colormaq-15kg/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/lavadora/mueller-15kg",
+      "relPath": "lavadora/mueller-15kg/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/lavadora/consul-13kg-cwh13ab",
+      "relPath": "lavadora/consul-13kg-cwh13ab/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/lavadora/electrolux-11kg-les11",
+      "relPath": "lavadora/electrolux-11kg-les11/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/lavadora/brastemp-14kg-bwj14a9",
+      "relPath": "lavadora/brastemp-14kg-bwj14a9/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/lavadora/electrolux-15kg-led15",
+      "relPath": "lavadora/electrolux-15kg-led15/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/lavadora/panasonic-15kg-na-f150",
+      "relPath": "lavadora/panasonic-15kg-na-f150/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/lavadora/brastemp-16kg-bwf16ab",
+      "relPath": "lavadora/brastemp-16kg-bwf16ab/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/lavadora/electrolux-17kg-led17",
+      "relPath": "lavadora/electrolux-17kg-led17/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/lavadora/philco-14kg-preta",
+      "relPath": "lavadora/philco-14kg-preta/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-lavadora/lg-vc4-12kg-ai-dd-vs-samsung-wd11a-ecobubble",
+      "relPath": "comparar-lavadora/lg-vc4-12kg-ai-dd-vs-samsung-wd11a-ecobubble/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-lavadora/lg-vc4-12kg-ai-dd-vs-midea-healthguard-11kg",
+      "relPath": "comparar-lavadora/lg-vc4-12kg-ai-dd-vs-midea-healthguard-11kg/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-lavadora/midea-healthguard-11kg-vs-samsung-wd11a-ecobubble",
+      "relPath": "comparar-lavadora/midea-healthguard-11kg-vs-samsung-wd11a-ecobubble/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-lavadora/midea-healthguard-11kg-vs-philco-12kg-inverter",
+      "relPath": "comparar-lavadora/midea-healthguard-11kg-vs-philco-12kg-inverter/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-lavadora/midea-storm-wash-13kg-vs-lg-vc4-12kg-ai-dd",
+      "relPath": "comparar-lavadora/midea-storm-wash-13kg-vs-lg-vc4-12kg-ai-dd/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-lavadora/midea-storm-wash-13kg-vs-midea-healthguard-11kg",
+      "relPath": "comparar-lavadora/midea-storm-wash-13kg-vs-midea-healthguard-11kg/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-lavadora/lg-vc4-12kg-ai-dd-vs-electrolux-17kg-led17",
+      "relPath": "comparar-lavadora/lg-vc4-12kg-ai-dd-vs-electrolux-17kg-led17/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-lavadora/midea-healthguard-11kg-vs-brastemp-16kg-bwf16ab",
+      "relPath": "comparar-lavadora/midea-healthguard-11kg-vs-brastemp-16kg-bwf16ab/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-lavadora/brastemp-16kg-bwf16ab-vs-electrolux-17kg-led17",
+      "relPath": "comparar-lavadora/brastemp-16kg-bwf16ab-vs-electrolux-17kg-led17/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-lavadora/electrolux-15kg-led15-vs-panasonic-15kg-na-f150",
+      "relPath": "comparar-lavadora/electrolux-15kg-led15-vs-panasonic-15kg-na-f150/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-lavadora/brastemp-14kg-bwj14a9-vs-electrolux-15kg-led15",
+      "relPath": "comparar-lavadora/brastemp-14kg-bwj14a9-vs-electrolux-15kg-led15/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-lavadora/consul-13kg-cwh13ab-vs-electrolux-11kg-les11",
+      "relPath": "comparar-lavadora/consul-13kg-cwh13ab-vs-electrolux-11kg-les11/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-lavadora/consul-13kg-cwh13ab-vs-brastemp-14kg-bwj14a9",
+      "relPath": "comparar-lavadora/consul-13kg-cwh13ab-vs-brastemp-14kg-bwj14a9/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-lavadora/panasonic-15kg-na-f150-vs-brastemp-16kg-bwf16ab",
+      "relPath": "comparar-lavadora/panasonic-15kg-na-f150-vs-brastemp-16kg-bwf16ab/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-lavadora/colormaq-15kg-vs-mueller-15kg",
+      "relPath": "comparar-lavadora/colormaq-15kg-vs-mueller-15kg/index.html",
       "priority": "0.80",
       "changefreq": "weekly"
     }
