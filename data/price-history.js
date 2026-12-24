@@ -1,7 +1,7 @@
 /* AUTO-GERADO por scripts/monitor_prices.js a partir de data/price-history.json. */
 (function (root) {
   var DATA = {
-  "updatedAt": "2026-12-23T23:14:36.483Z",
+  "updatedAt": "2026-12-24T15:32:18.821Z",
   "retentionDays": 90,
   "products": {
     "galaxy-a06-5g": {
@@ -38,8 +38,8 @@
       "referencePrice": 899,
       "currentPrice": 1276.67,
       "currentStore": "Shopee",
-      "currentUrl": "https://s.shopee.com.br/9V436secZu",
-      "lastChecked": "2026-12-23",
+      "currentUrl": "https://s.shopee.com.br/7fcQ0rfPLS",
+      "lastChecked": "2026-12-24",
       "min30d": 1276.67,
       "max30d": 1276.67,
       "avg30d": 1276.67,
@@ -48,7 +48,7 @@
       "isLowest30d": false,
       "dropPctFromMax": 0,
       "dropPctFromAvg": 0,
-      "pointsCount": 1,
+      "pointsCount": 2,
       "history": [
         {
           "date": "2026-12-23",
@@ -56,6 +56,13 @@
           "store": "Shopee",
           "source": "shopee-api",
           "url": "https://s.shopee.com.br/9V436secZu"
+        },
+        {
+          "date": "2026-12-24",
+          "price": 1276.67,
+          "store": "Shopee",
+          "source": "shopee-api",
+          "url": "https://s.shopee.com.br/7fcQ0rfPLS"
         }
       ]
     },
@@ -66,8 +73,8 @@
       "referencePrice": 1049,
       "currentPrice": 1499,
       "currentStore": "Shopee",
-      "currentUrl": "https://s.shopee.com.br/7pvp850yyN",
-      "lastChecked": "2026-12-23",
+      "currentUrl": "https://s.shopee.com.br/AUwbO4ztuJ",
+      "lastChecked": "2026-12-24",
       "min30d": 1499,
       "max30d": 1499,
       "avg30d": 1499,
@@ -76,7 +83,7 @@
       "isLowest30d": false,
       "dropPctFromMax": 0,
       "dropPctFromAvg": 0,
-      "pointsCount": 1,
+      "pointsCount": 2,
       "history": [
         {
           "date": "2026-12-23",
@@ -84,6 +91,13 @@
           "store": "Shopee",
           "source": "shopee-api",
           "url": "https://s.shopee.com.br/7pvp850yyN"
+        },
+        {
+          "date": "2026-12-24",
+          "price": 1499,
+          "store": "Shopee",
+          "source": "shopee-api",
+          "url": "https://s.shopee.com.br/AUwbO4ztuJ"
         }
       ]
     },
@@ -93,9 +107,9 @@
       "category": "celulares",
       "referencePrice": 1199,
       "currentPrice": 1199,
-      "currentStore": "Faixa de mercado",
-      "currentUrl": null,
-      "lastChecked": "2026-12-23",
+      "currentStore": "Shopee",
+      "currentUrl": "https://s.shopee.com.br/5Av52HoWO6",
+      "lastChecked": "2026-12-24",
       "min30d": 1199,
       "max30d": 1199,
       "avg30d": 1199,
@@ -104,13 +118,20 @@
       "isLowest30d": false,
       "dropPctFromMax": 0,
       "dropPctFromAvg": 0,
-      "pointsCount": 1,
+      "pointsCount": 2,
       "history": [
         {
           "date": "2026-12-23",
           "price": 1199,
           "store": "Faixa de mercado",
           "source": "referencia"
+        },
+        {
+          "date": "2026-12-24",
+          "price": 1199,
+          "store": "Shopee",
+          "source": "shopee-api",
+          "url": "https://s.shopee.com.br/5Av52HoWO6"
         }
       ]
     },
@@ -119,19 +140,19 @@
       "brand": "Xiaomi",
       "category": "celulares",
       "referencePrice": 1243,
-      "currentPrice": 1145.51,
+      "currentPrice": 1229.9,
       "currentStore": "Shopee",
-      "currentUrl": "https://s.shopee.com.br/50bdktSpHr",
-      "lastChecked": "2026-12-23",
+      "currentUrl": "https://s.shopee.com.br/20y3GTIaUv",
+      "lastChecked": "2026-12-24",
       "min30d": 1145.51,
-      "max30d": 1145.51,
-      "avg30d": 1145.51,
+      "max30d": 1229.9,
+      "avg30d": 1187.71,
       "min90d": 1145.51,
-      "max90d": 1145.51,
+      "max90d": 1229.9,
       "isLowest30d": false,
       "dropPctFromMax": 0,
-      "dropPctFromAvg": 0,
-      "pointsCount": 1,
+      "dropPctFromAvg": -4,
+      "pointsCount": 2,
       "history": [
         {
           "date": "2026-12-23",
@@ -139,6 +160,13 @@
           "store": "Shopee",
           "source": "shopee-api",
           "url": "https://s.shopee.com.br/50bdktSpHr"
+        },
+        {
+          "date": "2026-12-24",
+          "price": 1229.9,
+          "store": "Shopee",
+          "source": "shopee-api",
+          "url": "https://s.shopee.com.br/20y3GTIaUv"
         }
       ]
     },
@@ -203,8 +231,8 @@
       "referencePrice": 1399,
       "currentPrice": 1708.5,
       "currentStore": "Shopee",
-      "currentUrl": "https://s.shopee.com.br/3g6GABDciG",
-      "lastChecked": "2026-12-23",
+      "currentUrl": "https://s.shopee.com.br/7fcQ0vmakm",
+      "lastChecked": "2026-12-24",
       "min30d": 1708.5,
       "max30d": 1708.5,
       "avg30d": 1708.5,
@@ -213,7 +241,7 @@
       "isLowest30d": false,
       "dropPctFromMax": 0,
       "dropPctFromAvg": 0,
-      "pointsCount": 1,
+      "pointsCount": 2,
       "history": [
         {
           "date": "2026-12-23",
@@ -221,6 +249,13 @@
           "store": "Shopee",
           "source": "shopee-api",
           "url": "https://s.shopee.com.br/3g6GABDciG"
+        },
+        {
+          "date": "2026-12-24",
+          "price": 1708.5,
+          "store": "Shopee",
+          "source": "shopee-api",
+          "url": "https://s.shopee.com.br/7fcQ0vmakm"
         }
       ]
     },
@@ -285,8 +320,8 @@
       "referencePrice": 1599,
       "currentPrice": 1639,
       "currentStore": "Shopee",
-      "currentUrl": "https://s.shopee.com.br/7fcOvXXapl",
-      "lastChecked": "2026-12-23",
+      "currentUrl": "https://s.shopee.com.br/1qed4HY3xC",
+      "lastChecked": "2026-12-24",
       "min30d": 1639,
       "max30d": 1639,
       "avg30d": 1639,
@@ -295,7 +330,7 @@
       "isLowest30d": false,
       "dropPctFromMax": 0,
       "dropPctFromAvg": 0,
-      "pointsCount": 1,
+      "pointsCount": 2,
       "history": [
         {
           "date": "2026-12-23",
@@ -303,6 +338,13 @@
           "store": "Shopee",
           "source": "shopee-api",
           "url": "https://s.shopee.com.br/7fcOvXXapl"
+        },
+        {
+          "date": "2026-12-24",
+          "price": 1639,
+          "store": "Shopee",
+          "source": "shopee-api",
+          "url": "https://s.shopee.com.br/1qed4HY3xC"
         }
       ]
     },
@@ -313,8 +355,8 @@
       "referencePrice": 1749,
       "currentPrice": 2099,
       "currentStore": "Shopee",
-      "currentUrl": "https://s.shopee.com.br/gSeagGK0m",
-      "lastChecked": "2026-12-23",
+      "currentUrl": "https://s.shopee.com.br/3BA0ejsu7j",
+      "lastChecked": "2026-12-24",
       "min30d": 2099,
       "max30d": 2099,
       "avg30d": 2099,
@@ -323,7 +365,7 @@
       "isLowest30d": false,
       "dropPctFromMax": 0,
       "dropPctFromAvg": 0,
-      "pointsCount": 1,
+      "pointsCount": 2,
       "history": [
         {
           "date": "2026-12-23",
@@ -331,6 +373,13 @@
           "store": "Shopee",
           "source": "shopee-api",
           "url": "https://s.shopee.com.br/gSeagGK0m"
+        },
+        {
+          "date": "2026-12-24",
+          "price": 2099,
+          "store": "Shopee",
+          "source": "shopee-api",
+          "url": "https://s.shopee.com.br/3BA0ejsu7j"
         }
       ]
     },
@@ -341,8 +390,8 @@
       "referencePrice": 1699,
       "currentPrice": 1699,
       "currentStore": "Shopee",
-      "currentUrl": "https://s.shopee.com.br/qm4mzWnxl",
-      "lastChecked": "2026-12-23",
+      "currentUrl": "https://s.shopee.com.br/40j7eHcbru",
+      "lastChecked": "2026-12-24",
       "min30d": 1699,
       "max30d": 1699,
       "avg30d": 1699,
@@ -351,7 +400,7 @@
       "isLowest30d": false,
       "dropPctFromMax": 0,
       "dropPctFromAvg": 0,
-      "pointsCount": 1,
+      "pointsCount": 2,
       "history": [
         {
           "date": "2026-12-23",
@@ -359,6 +408,13 @@
           "store": "Shopee",
           "source": "shopee-api",
           "url": "https://s.shopee.com.br/qm4mzWnxl"
+        },
+        {
+          "date": "2026-12-24",
+          "price": 1699,
+          "store": "Shopee",
+          "source": "shopee-api",
+          "url": "https://s.shopee.com.br/40j7eHcbru"
         }
       ]
     },
@@ -397,8 +453,8 @@
       "referencePrice": 1899,
       "currentPrice": 2443.33,
       "currentStore": "Shopee",
-      "currentUrl": "https://s.shopee.com.br/115UzhQsrM",
-      "lastChecked": "2026-12-23",
+      "currentUrl": "https://s.shopee.com.br/AKdBBxI5gG",
+      "lastChecked": "2026-12-24",
       "min30d": 2443.33,
       "max30d": 2443.33,
       "avg30d": 2443.33,
@@ -407,7 +463,7 @@
       "isLowest30d": false,
       "dropPctFromMax": 0,
       "dropPctFromAvg": 0,
-      "pointsCount": 1,
+      "pointsCount": 2,
       "history": [
         {
           "date": "2026-12-23",
@@ -415,6 +471,13 @@
           "store": "Shopee",
           "source": "shopee-api",
           "url": "https://s.shopee.com.br/115UzhQsrM"
+        },
+        {
+          "date": "2026-12-24",
+          "price": 2443.33,
+          "store": "Shopee",
+          "source": "shopee-api",
+          "url": "https://s.shopee.com.br/AKdBBxI5gG"
         }
       ]
     },
@@ -452,8 +515,8 @@
       "referencePrice": 2003.55,
       "currentPrice": 1839,
       "currentStore": "Shopee",
-      "currentUrl": "https://s.shopee.com.br/qm3kOjCOU",
-      "lastChecked": "2026-12-23",
+      "currentUrl": "https://s.shopee.com.br/907nbX4HKP",
+      "lastChecked": "2026-12-24",
       "min30d": 1839,
       "max30d": 1839,
       "avg30d": 1839,
@@ -462,7 +525,7 @@
       "isLowest30d": false,
       "dropPctFromMax": 0,
       "dropPctFromAvg": 0,
-      "pointsCount": 1,
+      "pointsCount": 2,
       "history": [
         {
           "date": "2026-12-23",
@@ -470,6 +533,13 @@
           "store": "Shopee",
           "source": "shopee-api",
           "url": "https://s.shopee.com.br/qm3kOjCOU"
+        },
+        {
+          "date": "2026-12-24",
+          "price": 1839,
+          "store": "Shopee",
+          "source": "shopee-api",
+          "url": "https://s.shopee.com.br/907nbX4HKP"
         }
       ]
     },
@@ -480,8 +550,8 @@
       "referencePrice": 2038,
       "currentPrice": 2221,
       "currentStore": "Shopee",
-      "currentUrl": "https://s.shopee.com.br/1BOvC2TuTj",
-      "lastChecked": "2026-12-23",
+      "currentUrl": "https://s.shopee.com.br/9ARDnrPEr1",
+      "lastChecked": "2026-12-24",
       "min30d": 2221,
       "max30d": 2221,
       "avg30d": 2221,
@@ -490,7 +560,7 @@
       "isLowest30d": false,
       "dropPctFromMax": 0,
       "dropPctFromAvg": 0,
-      "pointsCount": 1,
+      "pointsCount": 2,
       "history": [
         {
           "date": "2026-12-23",
@@ -498,6 +568,13 @@
           "store": "Shopee",
           "source": "shopee-api",
           "url": "https://s.shopee.com.br/1BOvC2TuTj"
+        },
+        {
+          "date": "2026-12-24",
+          "price": 2221,
+          "store": "Shopee",
+          "source": "shopee-api",
+          "url": "https://s.shopee.com.br/9ARDnrPEr1"
         }
       ]
     },
@@ -508,8 +585,8 @@
       "referencePrice": 2099,
       "currentPrice": 3188.18,
       "currentStore": "Shopee",
-      "currentUrl": "https://s.shopee.com.br/9fNTJfb9H8",
-      "lastChecked": "2026-12-23",
+      "currentUrl": "https://s.shopee.com.br/1W1mfmo6RH",
+      "lastChecked": "2026-12-24",
       "min30d": 3188.18,
       "max30d": 3188.18,
       "avg30d": 3188.18,
@@ -518,7 +595,7 @@
       "isLowest30d": false,
       "dropPctFromMax": 0,
       "dropPctFromAvg": 0,
-      "pointsCount": 1,
+      "pointsCount": 2,
       "history": [
         {
           "date": "2026-12-23",
@@ -526,6 +603,13 @@
           "store": "Shopee",
           "source": "shopee-api",
           "url": "https://s.shopee.com.br/9fNTJfb9H8"
+        },
+        {
+          "date": "2026-12-24",
+          "price": 3188.18,
+          "store": "Shopee",
+          "source": "shopee-api",
+          "url": "https://s.shopee.com.br/1W1mfmo6RH"
         }
       ]
     },
@@ -536,8 +620,8 @@
       "referencePrice": 2299,
       "currentPrice": 2299,
       "currentStore": "Shopee",
-      "currentUrl": "https://s.shopee.com.br/2LasZleIp8",
-      "lastChecked": "2026-12-23",
+      "currentUrl": "https://s.shopee.com.br/5frLdSKZJJ",
+      "lastChecked": "2026-12-24",
       "min30d": 2299,
       "max30d": 2299,
       "avg30d": 2299,
@@ -546,7 +630,7 @@
       "isLowest30d": false,
       "dropPctFromMax": 0,
       "dropPctFromAvg": 0,
-      "pointsCount": 1,
+      "pointsCount": 2,
       "history": [
         {
           "date": "2026-12-23",
@@ -554,6 +638,13 @@
           "store": "Shopee",
           "source": "shopee-api",
           "url": "https://s.shopee.com.br/2LasZleIp8"
+        },
+        {
+          "date": "2026-12-24",
+          "price": 2299,
+          "store": "Shopee",
+          "source": "shopee-api",
+          "url": "https://s.shopee.com.br/5frLdSKZJJ"
         }
       ]
     },
@@ -562,25 +653,32 @@
       "brand": "Xiaomi",
       "category": "celulares",
       "referencePrice": 2299,
-      "currentPrice": 2299,
-      "currentStore": "Guia MDC",
-      "currentUrl": null,
-      "lastChecked": "2026-12-23",
+      "currentPrice": 3146,
+      "currentStore": "Shopee",
+      "currentUrl": "https://s.shopee.com.br/5frLdScEjX",
+      "lastChecked": "2026-12-24",
       "min30d": 2299,
-      "max30d": 2299,
-      "avg30d": 2299,
+      "max30d": 3146,
+      "avg30d": 2722.5,
       "min90d": 2299,
-      "max90d": 2299,
+      "max90d": 3146,
       "isLowest30d": false,
       "dropPctFromMax": 0,
-      "dropPctFromAvg": 0,
-      "pointsCount": 1,
+      "dropPctFromAvg": -16,
+      "pointsCount": 2,
       "history": [
         {
           "date": "2026-12-23",
           "price": 2299,
           "store": "Guia MDC",
           "source": "referencia"
+        },
+        {
+          "date": "2026-12-24",
+          "price": 3146,
+          "store": "Shopee",
+          "source": "shopee-api",
+          "url": "https://s.shopee.com.br/5frLdScEjX"
         }
       ]
     },
@@ -591,8 +689,8 @@
       "referencePrice": 2499,
       "currentPrice": 2464.9,
       "currentStore": "Shopee",
-      "currentUrl": "https://s.shopee.com.br/50bdkflonW",
-      "lastChecked": "2026-12-23",
+      "currentUrl": "https://s.shopee.com.br/5frLdUAtQe",
+      "lastChecked": "2026-12-24",
       "min30d": 2464.9,
       "max30d": 2464.9,
       "avg30d": 2464.9,
@@ -601,7 +699,7 @@
       "isLowest30d": false,
       "dropPctFromMax": 0,
       "dropPctFromAvg": 0,
-      "pointsCount": 1,
+      "pointsCount": 2,
       "history": [
         {
           "date": "2026-12-23",
@@ -609,6 +707,13 @@
           "store": "Shopee",
           "source": "shopee-api",
           "url": "https://s.shopee.com.br/50bdkflonW"
+        },
+        {
+          "date": "2026-12-24",
+          "price": 2464.9,
+          "store": "Shopee",
+          "source": "shopee-api",
+          "url": "https://s.shopee.com.br/5frLdUAtQe"
         }
       ]
     },
@@ -647,8 +752,8 @@
       "referencePrice": 2998,
       "currentPrice": 3887.77,
       "currentStore": "Shopee",
-      "currentUrl": "https://s.shopee.com.br/5frKYPEH2g",
-      "lastChecked": "2026-12-23",
+      "currentUrl": "https://s.shopee.com.br/8AYgc6wASy",
+      "lastChecked": "2026-12-24",
       "min30d": 3887.77,
       "max30d": 3887.77,
       "avg30d": 3887.77,
@@ -657,7 +762,7 @@
       "isLowest30d": false,
       "dropPctFromMax": 0,
       "dropPctFromAvg": 0,
-      "pointsCount": 1,
+      "pointsCount": 2,
       "history": [
         {
           "date": "2026-12-23",
@@ -665,6 +770,13 @@
           "store": "Shopee",
           "source": "shopee-api",
           "url": "https://s.shopee.com.br/5frKYPEH2g"
+        },
+        {
+          "date": "2026-12-24",
+          "price": 3887.77,
+          "store": "Shopee",
+          "source": "shopee-api",
+          "url": "https://s.shopee.com.br/8AYgc6wASy"
         }
       ]
     },
@@ -675,8 +787,8 @@
       "referencePrice": 3035.08,
       "currentPrice": 3869,
       "currentStore": "Shopee",
-      "currentUrl": "https://s.shopee.com.br/60UAwWYjsQ",
-      "lastChecked": "2026-12-23",
+      "currentUrl": "https://s.shopee.com.br/1BOwHFms1k",
+      "lastChecked": "2026-12-24",
       "min30d": 3869,
       "max30d": 3869,
       "avg30d": 3869,
@@ -685,7 +797,7 @@
       "isLowest30d": false,
       "dropPctFromMax": 0,
       "dropPctFromAvg": 0,
-      "pointsCount": 1,
+      "pointsCount": 2,
       "history": [
         {
           "date": "2026-12-23",
@@ -693,6 +805,13 @@
           "store": "Shopee",
           "source": "shopee-api",
           "url": "https://s.shopee.com.br/60UAwWYjsQ"
+        },
+        {
+          "date": "2026-12-24",
+          "price": 3869,
+          "store": "Shopee",
+          "source": "shopee-api",
+          "url": "https://s.shopee.com.br/1BOwHFms1k"
         }
       ]
     },
@@ -703,8 +822,8 @@
       "referencePrice": 3299,
       "currentPrice": 3790,
       "currentStore": "Shopee",
-      "currentUrl": "https://s.shopee.com.br/115UyuFT12",
-      "lastChecked": "2026-12-23",
+      "currentUrl": "https://s.shopee.com.br/W9FU2G9PB",
+      "lastChecked": "2026-12-24",
       "min30d": 3790,
       "max30d": 3790,
       "avg30d": 3790,
@@ -713,7 +832,7 @@
       "isLowest30d": false,
       "dropPctFromMax": 0,
       "dropPctFromAvg": 0,
-      "pointsCount": 1,
+      "pointsCount": 2,
       "history": [
         {
           "date": "2026-12-23",
@@ -721,6 +840,13 @@
           "store": "Shopee",
           "source": "shopee-api",
           "url": "https://s.shopee.com.br/115UyuFT12"
+        },
+        {
+          "date": "2026-12-24",
+          "price": 3790,
+          "store": "Shopee",
+          "source": "shopee-api",
+          "url": "https://s.shopee.com.br/W9FU2G9PB"
         }
       ]
     },
@@ -731,8 +857,8 @@
       "referencePrice": 3699,
       "currentPrice": 4459,
       "currentStore": "Shopee",
-      "currentUrl": "https://s.shopee.com.br/1BOvBe8KGe",
-      "lastChecked": "2026-12-23",
+      "currentUrl": "https://s.shopee.com.br/AKdBC7ra2U",
+      "lastChecked": "2026-12-24",
       "min30d": 4459,
       "max30d": 4459,
       "avg30d": 4459,
@@ -741,7 +867,7 @@
       "isLowest30d": false,
       "dropPctFromMax": 0,
       "dropPctFromAvg": 0,
-      "pointsCount": 1,
+      "pointsCount": 2,
       "history": [
         {
           "date": "2026-12-23",
@@ -749,6 +875,13 @@
           "store": "Shopee",
           "source": "shopee-api",
           "url": "https://s.shopee.com.br/1BOvBe8KGe"
+        },
+        {
+          "date": "2026-12-24",
+          "price": 4459,
+          "store": "Shopee",
+          "source": "shopee-api",
+          "url": "https://s.shopee.com.br/AKdBC7ra2U"
         }
       ]
     },
@@ -787,8 +920,8 @@
       "referencePrice": 3999,
       "currentPrice": 4490,
       "currentStore": "Shopee",
-      "currentUrl": "https://s.shopee.com.br/W9EOxOPiq",
-      "lastChecked": "2026-12-23",
+      "currentUrl": "https://s.shopee.com.br/LppHmK2eh",
+      "lastChecked": "2026-12-24",
       "min30d": 4490,
       "max30d": 4490,
       "avg30d": 4490,
@@ -797,7 +930,7 @@
       "isLowest30d": false,
       "dropPctFromMax": 0,
       "dropPctFromAvg": 0,
-      "pointsCount": 1,
+      "pointsCount": 2,
       "history": [
         {
           "date": "2026-12-23",
@@ -805,6 +938,13 @@
           "store": "Shopee",
           "source": "shopee-api",
           "url": "https://s.shopee.com.br/W9EOxOPiq"
+        },
+        {
+          "date": "2026-12-24",
+          "price": 4490,
+          "store": "Shopee",
+          "source": "shopee-api",
+          "url": "https://s.shopee.com.br/LppHmK2eh"
         }
       ]
     },
@@ -813,19 +953,19 @@
       "brand": "Apple",
       "category": "celulares",
       "referencePrice": 4499.1,
-      "currentPrice": 5110,
+      "currentPrice": 5977,
       "currentStore": "Shopee",
-      "currentUrl": "https://s.shopee.com.br/8poMKHjPsm",
-      "lastChecked": "2026-12-23",
+      "currentUrl": "https://s.shopee.com.br/4LLy38Une6",
+      "lastChecked": "2026-12-24",
       "min30d": 5110,
-      "max30d": 5110,
-      "avg30d": 5110,
+      "max30d": 5977,
+      "avg30d": 5543.5,
       "min90d": 5110,
-      "max90d": 5110,
+      "max90d": 5977,
       "isLowest30d": false,
       "dropPctFromMax": 0,
-      "dropPctFromAvg": 0,
-      "pointsCount": 1,
+      "dropPctFromAvg": -8,
+      "pointsCount": 2,
       "history": [
         {
           "date": "2026-12-23",
@@ -833,6 +973,13 @@
           "store": "Shopee",
           "source": "shopee-api",
           "url": "https://s.shopee.com.br/8poMKHjPsm"
+        },
+        {
+          "date": "2026-12-24",
+          "price": 5977,
+          "store": "Shopee",
+          "source": "shopee-api",
+          "url": "https://s.shopee.com.br/4LLy38Une6"
         }
       ]
     },
@@ -843,8 +990,8 @@
       "referencePrice": 5299.99,
       "currentPrice": 5599.9,
       "currentStore": "Shopee",
-      "currentUrl": "https://s.shopee.com.br/4B2WlAEVJG",
-      "lastChecked": "2026-12-23",
+      "currentUrl": "https://s.shopee.com.br/4qIEe4FdZP",
+      "lastChecked": "2026-12-24",
       "min30d": 5599.9,
       "max30d": 5599.9,
       "avg30d": 5599.9,
@@ -853,7 +1000,7 @@
       "isLowest30d": false,
       "dropPctFromMax": 0,
       "dropPctFromAvg": 0,
-      "pointsCount": 1,
+      "pointsCount": 2,
       "history": [
         {
           "date": "2026-12-23",
@@ -861,6 +1008,13 @@
           "store": "Shopee",
           "source": "shopee-api",
           "url": "https://s.shopee.com.br/4B2WlAEVJG"
+        },
+        {
+          "date": "2026-12-24",
+          "price": 5599.9,
+          "store": "Shopee",
+          "source": "shopee-api",
+          "url": "https://s.shopee.com.br/4qIEe4FdZP"
         }
       ]
     },
@@ -871,8 +1025,8 @@
       "referencePrice": 6506.9,
       "currentPrice": 6899,
       "currentStore": "Shopee",
-      "currentUrl": "https://s.shopee.com.br/9V437WSrY0",
-      "lastChecked": "2026-12-23",
+      "currentUrl": "https://s.shopee.com.br/BWP5Ukjx4",
+      "lastChecked": "2026-12-24",
       "min30d": 6899,
       "max30d": 6899,
       "avg30d": 6899,
@@ -881,7 +1035,7 @@
       "isLowest30d": false,
       "dropPctFromMax": 0,
       "dropPctFromAvg": 0,
-      "pointsCount": 1,
+      "pointsCount": 2,
       "history": [
         {
           "date": "2026-12-23",
@@ -889,6 +1043,13 @@
           "store": "Shopee",
           "source": "shopee-api",
           "url": "https://s.shopee.com.br/9V437WSrY0"
+        },
+        {
+          "date": "2026-12-24",
+          "price": 6899,
+          "store": "Shopee",
+          "source": "shopee-api",
+          "url": "https://s.shopee.com.br/BWP5Ukjx4"
         }
       ]
     },
@@ -924,19 +1085,19 @@
       "brand": "Apple",
       "category": "celulares",
       "referencePrice": 9299,
-      "currentPrice": 8999,
+      "currentPrice": 8399.9,
       "currentStore": "Shopee",
-      "currentUrl": "https://s.shopee.com.br/9fNTJpSED5",
-      "lastChecked": "2026-12-23",
-      "min30d": 8999,
+      "currentUrl": "https://s.shopee.com.br/907nblptwA",
+      "lastChecked": "2026-12-24",
+      "min30d": 8399.9,
       "max30d": 8999,
-      "avg30d": 8999,
-      "min90d": 8999,
+      "avg30d": 8699.45,
+      "min90d": 8399.9,
       "max90d": 8999,
-      "isLowest30d": false,
-      "dropPctFromMax": 0,
-      "dropPctFromAvg": 0,
-      "pointsCount": 1,
+      "isLowest30d": true,
+      "dropPctFromMax": 7,
+      "dropPctFromAvg": 3,
+      "pointsCount": 2,
       "history": [
         {
           "date": "2026-12-23",
@@ -944,6 +1105,13 @@
           "store": "Shopee",
           "source": "shopee-api",
           "url": "https://s.shopee.com.br/9fNTJpSED5"
+        },
+        {
+          "date": "2026-12-24",
+          "price": 8399.9,
+          "store": "Shopee",
+          "source": "shopee-api",
+          "url": "https://s.shopee.com.br/907nblptwA"
         }
       ]
     },
@@ -1063,8 +1231,8 @@
       "referencePrice": 3099,
       "currentPrice": 3289.99,
       "currentStore": "Shopee",
-      "currentUrl": "https://s.shopee.com.br/4VfN9ni2d4",
-      "lastChecked": "2026-12-23",
+      "currentUrl": "https://s.shopee.com.br/A00KnRuOdy",
+      "lastChecked": "2026-12-24",
       "min30d": 3289.99,
       "max30d": 3289.99,
       "avg30d": 3289.99,
@@ -1073,7 +1241,7 @@
       "isLowest30d": false,
       "dropPctFromMax": 0,
       "dropPctFromAvg": 0,
-      "pointsCount": 1,
+      "pointsCount": 2,
       "history": [
         {
           "date": "2026-12-23",
@@ -1081,6 +1249,13 @@
           "store": "Shopee",
           "source": "shopee-api",
           "url": "https://s.shopee.com.br/4VfN9ni2d4"
+        },
+        {
+          "date": "2026-12-24",
+          "price": 3289.99,
+          "store": "Shopee",
+          "source": "shopee-api",
+          "url": "https://s.shopee.com.br/A00KnRuOdy"
         }
       ]
     },
