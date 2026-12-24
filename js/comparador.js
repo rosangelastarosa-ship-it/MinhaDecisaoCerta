@@ -38,6 +38,20 @@ var TVS_CATALOG = (function loadTvsCatalog() {
   return { tvs: [], popularDuels: [] };
 })();
 
+var AIRFRYERS_CATALOG = (function loadAirFryersCatalog() {
+  if (typeof window !== 'undefined' && window.MDC_AIRFRYERS) {
+    return window.MDC_AIRFRYERS;
+  }
+  if (typeof require === 'function') {
+    try {
+      return require('./data/airfryers.json');
+    } catch (e) {
+      return { airfryers: [], popularDuels: [] };
+    }
+  }
+  return { airfryers: [], popularDuels: [] };
+})();
+
 var CATEGORIES = [
   { id: 'celulares', label: 'Celulares', guide: 'https://www.minhadecisaocerta.com.br/celulares' },
   { id: 'notebooks', label: 'Notebooks', guide: 'https://www.minhadecisaocerta.com.br/notebooks' },
@@ -83,47 +97,6 @@ var OTHER_PRODUCTS = [
       processador: { text: 'Ryzen 7' },
       ram: { text: '16 GB', num: 16 }, tela: { text: 'OLED' },
       bateria: { text: '—' }, armazenamento: { text: '—' }
-    }
-  },
-
-  /* ---------------- Air fryers (Shopee, Out/2026) ---------------- */
-  {
-    id: 'britania-bfr21p', cat: 'airfryers', name: 'Britânia BFR21P Air Flow (4L)',
-    exactModel: ['bfr21p'],
-    rating: 4.8, ratingText: '4,8 (432 avaliações)',
-    price: 421.40, store: 'Shopee', priceDate: 'Out/2026',
-    shopeeQuery: 'Fritadeira Air Fry Britânia BFR21P',
-    img: 'img/airfryer_britannia_4l.jpg', tag: '1.500 W • cesto quadrado',
-    specs: {
-      capacidade: { text: '4 L', num: 4 },
-      potencia: { text: '1.500 W', num: 1500 },
-      tipo: { text: 'Cesto' }
-    }
-  },
-  {
-    id: 'mondial-afon-12l', cat: 'airfryers', name: 'Mondial AFON-12L-BI Digital (12L)',
-    exactModel: ['12l'],
-    rating: 4.9, ratingText: '4,9 (512 avaliações)',
-    price: 521.55, store: 'Shopee', priceDate: 'Out/2026',
-    shopeeQuery: 'Fritadeira Mondial AFON-12L',
-    img: 'img/airfryer_mondial_12l.jpg', tag: 'Oven 2 em 1 digital',
-    specs: {
-      capacidade: { text: '12 L', num: 12 },
-      potencia: { text: '—' },
-      tipo: { text: 'Oven (forno)' }
-    }
-  },
-  {
-    id: 'gaabor-duo', cat: 'airfryers', name: 'Gaabor Duo Touchscreen (4,2L)',
-    exactModel: ['gaabor', 'duo'],
-    rating: 4.8, ratingText: '4,8 (140 avaliações)',
-    price: 209.00, store: 'Shopee', priceDate: 'Out/2026',
-    shopeeQuery: 'Fritadeira Gaabor Duo 4,2L',
-    img: 'img/airfryer_gaabor_duo.jpg', tag: 'Visor transparente',
-    specs: {
-      capacidade: { text: '4,2 L', num: 4.2 },
-      potencia: { text: '—' },
-      tipo: { text: 'Cesto' }
     }
   }
 ];
@@ -222,7 +195,36 @@ function computeTvScores(tv, priceOverride) {
   };
 }
 
-/* Inicializa lista unificada PRODUCTS com notas calculadas nos celulares e TVs */
+function computeAirFryerScores(af, priceOverride) {
+  if (!af || !af.specs) return null;
+  var sp = af.specs;
+  var num = function (k, fb) { return (sp[k] && typeof sp[k].score === 'number') ? sp[k].score : fb; };
+
+  var capacidade  = round1(clamp(num('capacidade', 78) / 10, 4.5, 9.8));
+  var potencia    = round1(clamp(num('potencia', 80) / 10, 5.0, 9.9));
+  var recursos    = round1(clamp((num('tipo', 84) * 0.40 + num('painel', 84) * 0.30 + num('recursos', 84) * 0.30) / 10, 5.0, 9.8));
+  var praticidade = round1(clamp((num('revestimento', 86) * 0.65 + num('tomada', 82) * 0.35) / 10, 5.5, 9.8));
+
+  var geral = round1(clamp(
+    capacidade * 0.32 + potencia * 0.26 + recursos * 0.24 + praticidade * 0.18,
+    5.5, 9.7
+  ));
+
+  var price = Number(priceOverride || af.price || 320);
+  var expected = 7.3 + 2.8 * Math.log10(Math.max(price, 170) / 220);
+  var custoBeneficio = round1(clamp(8.1 + (geral - expected) * 1.15, 6.0, 9.7));
+
+  return {
+    geral: geral,
+    custoBeneficio: custoBeneficio,
+    capacidade: capacidade,
+    potencia: potencia,
+    recursos: recursos,
+    praticidade: praticidade
+  };
+}
+
+/* Inicializa lista unificada PRODUCTS com notas calculadas nos celulares, TVs e Air fryers */
 var PHONE_PRODUCTS = (CELULARES_CATALOG.phones || []).map(function (p) {
   var copy = JSON.parse(JSON.stringify(p));
   copy.scores = computePhoneScores(copy);
@@ -237,9 +239,16 @@ var TV_PRODUCTS = (TVS_CATALOG.tvs || []).map(function (t) {
   return copy;
 });
 
-var PRODUCTS = PHONE_PRODUCTS.concat(TV_PRODUCTS).concat(OTHER_PRODUCTS);
+var AIRFRYER_PRODUCTS = (AIRFRYERS_CATALOG.airfryers || []).map(function (af) {
+  var copy = JSON.parse(JSON.stringify(af));
+  copy.scores = computeAirFryerScores(copy);
+  copy.rating = copy.scores ? copy.scores.geral : (copy.rating || null);
+  return copy;
+});
 
-/* Linhas da tabela por categoria (com agrupamento em Celulares e TVs). */
+var PRODUCTS = PHONE_PRODUCTS.concat(TV_PRODUCTS).concat(AIRFRYER_PRODUCTS).concat(OTHER_PRODUCTS);
+
+/* Linhas da tabela por categoria (com agrupamento em Celulares, TVs e Air fryers). */
 var SPEC_ROWS = {
   celulares: [
     { key: 'price', label: 'Preço', better: 'low', group: 'Resumo & Preço' },
@@ -283,11 +292,16 @@ var SPEC_ROWS = {
     { key: 'recursos', label: 'Destaques', better: null, group: 'Sistema & Recursos' }
   ],
   airfryers: [
-    { key: 'price', label: 'Preço', better: 'low' },
-    { key: 'rating', label: 'Nota do guia', better: 'high' },
-    { key: 'capacidade', label: 'Capacidade', better: null },
-    { key: 'potencia', label: 'Potência', better: 'high' },
-    { key: 'tipo', label: 'Tipo', better: null }
+    { key: 'price', label: 'Preço', better: 'low', group: 'Resumo & Preço' },
+    { key: 'scoreGeral', label: 'Nota Geral MDC', better: 'high', group: 'Resumo & Preço' },
+    { key: 'scoreCB', label: 'Custo-Benefício', better: 'high', group: 'Resumo & Preço' },
+    { key: 'capacidade', label: 'Capacidade (Litros)', better: 'high', group: 'Tamanho & Potência' },
+    { key: 'potencia', label: 'Potência (Watts)', better: 'high', group: 'Tamanho & Potência' },
+    { key: 'tipo', label: 'Formato & Circulação', better: 'high', group: 'Formato & Recursos' },
+    { key: 'painel', label: 'Painel & Controles', better: 'high', group: 'Formato & Recursos' },
+    { key: 'recursos', label: 'Destaques & Acessórios', better: 'high', group: 'Formato & Recursos' },
+    { key: 'revestimento', label: 'Antiaderente & Limpeza', better: 'high', group: 'Limpeza & Energia' },
+    { key: 'tomada', label: 'Voltagem & Tomada', better: 'high', group: 'Limpeza & Energia' }
   ]
 };
 
@@ -314,14 +328,17 @@ var PROFILES = {
     { label: '🎬 Cinema OLED definitivo', product: 'lg-48-oled-c5', reason: 'A LG OLED evo C5 entrega preto absoluto, Dolby Vision, 144Hz e 4× HDMI 2.1 para filmes e games.' }
   ],
   airfryers: [
-    { label: '👨‍👩‍👧‍👦 Família grande', product: 'mondial-afon-12l', reason: 'A Mondial AFON-12L-BI é oven de 12 litros — cabe a refeição da família inteira — por R$ 521,55.' },
-    { label: '💰 Menor preço', product: 'gaabor-duo', reason: 'A Gaabor Duo Touchscreen (4,2 L) custa R$ 209,00 e tem visor transparente para acompanhar o preparo.' },
-    { label: '⭐ Custo-benefício', product: 'britania-bfr21p', reason: 'A Britânia BFR21P (4 L, 1.500 W) é a queridinha do guia: nota 4,8 com 432 avaliações, por R$ 421,40.' }
+    { label: '🏆 Melhor 5L custo-benefício', product: 'mondial-afn-50-bi-5l', reason: 'A Mondial Grand Family 5L une cesto quadrado espaçoso e 1.900 W de potência na faixa de R$ 261.' },
+    { label: '🍗 Melhor Oven 12L', product: 'mondial-afon-12l', reason: 'A Mondial AFON-12L-BI entrega 12 L, 2.000 W (127V) / 2.200 W (220V) e cesto de 5L + assadeiras abaixo de R$ 480.' },
+    { label: '👨‍👩‍👧‍👦 Cesto gigante barato (8,5L)', product: 'midea-fwm85p1-8-5l', reason: 'A Midea 8,5L entrega 1.900 W e o maior cesto único da lista abaixo de R$ 380 — fácil de sacudir e lavar.' },
+    { label: '🍱 2 receitas ao mesmo tempo', product: 'arno-afd2-dual-8-3l', reason: 'A Arno Dual 8,3L tem 2 cestos independentes com função Sync para finalizar carne e acompanhamento juntos.' },
+    { label: '💰 Digital baratinha c/ visor', product: 'gaabor-duo', reason: 'A Gaabor Duo Touchscreen (4,2 L) custa cerca de R$ 209 e já traz painel digital e visor transparente.' }
   ]
 };
 
 var CATEGORY_NOTES = {
-  tvs: '📺 25 Smart TVs reais no Brasil (32" a 75": LED, QLED, QNED, QD-Mini LED e OLED) com notas MDC por Imagem, Games, Som e Sistema. Veja também nossa central completa em /fichas-tvs!'
+  tvs: '📺 25 Smart TVs reais no Brasil (32" a 75": LED, QLED, QNED, QD-Mini LED e OLED) com notas MDC por Imagem, Games, Som e Sistema. Veja também nossa central completa em /fichas-tvs!',
+  airfryers: '🍟 19 Air Fryers reais no Brasil (1,4L a 12L: Cesto Único, Cesto Duplo e Forno Oven) com notas MDC, alerta de tomada 20A e central completa em /fichas-airfryers!'
 };
 
 /* ------------------------------------------------------------------ */
@@ -519,6 +536,7 @@ function getEffectiveScores(p) {
   var eff = effectivePrice(p);
   if (p.cat === 'celulares') return computePhoneScores(p, eff.price);
   if (p.cat === 'tvs') return computeTvScores(p, eff.price);
+  if (p.cat === 'airfryers') return computeAirFryerScores(p, eff.price);
   return null;
 }
 
@@ -597,7 +615,7 @@ function rowValue(product, row) {
   }
   if (row.key === 'rating') {
     if (product.rating == null) return { text: '—' };
-    var scale = (product.cat === 'notebooks' || product.cat === 'celulares' || product.cat === 'tvs') ? ' / 10' : ' / 5';
+    var scale = (product.cat === 'notebooks' || product.cat === 'celulares' || product.cat === 'tvs' || product.cat === 'airfryers') ? ' / 10' : ' / 5';
     return { text: String(product.rating).replace('.', ',') + scale, num: product.rating };
   }
   var spec = product.specs[row.key];
@@ -1244,14 +1262,14 @@ function renderProducts() {
         specBtn.textContent = '📋 Ver ficha';
         specBtn.addEventListener('click', function () { openSpecModal(p.id); });
         actionsRow.appendChild(specBtn);
-      } else if (p.cat === 'tvs') {
-        var tvSpecLink = document.createElement('a');
-        tvSpecLink.className = 'spec-open-btn';
-        tvSpecLink.href = '/tv/' + p.id;
-        tvSpecLink.textContent = '📋 Ver ficha';
-        tvSpecLink.style.textDecoration = 'none';
-        tvSpecLink.style.textAlign = 'center';
-        actionsRow.appendChild(tvSpecLink);
+      } else if (p.cat === 'tvs' || p.cat === 'airfryers') {
+        var catSpecLink = document.createElement('a');
+        catSpecLink.className = 'spec-open-btn';
+        catSpecLink.href = (p.cat === 'tvs' ? '/tv/' : '/airfryer/') + p.id;
+        catSpecLink.textContent = '📋 Ver ficha';
+        catSpecLink.style.textDecoration = 'none';
+        catSpecLink.style.textAlign = 'center';
+        actionsRow.appendChild(catSpecLink);
       }
 
       var saved = wishlist.hasOwnProperty(p.id);
@@ -1266,7 +1284,7 @@ function renderProducts() {
       var pinLink = document.createElement('a');
       pinLink.className = 'card-pin-btn';
       pinLink.href = buildPinterestPinUrl(
-        p.cat === 'celulares' ? ('/celular/' + p.id) : (p.cat === 'tvs' ? ('/tv/' + p.id) : ('/comparador?cat=' + p.cat + '&ids=' + p.id)),
+        p.cat === 'celulares' ? ('/celular/' + p.id) : (p.cat === 'tvs' ? ('/tv/' + p.id) : (p.cat === 'airfryers' ? ('/airfryer/' + p.id) : ('/comparador?cat=' + p.cat + '&ids=' + p.id))),
         p.img || '/img/pins/pin_03_mdc_top5_celulares.jpg',
         p.name + ' — ' + formatBRL(effectivePrice(p).price) + ' • Compare no Minha Decisão Certa'
       );
@@ -1383,7 +1401,7 @@ function renderCompareTray() {
 function renderScoreboard(selected) {
   var sb = el('duel-scoreboard');
   if (!sb) return;
-  if (state.cat !== 'celulares' && state.cat !== 'tvs') {
+  if (state.cat !== 'celulares' && state.cat !== 'tvs' && state.cat !== 'airfryers') {
     sb.hidden = true;
     sb.innerHTML = '';
     return;
@@ -1397,6 +1415,15 @@ function renderScoreboard(selected) {
         { key: 'games', label: '🎮 Games & Hz' },
         { key: 'som', label: '🔊 Som' },
         { key: 'sistema', label: '📲 Sistema Smart' }
+      ]
+    : state.cat === 'airfryers'
+    ? [
+        { key: 'geral', label: '⭐ Nota Geral' },
+        { key: 'custoBeneficio', label: '🏆 Custo-Benefício' },
+        { key: 'capacidade', label: '🍗 Capacidade & Família' },
+        { key: 'potencia', label: '⚡ Potência & Rapidez' },
+        { key: 'recursos', label: '✨ Recursos & Painel' },
+        { key: 'praticidade', label: '🧽 Limpeza & Tomada' }
       ]
     : [
         { key: 'geral', label: '⭐ Nota Geral' },
@@ -2607,6 +2634,8 @@ if (typeof module !== 'undefined' && module.exports) {
     computePhoneScores: computePhoneScores,
     computeTvScores: computeTvScores,
     TVS_CATALOG: TVS_CATALOG,
+    computeAirFryerScores: computeAirFryerScores,
+    AIRFRYERS_CATALOG: AIRFRYERS_CATALOG,
     filterPhones: filterPhones,
     formatBRL: formatBRL,
     fmtScore: fmtScore,

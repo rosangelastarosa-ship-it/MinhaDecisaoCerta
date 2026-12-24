@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T16:01:25.568Z",
+  "generatedAt": "2026-12-24T16:31:24.738Z",
   "phonesCount": 40,
   "duelsCount": 30,
   "tvsCount": 25,
@@ -8,6 +8,8 @@
   "bikeDuelsCount": 15,
   "washersCount": 15,
   "washerDuelsCount": 15,
+  "airfryersCount": 19,
+  "airfryerDuelsCount": 18,
   "routes": [
     {
       "url": "https://www.minhadecisaocerta.com.br/celular/galaxy-a06-5g",
@@ -1068,6 +1070,228 @@
     {
       "url": "https://www.minhadecisaocerta.com.br/comparar-lavadora/colormaq-15kg-vs-mueller-15kg",
       "relPath": "comparar-lavadora/colormaq-15kg-vs-mueller-15kg/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/airfryer/mondial-afon-12l",
+      "relPath": "airfryer/mondial-afon-12l/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/airfryer/oster-ofrt780-oven-12l",
+      "relPath": "airfryer/oster-ofrt780-oven-12l/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/airfryer/britania-baf11a-oven-11l",
+      "relPath": "airfryer/britania-baf11a-oven-11l/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/airfryer/itatiaia-oven-12l",
+      "relPath": "airfryer/itatiaia-oven-12l/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/airfryer/britania-bfr2150rs-oven-12l",
+      "relPath": "airfryer/britania-bfr2150rs-oven-12l/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/airfryer/arno-afd2-dual-8-3l",
+      "relPath": "airfryer/arno-afd2-dual-8-3l/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/airfryer/midea-fwm85p1-8-5l",
+      "relPath": "airfryer/midea-fwm85p1-8-5l/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/airfryer/mondial-afn-80-bi-8l",
+      "relPath": "airfryer/mondial-afn-80-bi-8l/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/airfryer/philips-walita-na130-6-2l",
+      "relPath": "airfryer/philips-walita-na130-6-2l/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/airfryer/electrolux-eaf40-5-8l",
+      "relPath": "airfryer/electrolux-eaf40-5-8l/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/airfryer/britania-bfr50-5-5l",
+      "relPath": "airfryer/britania-bfr50-5-5l/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/airfryer/mondial-afn-50-bi-5l",
+      "relPath": "airfryer/mondial-afn-50-bi-5l/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/airfryer/oster-digital-clear-4-6l",
+      "relPath": "airfryer/oster-digital-clear-4-6l/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/airfryer/philips-walita-na120-4-2l",
+      "relPath": "airfryer/philips-walita-na120-4-2l/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/airfryer/gaabor-duo",
+      "relPath": "airfryer/gaabor-duo/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/airfryer/britania-bfr21p",
+      "relPath": "airfryer/britania-bfr21p/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/airfryer/mondial-af-36-bi-3-6l",
+      "relPath": "airfryer/mondial-af-36-bi-3-6l/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/airfryer/mondial-af-30-family-3-5l",
+      "relPath": "airfryer/mondial-af-30-family-3-5l/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/airfryer/gaabor-af20m-mini-1-4l",
+      "relPath": "airfryer/gaabor-af20m-mini-1-4l/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-airfryer/mondial-afon-12l-vs-britania-baf11a-oven-11l",
+      "relPath": "comparar-airfryer/mondial-afon-12l-vs-britania-baf11a-oven-11l/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-airfryer/mondial-afon-12l-vs-oster-ofrt780-oven-12l",
+      "relPath": "comparar-airfryer/mondial-afon-12l-vs-oster-ofrt780-oven-12l/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-airfryer/mondial-afon-12l-vs-itatiaia-oven-12l",
+      "relPath": "comparar-airfryer/mondial-afon-12l-vs-itatiaia-oven-12l/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-airfryer/mondial-afon-12l-vs-mondial-afn-80-bi-8l",
+      "relPath": "comparar-airfryer/mondial-afon-12l-vs-mondial-afn-80-bi-8l/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-airfryer/mondial-afon-12l-vs-britania-bfr2150rs-oven-12l",
+      "relPath": "comparar-airfryer/mondial-afon-12l-vs-britania-bfr2150rs-oven-12l/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-airfryer/oster-ofrt780-oven-12l-vs-arno-afd2-dual-8-3l",
+      "relPath": "comparar-airfryer/oster-ofrt780-oven-12l-vs-arno-afd2-dual-8-3l/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-airfryer/arno-afd2-dual-8-3l-vs-midea-fwm85p1-8-5l",
+      "relPath": "comparar-airfryer/arno-afd2-dual-8-3l-vs-midea-fwm85p1-8-5l/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-airfryer/midea-fwm85p1-8-5l-vs-mondial-afn-80-bi-8l",
+      "relPath": "comparar-airfryer/midea-fwm85p1-8-5l-vs-mondial-afn-80-bi-8l/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-airfryer/philips-walita-na130-6-2l-vs-electrolux-eaf40-5-8l",
+      "relPath": "comparar-airfryer/philips-walita-na130-6-2l-vs-electrolux-eaf40-5-8l/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-airfryer/philips-walita-na130-6-2l-vs-mondial-afn-50-bi-5l",
+      "relPath": "comparar-airfryer/philips-walita-na130-6-2l-vs-mondial-afn-50-bi-5l/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-airfryer/mondial-afn-50-bi-5l-vs-britania-bfr50-5-5l",
+      "relPath": "comparar-airfryer/mondial-afn-50-bi-5l-vs-britania-bfr50-5-5l/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-airfryer/britania-bfr50-5-5l-vs-electrolux-eaf40-5-8l",
+      "relPath": "comparar-airfryer/britania-bfr50-5-5l-vs-electrolux-eaf40-5-8l/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-airfryer/philips-walita-na120-4-2l-vs-oster-digital-clear-4-6l",
+      "relPath": "comparar-airfryer/philips-walita-na120-4-2l-vs-oster-digital-clear-4-6l/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-airfryer/philips-walita-na120-4-2l-vs-gaabor-duo",
+      "relPath": "comparar-airfryer/philips-walita-na120-4-2l-vs-gaabor-duo/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-airfryer/gaabor-duo-vs-britania-bfr21p",
+      "relPath": "comparar-airfryer/gaabor-duo-vs-britania-bfr21p/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-airfryer/gaabor-duo-vs-mondial-af-36-bi-3-6l",
+      "relPath": "comparar-airfryer/gaabor-duo-vs-mondial-af-36-bi-3-6l/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-airfryer/mondial-af-36-bi-3-6l-vs-mondial-af-30-family-3-5l",
+      "relPath": "comparar-airfryer/mondial-af-36-bi-3-6l-vs-mondial-af-30-family-3-5l/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-airfryer/mondial-af-36-bi-3-6l-vs-gaabor-af20m-mini-1-4l",
+      "relPath": "comparar-airfryer/mondial-af-36-bi-3-6l-vs-gaabor-af20m-mini-1-4l/index.html",
       "priority": "0.80",
       "changefreq": "weekly"
     }

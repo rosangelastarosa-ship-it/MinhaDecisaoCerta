@@ -23,6 +23,7 @@ execFileSync(process.execPath, [path.join(__dirname, 'build_celulares_bundle.js'
 execFileSync(process.execPath, [path.join(__dirname, 'build_tvs_bundle.js')], { stdio: 'inherit' });
 execFileSync(process.execPath, [path.join(__dirname, 'build_bicicletas_bundle.js')], { stdio: 'inherit' });
 execFileSync(process.execPath, [path.join(__dirname, 'build_lavadoras_bundle.js')], { stdio: 'inherit' });
+execFileSync(process.execPath, [path.join(__dirname, 'build_airfryers_bundle.js')], { stdio: 'inherit' });
 
 // 1b. Garantir base inicial de histórico de preços (sem inventar histórico passado)
 const historyJsonPath = path.join(ROOT, 'data', 'price-history.json');
@@ -35,6 +36,7 @@ const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'celulares.js
 const tvCatalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'tvs.json'), 'utf8'));
 const bikeCatalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'bicicletas.json'), 'utf8'));
 const washerCatalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'lavadoras.json'), 'utf8'));
+const airfryerCatalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'airfryers.json'), 'utf8'));
 const app = require(path.join(ROOT, 'app.js'));
 const { renderPhonePage } = require(path.join(ROOT, 'templates', 'ficha-celular.js'));
 const { renderDuelPage } = require(path.join(ROOT, 'templates', 'duelo-celular.js'));
@@ -49,6 +51,9 @@ const { renderHubBikesPage } = require(path.join(ROOT, 'templates', 'hub-bicicle
 const { renderWasherPage } = require(path.join(ROOT, 'templates', 'ficha-lavadora.js'));
 const { renderWasherDuelPage } = require(path.join(ROOT, 'templates', 'duelo-lavadora.js'));
 const { renderHubWashersPage } = require(path.join(ROOT, 'templates', 'hub-lavadoras.js'));
+const { renderAirFryerPage } = require(path.join(ROOT, 'templates', 'ficha-airfryer.js'));
+const { renderAirFryerDuelPage } = require(path.join(ROOT, 'templates', 'duelo-airfryer.js'));
+const { renderHubAirFryersPage } = require(path.join(ROOT, 'templates', 'hub-airfryers.js'));
 
 const allPhones = app.productsOf('celulares');
 const byId = new Map(allPhones.map(p => [p.id, p]));
@@ -61,6 +66,9 @@ const bikeById = new Map(allBikes.map(b => [b.id, b]));
 
 const allWashers = washerCatalog.washers || [];
 const washerById = new Map(allWashers.map(w => [w.id, w]));
+
+const allAirFryers = app.productsOf('airfryers');
+const airfryerById = new Map(allAirFryers.map(af => [af.id, af]));
 
 // 2. Duelos de alta intenção de busca no Brasil (popularDuels + cruzamentos estratégicos por faixa)
 const EXTRA_DUEL_PAIRS = [
@@ -167,6 +175,21 @@ const seenWasherPairs = new Set();
 });
 const washerDuelSlugSet = new Set(washerDuelsIndex.map(d => d.slug));
 
+// 2e. Duelos de Air Fryers
+const airfryerDuelsIndex = [];
+const seenAirFryerPairs = new Set();
+(airfryerCatalog.popularDuels || []).forEach(pair => {
+  if (!Array.isArray(pair) || pair.length < 2) return;
+  const a = airfryerById.get(pair[0]);
+  const b = airfryerById.get(pair[1]);
+  if (!a || !b || a.id === b.id) return;
+  const key = [a.id, b.id].sort().join('::');
+  if (seenAirFryerPairs.has(key)) return;
+  seenAirFryerPairs.add(key);
+  airfryerDuelsIndex.push({ slug: `${a.id}-vs-${b.id}`, a, b });
+});
+const airfryerDuelSlugSet = new Set(airfryerDuelsIndex.map(d => d.slug));
+
 const ctx = {
   app,
   allPhones,
@@ -181,6 +204,9 @@ const ctx = {
   allWashers,
   washerDuelsIndex,
   washerDuelSlugSet,
+  allAirFryers,
+  airfryerDuelsIndex,
+  airfryerDuelSlugSet,
   priceHistoryDb
 };
 
@@ -296,11 +322,38 @@ washerDuelsIndex.forEach(duel => {
   });
 });
 
+// 4h. Gerar páginas de Ficha Técnica de Air Fryers (/airfryer/<id>)
+allAirFryers.forEach(af => {
+  const relPath = path.join('airfryer', af.id, 'index.html');
+  const html = renderAirFryerPage(af, ctx);
+  writeHtml(relPath, html);
+  generatedRoutes.push({
+    url: `https://www.minhadecisaocerta.com.br/airfryer/${af.id}`,
+    relPath: relPath.replace(/\\/g, '/'),
+    priority: '0.85',
+    changefreq: 'weekly'
+  });
+});
+
+// 4i. Gerar páginas estáticas de Duelos de Air Fryers (/comparar-airfryer/<id-a>-vs-<id-b>)
+airfryerDuelsIndex.forEach(duel => {
+  const relPath = path.join('comparar-airfryer', duel.slug, 'index.html');
+  const html = renderAirFryerDuelPage(duel, ctx);
+  writeHtml(relPath, html);
+  generatedRoutes.push({
+    url: `https://www.minhadecisaocerta.com.br/comparar-airfryer/${duel.slug}`,
+    relPath: relPath.replace(/\\/g, '/'),
+    priority: '0.80',
+    changefreq: 'weekly'
+  });
+});
+
 // 5. Gerar hubs e Radar de Ofertas /ofertas
 writeHtml('fichas-celulares.html', renderHubFichasPage(ctx));
 writeHtml('fichas-tvs.html', renderHubTvsPage(ctx));
 writeHtml('fichas-bicicletas.html', renderHubBikesPage(ctx));
 writeHtml('fichas-lava-e-seca.html', renderHubWashersPage(ctx));
+writeHtml('fichas-airfryers.html', renderHubAirFryersPage(ctx));
 writeHtml('ofertas.html', renderRadarOfertasPage(ctx));
 
 // 6. Salvar manifesto de rotas geradas (usado pelo generate_sitemap.js)
@@ -316,6 +369,8 @@ fs.writeFileSync(
     bikeDuelsCount: bikeDuelsIndex.length,
     washersCount: allWashers.length,
     washerDuelsCount: washerDuelsIndex.length,
+    airfryersCount: allAirFryers.length,
+    airfryerDuelsCount: airfryerDuelsIndex.length,
     routes: generatedRoutes
   }, null, 2) + '\n',
   'utf8'
@@ -324,4 +379,4 @@ fs.writeFileSync(
 // 7. Regenerar sitemap.xml automaticamente
 execFileSync(process.execPath, [path.join(ROOT, 'generate_sitemap.js')], { stdio: 'inherit' });
 
-console.log(`\n🚀 Build concluído: ${allPhones.length} celulares + ${allTvs.length} TVs + ${allBikes.length} bicicletas + ${allWashers.length} lava e seca/lavadoras (${generatedRoutes.length} páginas geradas + hubs + /ofertas).`);
+console.log(`\n🚀 Build concluído: ${allPhones.length} celulares + ${allTvs.length} TVs + ${allBikes.length} bicicletas + ${allWashers.length} lava e seca/lavadoras + ${allAirFryers.length} Air Fryers (${generatedRoutes.length} páginas geradas + hubs + /ofertas).`);
