@@ -1,9 +1,11 @@
 {
-  "generatedAt": "2026-12-24T15:36:05.596Z",
+  "generatedAt": "2026-12-24T15:50:00.729Z",
   "phonesCount": 40,
   "duelsCount": 30,
   "tvsCount": 25,
   "tvDuelsCount": 20,
+  "bikesCount": 17,
+  "bikeDuelsCount": 15,
   "routes": [
     {
       "url": "https://www.minhadecisaocerta.com.br/celular/galaxy-a06-5g",
@@ -692,6 +694,198 @@
     {
       "url": "https://www.minhadecisaocerta.com.br/comparar-tv/lg-55qned73-vs-tcl-55p7k",
       "relPath": "comparar-tv/lg-55qned73-vs-tcl-55p7k/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/bicicleta/kgt-shift-aco-aro29",
+      "relPath": "bicicleta/kgt-shift-aco-aro29/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/bicicleta/kgt-shift-aluminio-aro29",
+      "relPath": "bicicleta/kgt-shift-aluminio-aro29/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/bicicleta/gt-sprint-mx7-aro29",
+      "relPath": "bicicleta/gt-sprint-mx7-aro29/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/bicicleta/ksw-xlt100-24v",
+      "relPath": "bicicleta/ksw-xlt100-24v/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/bicicleta/vega-aluminio-aro29",
+      "relPath": "bicicleta/vega-aluminio-aro29/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/bicicleta/ultra-summer-retro-aro26",
+      "relPath": "bicicleta/ultra-summer-retro-aro26/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/bicicleta/caloi-montana-aro29",
+      "relPath": "bicicleta/caloi-montana-aro29/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/bicicleta/caloi-max-aro24",
+      "relPath": "bicicleta/caloi-max-aro24/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/bicicleta/colli-gps-aro26",
+      "relPath": "bicicleta/colli-gps-aro26/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/bicicleta/caloi-andes-aro26",
+      "relPath": "bicicleta/caloi-andes-aro26/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/bicicleta/colli-athena-aro29",
+      "relPath": "bicicleta/colli-athena-aro29/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/bicicleta/ksw-aro29-hidraulico-24v",
+      "relPath": "bicicleta/ksw-aro29-hidraulico-24v/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/bicicleta/caloi-aspen-aro29-hidraulico",
+      "relPath": "bicicleta/caloi-aspen-aro29-hidraulico/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/bicicleta/caloi-29-sport-21v",
+      "relPath": "bicicleta/caloi-29-sport-21v/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/bicicleta/caloi-29-comp-24v",
+      "relPath": "bicicleta/caloi-29-comp-24v/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/bicicleta/oggi-hacker-sport-21v",
+      "relPath": "bicicleta/oggi-hacker-sport-21v/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/bicicleta/caloi-evibe-rush-eletrica",
+      "relPath": "bicicleta/caloi-evibe-rush-eletrica/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-bicicleta/oggi-hacker-sport-21v-vs-caloi-29-comp-24v",
+      "relPath": "comparar-bicicleta/oggi-hacker-sport-21v-vs-caloi-29-comp-24v/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-bicicleta/oggi-hacker-sport-21v-vs-caloi-aspen-aro29-hidraulico",
+      "relPath": "comparar-bicicleta/oggi-hacker-sport-21v-vs-caloi-aspen-aro29-hidraulico/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-bicicleta/caloi-aspen-aro29-hidraulico-vs-ksw-aro29-hidraulico-24v",
+      "relPath": "comparar-bicicleta/caloi-aspen-aro29-hidraulico-vs-ksw-aro29-hidraulico-24v/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-bicicleta/caloi-aspen-aro29-hidraulico-vs-caloi-29-sport-21v",
+      "relPath": "comparar-bicicleta/caloi-aspen-aro29-hidraulico-vs-caloi-29-sport-21v/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-bicicleta/caloi-29-sport-21v-vs-caloi-29-comp-24v",
+      "relPath": "comparar-bicicleta/caloi-29-sport-21v-vs-caloi-29-comp-24v/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-bicicleta/caloi-montana-aro29-vs-colli-athena-aro29",
+      "relPath": "comparar-bicicleta/caloi-montana-aro29-vs-colli-athena-aro29/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-bicicleta/caloi-montana-aro29-vs-ksw-xlt100-24v",
+      "relPath": "comparar-bicicleta/caloi-montana-aro29-vs-ksw-xlt100-24v/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-bicicleta/ksw-xlt100-24v-vs-ksw-aro29-hidraulico-24v",
+      "relPath": "comparar-bicicleta/ksw-xlt100-24v-vs-ksw-aro29-hidraulico-24v/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-bicicleta/ksw-xlt100-24v-vs-gt-sprint-mx7-aro29",
+      "relPath": "comparar-bicicleta/ksw-xlt100-24v-vs-gt-sprint-mx7-aro29/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-bicicleta/vega-aluminio-aro29-vs-kgt-shift-aluminio-aro29",
+      "relPath": "comparar-bicicleta/vega-aluminio-aro29-vs-kgt-shift-aluminio-aro29/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-bicicleta/kgt-shift-aluminio-aro29-vs-kgt-shift-aco-aro29",
+      "relPath": "comparar-bicicleta/kgt-shift-aluminio-aro29-vs-kgt-shift-aco-aro29/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-bicicleta/caloi-andes-aro26-vs-colli-gps-aro26",
+      "relPath": "comparar-bicicleta/caloi-andes-aro26-vs-colli-gps-aro26/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-bicicleta/caloi-andes-aro26-vs-ultra-summer-retro-aro26",
+      "relPath": "comparar-bicicleta/caloi-andes-aro26-vs-ultra-summer-retro-aro26/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-bicicleta/caloi-max-aro24-vs-caloi-andes-aro26",
+      "relPath": "comparar-bicicleta/caloi-max-aro24-vs-caloi-andes-aro26/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-bicicleta/caloi-evibe-rush-eletrica-vs-oggi-hacker-sport-21v",
+      "relPath": "comparar-bicicleta/caloi-evibe-rush-eletrica-vs-oggi-hacker-sport-21v/index.html",
       "priority": "0.80",
       "changefreq": "weekly"
     }

@@ -20,10 +20,10 @@ function test(name, fn) {
   console.log('✓ ' + name);
 }
 
-test('Manifesto contém 40 fichas técnicas e 30 duelos estáticos de celulares (+ TVs)', () => {
+test('Manifesto contém todas as fichas técnicas e duelos estáticos (Celulares + TVs + Bicicletas)', () => {
   assert.strictEqual(manifest.phonesCount, catalog.phones.length);
   assert.strictEqual(manifest.duelsCount, 30);
-  const expectedTotal = manifest.phonesCount + manifest.duelsCount + (manifest.tvsCount || 0) + (manifest.tvDuelsCount || 0);
+  const expectedTotal = manifest.phonesCount + manifest.duelsCount + (manifest.tvsCount || 0) + (manifest.tvDuelsCount || 0) + (manifest.bikesCount || 0) + (manifest.bikeDuelsCount || 0);
   assert.strictEqual(manifest.routes.length, expectedTotal);
 });
 

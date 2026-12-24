@@ -18,9 +18,10 @@ const { execFileSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..');
 
-// 1. Validar JSONs e atualizar data/celulares.js e data/tvs.js
+// 1. Validar JSONs e atualizar data/celulares.js, data/tvs.js e data/bicicletas.js
 execFileSync(process.execPath, [path.join(__dirname, 'build_celulares_bundle.js')], { stdio: 'inherit' });
 execFileSync(process.execPath, [path.join(__dirname, 'build_tvs_bundle.js')], { stdio: 'inherit' });
+execFileSync(process.execPath, [path.join(__dirname, 'build_bicicletas_bundle.js')], { stdio: 'inherit' });
 
 // 1b. Garantir base inicial de histórico de preços (sem inventar histórico passado)
 const historyJsonPath = path.join(ROOT, 'data', 'price-history.json');
@@ -31,6 +32,7 @@ const priceHistoryDb = JSON.parse(fs.readFileSync(historyJsonPath, 'utf8'));
 
 const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'celulares.json'), 'utf8'));
 const tvCatalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'tvs.json'), 'utf8'));
+const bikeCatalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'bicicletas.json'), 'utf8'));
 const app = require(path.join(ROOT, 'app.js'));
 const { renderPhonePage } = require(path.join(ROOT, 'templates', 'ficha-celular.js'));
 const { renderDuelPage } = require(path.join(ROOT, 'templates', 'duelo-celular.js'));
@@ -39,12 +41,18 @@ const { renderRadarOfertasPage } = require(path.join(ROOT, 'templates', 'radar-o
 const { renderTvPage } = require(path.join(ROOT, 'templates', 'ficha-tv.js'));
 const { renderTvDuelPage } = require(path.join(ROOT, 'templates', 'duelo-tv.js'));
 const { renderHubTvsPage } = require(path.join(ROOT, 'templates', 'hub-tvs.js'));
+const { renderBikePage } = require(path.join(ROOT, 'templates', 'ficha-bicicleta.js'));
+const { renderBikeDuelPage } = require(path.join(ROOT, 'templates', 'duelo-bicicleta.js'));
+const { renderHubBikesPage } = require(path.join(ROOT, 'templates', 'hub-bicicletas.js'));
 
 const allPhones = app.productsOf('celulares');
 const byId = new Map(allPhones.map(p => [p.id, p]));
 
 const allTvs = app.productsOf('tvs');
 const tvById = new Map(allTvs.map(t => [t.id, t]));
+
+const allBikes = bikeCatalog.bikes || [];
+const bikeById = new Map(allBikes.map(b => [b.id, b]));
 
 // 2. Duelos de alta intenção de busca no Brasil (popularDuels + cruzamentos estratégicos por faixa)
 const EXTRA_DUEL_PAIRS = [
@@ -121,6 +129,21 @@ const seenTvPairs = new Set();
 });
 const tvDuelSlugSet = new Set(tvDuelsIndex.map(d => d.slug));
 
+// 2c. Duelos de Bicicletas
+const bikeDuelsIndex = [];
+const seenBikePairs = new Set();
+(bikeCatalog.popularDuels || []).forEach(pair => {
+  if (!Array.isArray(pair) || pair.length < 2) return;
+  const a = bikeById.get(pair[0]);
+  const b = bikeById.get(pair[1]);
+  if (!a || !b || a.id === b.id) return;
+  const key = [a.id, b.id].sort().join('::');
+  if (seenBikePairs.has(key)) return;
+  seenBikePairs.add(key);
+  bikeDuelsIndex.push({ slug: `${a.id}-vs-${b.id}`, a, b });
+});
+const bikeDuelSlugSet = new Set(bikeDuelsIndex.map(d => d.slug));
+
 const ctx = {
   app,
   allPhones,
@@ -129,6 +152,9 @@ const ctx = {
   allTvs,
   tvDuelsIndex,
   tvDuelSlugSet,
+  allBikes,
+  bikeDuelsIndex,
+  bikeDuelSlugSet,
   priceHistoryDb
 };
 
@@ -192,9 +218,36 @@ tvDuelsIndex.forEach(duel => {
   });
 });
 
-// 5. Gerar hubs /fichas-celulares, /fichas-tvs e Radar de Ofertas /ofertas
+// 4d. Gerar 17 páginas de Ficha Técnica de Bicicletas (/bicicleta/<id>)
+allBikes.forEach(bike => {
+  const relPath = path.join('bicicleta', bike.id, 'index.html');
+  const html = renderBikePage(bike, ctx);
+  writeHtml(relPath, html);
+  generatedRoutes.push({
+    url: `https://www.minhadecisaocerta.com.br/bicicleta/${bike.id}`,
+    relPath: relPath.replace(/\\/g, '/'),
+    priority: '0.85',
+    changefreq: 'weekly'
+  });
+});
+
+// 4e. Gerar 15 páginas estáticas de Duelos de Bicicletas (/comparar-bicicleta/<id-a>-vs-<id-b>)
+bikeDuelsIndex.forEach(duel => {
+  const relPath = path.join('comparar-bicicleta', duel.slug, 'index.html');
+  const html = renderBikeDuelPage(duel, ctx);
+  writeHtml(relPath, html);
+  generatedRoutes.push({
+    url: `https://www.minhadecisaocerta.com.br/comparar-bicicleta/${duel.slug}`,
+    relPath: relPath.replace(/\\/g, '/'),
+    priority: '0.80',
+    changefreq: 'weekly'
+  });
+});
+
+// 5. Gerar hubs /fichas-celulares, /fichas-tvs, /fichas-bicicletas e Radar de Ofertas /ofertas
 writeHtml('fichas-celulares.html', renderHubFichasPage(ctx));
 writeHtml('fichas-tvs.html', renderHubTvsPage(ctx));
+writeHtml('fichas-bicicletas.html', renderHubBikesPage(ctx));
 writeHtml('ofertas.html', renderRadarOfertasPage(ctx));
 
 // 6. Salvar manifesto de rotas geradas (usado pelo generate_sitemap.js)
@@ -206,6 +259,8 @@ fs.writeFileSync(
     duelsCount: finalDuels.length,
     tvsCount: allTvs.length,
     tvDuelsCount: tvDuelsIndex.length,
+    bikesCount: allBikes.length,
+    bikeDuelsCount: bikeDuelsIndex.length,
     routes: generatedRoutes
   }, null, 2) + '\n',
   'utf8'
@@ -214,4 +269,4 @@ fs.writeFileSync(
 // 7. Regenerar sitemap.xml automaticamente
 execFileSync(process.execPath, [path.join(ROOT, 'generate_sitemap.js')], { stdio: 'inherit' });
 
-console.log(`\n🚀 Build concluído: ${allPhones.length} fichas celulares + ${finalDuels.length} duelos celulares + ${allTvs.length} fichas TVs + ${tvDuelsIndex.length} duelos TVs + /fichas-celulares + /fichas-tvs + /ofertas.`);
+console.log(`\n🚀 Build concluído: ${allPhones.length} fichas celulares + ${finalDuels.length} duelos celulares + ${allTvs.length} fichas TVs + ${tvDuelsIndex.length} duelos TVs + ${allBikes.length} fichas bicicletas + ${bikeDuelsIndex.length} duelos bicicletas + hubs + /ofertas.`);
