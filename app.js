@@ -52,6 +52,20 @@ var AIRFRYERS_CATALOG = (function loadAirFryersCatalog() {
   return { airfryers: [], popularDuels: [] };
 })();
 
+var NOTEBOOKS_CATALOG = (function loadNotebooksCatalog() {
+  if (typeof window !== 'undefined' && window.MDC_NOTEBOOKS) {
+    return window.MDC_NOTEBOOKS;
+  }
+  if (typeof require === 'function') {
+    try {
+      return require('./data/notebooks.json');
+    } catch (e) {
+      return { notebooks: [], popularDuels: [] };
+    }
+  }
+  return { notebooks: [], popularDuels: [] };
+})();
+
 var CATEGORIES = [
   { id: 'celulares', label: 'Celulares', guide: 'https://www.minhadecisaocerta.com.br/celulares' },
   { id: 'notebooks', label: 'Notebooks', guide: 'https://www.minhadecisaocerta.com.br/notebooks' },
@@ -59,47 +73,7 @@ var CATEGORIES = [
   { id: 'airfryers', label: 'Air fryers', guide: 'https://www.minhadecisaocerta.com.br/airfryers' }
 ];
 
-var OTHER_PRODUCTS = [
-  /* ---------------- Notebooks (Out/2026) ---------------- */
-  {
-    id: 'acer-aspire-5', cat: 'notebooks', name: 'Acer Aspire 5 (Ryzen 5)',
-    exactModel: ['aspire 5'],
-    rating: 9.5, ratingText: '9,5 / 10 — Melhor custo-benefício do ano',
-    price: 2864.01, store: 'Preço médio do guia', priceDate: 'Out/2026',
-    shopeeQuery: 'Notebook Acer Aspire 5',
-    img: 'img/acer_aspire.jpg', tag: 'Melhor custo-benefício do ano',
-    specs: {
-      processador: { text: 'Ryzen 5' }, ram: { text: '—' }, tela: { text: '—' },
-      bateria: { text: '5–6 h', num: 5.5 }, armazenamento: { text: 'SSD NVMe' }
-    }
-  },
-  {
-    id: 'macbook-air-m1', cat: 'notebooks', name: 'Apple MacBook Air M1',
-    exactModel: ['macbook air', 'm1'],
-    rating: 9.5, ratingText: '9,5 / 10 — Melhor notebook premium',
-    price: 5029.08, store: 'Preço médio do guia', priceDate: 'Out/2026',
-    shopeeQuery: 'Apple MacBook Air M1',
-    img: 'img/macbook_air.jpg', tag: 'Bateria de 14h+',
-    specs: {
-      processador: { text: 'Apple M1' }, ram: { text: '—' },
-      tela: { text: 'Retina' },
-      bateria: { text: '14h+', num: 14 }, armazenamento: { text: '256 GB SSD', num: 256 }
-    }
-  },
-  {
-    id: 'asus-vivobook', cat: 'notebooks', name: 'ASUS Vivobook (Ryzen 7)',
-    exactModel: ['vivobook'],
-    rating: 9.2, ratingText: '9,2 / 10',
-    price: 5714.88, store: 'Preço médio do guia', priceDate: 'Out/2026',
-    shopeeQuery: 'Notebook ASUS Vivobook OLED',
-    img: 'img/asus_vivobook.jpg', tag: 'Tela OLED espetacular',
-    specs: {
-      processador: { text: 'Ryzen 7' },
-      ram: { text: '16 GB', num: 16 }, tela: { text: 'OLED' },
-      bateria: { text: '—' }, armazenamento: { text: '—' }
-    }
-  }
-];
+var OTHER_PRODUCTS = [];
 
 /* ------------------------------------------------------------------ */
 /* Motor de Notas Transparentes (0 a 10) estilo TudoCelular           */
@@ -224,7 +198,36 @@ function computeAirFryerScores(af, priceOverride) {
   };
 }
 
-/* Inicializa lista unificada PRODUCTS com notas calculadas nos celulares, TVs e Air fryers */
+function computeNotebookScores(nb, priceOverride) {
+  if (!nb || !nb.specs) return null;
+  var sp = nb.specs;
+  var num = function (k, fb) { return (sp[k] && typeof sp[k].score === 'number') ? sp[k].score : fb; };
+
+  var desempenho    = round1(clamp((num('processador', 82) * 0.55 + num('ram', 80) * 0.25 + num('gpu', 72) * 0.20) / 10, 5.0, 9.9));
+  var tela          = round1(clamp(num('tela', 82) / 10, 5.0, 9.9));
+  var bateria       = round1(clamp((num('bateria', 80) * 0.65 + num('portabilidade', 82) * 0.35) / 10, 4.5, 9.9));
+  var armazenamento = round1(clamp((num('armazenamento', 82) * 0.65 + num('sistema', 84) * 0.35) / 10, 5.5, 9.8));
+
+  var geral = round1(clamp(
+    desempenho * 0.36 + tela * 0.24 + bateria * 0.22 + armazenamento * 0.18,
+    5.5, 9.8
+  ));
+
+  var price = Number(priceOverride || nb.price || 3600);
+  var expected = 6.9 + 3.4 * Math.log10(Math.max(price, 2000) / 2300);
+  var custoBeneficio = round1(clamp(8.0 + (geral - expected) * 1.15, 5.8, 9.7));
+
+  return {
+    geral: geral,
+    custoBeneficio: custoBeneficio,
+    desempenho: desempenho,
+    tela: tela,
+    bateria: bateria,
+    armazenamento: armazenamento
+  };
+}
+
+/* Inicializa lista unificada PRODUCTS com notas calculadas nas 4 categorias */
 var PHONE_PRODUCTS = (CELULARES_CATALOG.phones || []).map(function (p) {
   var copy = JSON.parse(JSON.stringify(p));
   copy.scores = computePhoneScores(copy);
@@ -246,9 +249,16 @@ var AIRFRYER_PRODUCTS = (AIRFRYERS_CATALOG.airfryers || []).map(function (af) {
   return copy;
 });
 
-var PRODUCTS = PHONE_PRODUCTS.concat(TV_PRODUCTS).concat(AIRFRYER_PRODUCTS).concat(OTHER_PRODUCTS);
+var NOTEBOOK_PRODUCTS = (NOTEBOOKS_CATALOG.notebooks || []).map(function (nb) {
+  var copy = JSON.parse(JSON.stringify(nb));
+  copy.scores = computeNotebookScores(copy);
+  copy.rating = copy.scores ? copy.scores.geral : (copy.rating || null);
+  return copy;
+});
 
-/* Linhas da tabela por categoria (com agrupamento em Celulares, TVs e Air fryers). */
+var PRODUCTS = PHONE_PRODUCTS.concat(NOTEBOOK_PRODUCTS).concat(TV_PRODUCTS).concat(AIRFRYER_PRODUCTS).concat(OTHER_PRODUCTS);
+
+/* Linhas da tabela por categoria (todas as 4 categorias agrupadas com placar MDC). */
 var SPEC_ROWS = {
   celulares: [
     { key: 'price', label: 'Preço', better: 'low', group: 'Resumo & Preço' },
@@ -268,13 +278,17 @@ var SPEC_ROWS = {
     { key: 'peso', label: 'Peso', better: 'low', group: 'Sistema & Dimensões' }
   ],
   notebooks: [
-    { key: 'price', label: 'Preço', better: 'low' },
-    { key: 'rating', label: 'Nota do guia', better: 'high' },
-    { key: 'processador', label: 'Processador', better: null },
-    { key: 'ram', label: 'Memória RAM', better: 'high' },
-    { key: 'tela', label: 'Tela', better: null },
-    { key: 'bateria', label: 'Bateria', better: 'high' },
-    { key: 'armazenamento', label: 'Armazenamento', better: 'high' }
+    { key: 'price', label: 'Preço', better: 'low', group: 'Resumo & Preço' },
+    { key: 'scoreGeral', label: 'Nota Geral MDC', better: 'high', group: 'Resumo & Preço' },
+    { key: 'scoreCB', label: 'Custo-Benefício', better: 'high', group: 'Resumo & Preço' },
+    { key: 'processador', label: 'Processador (CPU)', better: 'high', group: 'Desempenho & Gráficos' },
+    { key: 'gpu', label: 'Placa de Vídeo (GPU)', better: 'high', group: 'Desempenho & Gráficos' },
+    { key: 'ram', label: 'Memória RAM', better: 'high', group: 'Memória & Armazenamento' },
+    { key: 'armazenamento', label: 'Armazenamento (SSD)', better: 'high', group: 'Memória & Armazenamento' },
+    { key: 'tela', label: 'Tela & Hz', better: 'high', group: 'Tela & Mobilidade' },
+    { key: 'bateria', label: 'Bateria', better: 'high', group: 'Tela & Mobilidade' },
+    { key: 'portabilidade', label: 'Peso & Construção', better: 'high', group: 'Tela & Mobilidade' },
+    { key: 'sistema', label: 'Sistema Operacional', better: 'high', group: 'Sistema' }
   ],
   tvs: [
     { key: 'price', label: 'Preço', better: 'low', group: 'Resumo & Preço' },
@@ -316,9 +330,11 @@ var PROFILES = {
     { label: '📸 Zoom 3x + 6.000 mAh', product: 'edge-60-pro', reason: 'O Motorola Edge 60 Pro une lente teleobjetiva 3x, 6.000 mAh com 90 W, 12 GB de RAM e proteção IP69.' }
   ],
   notebooks: [
-    { label: '💰 Melhor custo-benefício', product: 'acer-aspire-5', reason: 'O Acer Aspire 5 é o melhor custo-benefício do ano no guia (nota 9,5) por R$ 2.864,01.' },
-    { label: '🔋 Bateria para o dia todo', product: 'macbook-air-m1', reason: 'O MacBook Air M1 dura 14h+ longe da tomada e não esquenta — nota 9,5 no guia.' },
-    { label: '🖥️ Performance no Windows', product: 'asus-vivobook', reason: 'O ASUS Vivobook (Ryzen 7) tem 16 GB de RAM e tela OLED — o mais potente com Windows do grupo.' }
+    { label: '🎮 Melhor Gamer RTX', product: 'lenovo-loq-irx9-rtx3050', reason: 'O Lenovo LOQ IRX9 traz RTX 3050 6GB, i5 série HX e tela IPS 144Hz para jogos, vídeo e 3D.' },
+    { label: '💼 Trabalho pesado (16GB + 1TB)', product: 'dell-inspiron-15-i5-16gb-1tb', reason: 'O Dell Inspiron 15 entrega Core i5 13ª Gen, 16GB RAM, 1TB SSD, tela 120Hz e Windows 11.' },
+    { label: '💰 Custo-benefício estudos', product: 'acer-aspire-5', reason: 'O Acer Aspire 5 une tela Full HD IPS e Ryzen 5 5500U abaixo de R$ 2.900.' },
+    { label: '🔋 Bateria o dia todo', product: 'macbook-air-m1', reason: 'O MacBook Air M1 entrega 14h+ longe da tomada, tela Retina e silêncio absoluto.' },
+    { label: '🖥️ Melhor tela OLED', product: 'asus-vivobook', reason: 'O ASUS Vivobook (Ryzen 7, 16GB) tem tela OLED 100% DCI-P3 espetacular para design e filmes.' }
   ],
   tvs: [
     { label: '🏆 Melhor Mini LED 144Hz', product: 'tcl-55c6k', reason: 'A TCL 55" C6K QD-Mini LED combina brilho alto, local dimming, 144Hz, HDMI 2.1 e som Onkyo 2.1 com subwoofer.' },
@@ -337,6 +353,7 @@ var PROFILES = {
 };
 
 var CATEGORY_NOTES = {
+  notebooks: '💻 18 Notebooks reais no Brasil (Gamer RTX 3050, Trabalho 16GB, MacBooks M1/M4 e Estudos) com notas MDC por Desempenho, Tela, Bateria e SSD. Veja a central completa em /fichas-notebooks!',
   tvs: '📺 25 Smart TVs reais no Brasil (32" a 75": LED, QLED, QNED, QD-Mini LED e OLED) com notas MDC por Imagem, Games, Som e Sistema. Veja também nossa central completa em /fichas-tvs!',
   airfryers: '🍟 19 Air Fryers reais no Brasil (1,4L a 12L: Cesto Único, Cesto Duplo e Forno Oven) com notas MDC, alerta de tomada 20A e central completa em /fichas-airfryers!'
 };
@@ -535,6 +552,7 @@ function getEffectiveScores(p) {
   if (!p) return null;
   var eff = effectivePrice(p);
   if (p.cat === 'celulares') return computePhoneScores(p, eff.price);
+  if (p.cat === 'notebooks') return computeNotebookScores(p, eff.price);
   if (p.cat === 'tvs') return computeTvScores(p, eff.price);
   if (p.cat === 'airfryers') return computeAirFryerScores(p, eff.price);
   return null;
@@ -1262,10 +1280,10 @@ function renderProducts() {
         specBtn.textContent = '📋 Ver ficha';
         specBtn.addEventListener('click', function () { openSpecModal(p.id); });
         actionsRow.appendChild(specBtn);
-      } else if (p.cat === 'tvs' || p.cat === 'airfryers') {
+      } else if (p.cat === 'tvs' || p.cat === 'airfryers' || p.cat === 'notebooks') {
         var catSpecLink = document.createElement('a');
         catSpecLink.className = 'spec-open-btn';
-        catSpecLink.href = (p.cat === 'tvs' ? '/tv/' : '/airfryer/') + p.id;
+        catSpecLink.href = (p.cat === 'tvs' ? '/tv/' : (p.cat === 'airfryers' ? '/airfryer/' : '/notebook/')) + p.id;
         catSpecLink.textContent = '📋 Ver ficha';
         catSpecLink.style.textDecoration = 'none';
         catSpecLink.style.textAlign = 'center';
@@ -1284,7 +1302,10 @@ function renderProducts() {
       var pinLink = document.createElement('a');
       pinLink.className = 'card-pin-btn';
       pinLink.href = buildPinterestPinUrl(
-        p.cat === 'celulares' ? ('/celular/' + p.id) : (p.cat === 'tvs' ? ('/tv/' + p.id) : (p.cat === 'airfryers' ? ('/airfryer/' + p.id) : ('/comparador?cat=' + p.cat + '&ids=' + p.id))),
+        p.cat === 'celulares' ? ('/celular/' + p.id)
+          : (p.cat === 'tvs' ? ('/tv/' + p.id)
+          : (p.cat === 'airfryers' ? ('/airfryer/' + p.id)
+          : (p.cat === 'notebooks' ? ('/notebook/' + p.id) : ('/comparador?cat=' + p.cat + '&ids=' + p.id)))),
         p.img || '/img/pins/pin_03_mdc_top5_celulares.jpg',
         p.name + ' — ' + formatBRL(effectivePrice(p).price) + ' • Compare no Minha Decisão Certa'
       );
@@ -1401,7 +1422,7 @@ function renderCompareTray() {
 function renderScoreboard(selected) {
   var sb = el('duel-scoreboard');
   if (!sb) return;
-  if (state.cat !== 'celulares' && state.cat !== 'tvs' && state.cat !== 'airfryers') {
+  if (state.cat !== 'celulares' && state.cat !== 'tvs' && state.cat !== 'airfryers' && state.cat !== 'notebooks') {
     sb.hidden = true;
     sb.innerHTML = '';
     return;
@@ -1424,6 +1445,15 @@ function renderScoreboard(selected) {
         { key: 'potencia', label: '⚡ Potência & Rapidez' },
         { key: 'recursos', label: '✨ Recursos & Painel' },
         { key: 'praticidade', label: '🧽 Limpeza & Tomada' }
+      ]
+    : state.cat === 'notebooks'
+    ? [
+        { key: 'geral', label: '⭐ Nota Geral' },
+        { key: 'custoBeneficio', label: '🏆 Custo-Benefício' },
+        { key: 'desempenho', label: '⚡ Desempenho & GPU' },
+        { key: 'tela', label: '🖥️ Tela & Cores' },
+        { key: 'bateria', label: '🔋 Bateria & Peso' },
+        { key: 'armazenamento', label: '💾 SSD & Sistema' }
       ]
     : [
         { key: 'geral', label: '⭐ Nota Geral' },
@@ -2636,6 +2666,8 @@ if (typeof module !== 'undefined' && module.exports) {
     TVS_CATALOG: TVS_CATALOG,
     computeAirFryerScores: computeAirFryerScores,
     AIRFRYERS_CATALOG: AIRFRYERS_CATALOG,
+    computeNotebookScores: computeNotebookScores,
+    NOTEBOOKS_CATALOG: NOTEBOOKS_CATALOG,
     filterPhones: filterPhones,
     formatBRL: formatBRL,
     fmtScore: fmtScore,

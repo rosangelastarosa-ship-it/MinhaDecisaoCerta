@@ -23,7 +23,7 @@ function test(name, fn) {
 test('Manifesto contém todas as fichas técnicas e duelos estáticos gerados', () => {
   assert.strictEqual(manifest.phonesCount, catalog.phones.length);
   assert.strictEqual(manifest.duelsCount, 30);
-  const expectedTotal = manifest.phonesCount + manifest.duelsCount + (manifest.tvsCount || 0) + (manifest.tvDuelsCount || 0) + (manifest.bikesCount || 0) + (manifest.bikeDuelsCount || 0) + (manifest.washersCount || 0) + (manifest.washerDuelsCount || 0) + (manifest.airfryersCount || 0) + (manifest.airfryerDuelsCount || 0) + (manifest.fridgesCount || 0) + (manifest.fridgeDuelsCount || 0);
+  const expectedTotal = manifest.phonesCount + manifest.duelsCount + (manifest.tvsCount || 0) + (manifest.tvDuelsCount || 0) + (manifest.bikesCount || 0) + (manifest.bikeDuelsCount || 0) + (manifest.washersCount || 0) + (manifest.washerDuelsCount || 0) + (manifest.airfryersCount || 0) + (manifest.airfryerDuelsCount || 0) + (manifest.fridgesCount || 0) + (manifest.fridgeDuelsCount || 0) + (manifest.notebooksCount || 0) + (manifest.notebookDuelsCount || 0);
   assert.strictEqual(manifest.routes.length, expectedTotal);
 });
 

@@ -25,6 +25,7 @@ execFileSync(process.execPath, [path.join(__dirname, 'build_bicicletas_bundle.js
 execFileSync(process.execPath, [path.join(__dirname, 'build_lavadoras_bundle.js')], { stdio: 'inherit' });
 execFileSync(process.execPath, [path.join(__dirname, 'build_airfryers_bundle.js')], { stdio: 'inherit' });
 execFileSync(process.execPath, [path.join(__dirname, 'build_geladeiras_bundle.js')], { stdio: 'inherit' });
+execFileSync(process.execPath, [path.join(__dirname, 'build_notebooks_bundle.js')], { stdio: 'inherit' });
 
 // 1b. Garantir base inicial de histórico de preços (sem inventar histórico passado)
 const historyJsonPath = path.join(ROOT, 'data', 'price-history.json');
@@ -39,6 +40,7 @@ const bikeCatalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'biciclet
 const washerCatalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'lavadoras.json'), 'utf8'));
 const airfryerCatalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'airfryers.json'), 'utf8'));
 const fridgeCatalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'geladeiras.json'), 'utf8'));
+const notebookCatalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'notebooks.json'), 'utf8'));
 const app = require(path.join(ROOT, 'app.js'));
 const { renderPhonePage } = require(path.join(ROOT, 'templates', 'ficha-celular.js'));
 const { renderDuelPage } = require(path.join(ROOT, 'templates', 'duelo-celular.js'));
@@ -59,6 +61,9 @@ const { renderHubAirFryersPage } = require(path.join(ROOT, 'templates', 'hub-air
 const { renderFridgePage } = require(path.join(ROOT, 'templates', 'ficha-geladeira.js'));
 const { renderFridgeDuelPage } = require(path.join(ROOT, 'templates', 'duelo-geladeira.js'));
 const { renderHubFridgesPage } = require(path.join(ROOT, 'templates', 'hub-geladeiras.js'));
+const { renderNotebookPage } = require(path.join(ROOT, 'templates', 'ficha-notebook.js'));
+const { renderNotebookDuelPage } = require(path.join(ROOT, 'templates', 'duelo-notebook.js'));
+const { renderHubNotebooksPage } = require(path.join(ROOT, 'templates', 'hub-notebooks.js'));
 
 const allPhones = app.productsOf('celulares');
 const byId = new Map(allPhones.map(p => [p.id, p]));
@@ -77,6 +82,9 @@ const airfryerById = new Map(allAirFryers.map(af => [af.id, af]));
 
 const allFridges = fridgeCatalog.fridges || [];
 const fridgeById = new Map(allFridges.map(fr => [fr.id, fr]));
+
+const allNotebooks = app.productsOf('notebooks');
+const notebookById = new Map(allNotebooks.map(nb => [nb.id, nb]));
 
 // 2. Duelos de alta intenção de busca no Brasil (popularDuels + cruzamentos estratégicos por faixa)
 const EXTRA_DUEL_PAIRS = [
@@ -213,6 +221,21 @@ const seenFridgePairs = new Set();
 });
 const fridgeDuelSlugSet = new Set(fridgeDuelsIndex.map(d => d.slug));
 
+// 2g. Duelos de Notebooks
+const notebookDuelsIndex = [];
+const seenNotebookPairs = new Set();
+(notebookCatalog.popularDuels || []).forEach(pair => {
+  if (!Array.isArray(pair) || pair.length < 2) return;
+  const a = notebookById.get(pair[0]);
+  const b = notebookById.get(pair[1]);
+  if (!a || !b || a.id === b.id) return;
+  const key = [a.id, b.id].sort().join('::');
+  if (seenNotebookPairs.has(key)) return;
+  seenNotebookPairs.add(key);
+  notebookDuelsIndex.push({ slug: `${a.id}-vs-${b.id}`, a, b });
+});
+const notebookDuelSlugSet = new Set(notebookDuelsIndex.map(d => d.slug));
+
 const ctx = {
   app,
   allPhones,
@@ -233,6 +256,9 @@ const ctx = {
   allFridges,
   fridgeDuelsIndex,
   fridgeDuelSlugSet,
+  allNotebooks,
+  notebookDuelsIndex,
+  notebookDuelSlugSet,
   priceHistoryDb
 };
 
@@ -400,6 +426,32 @@ fridgeDuelsIndex.forEach(duel => {
   });
 });
 
+// 4l. Gerar páginas de Ficha Técnica de Notebooks (/notebook/<id>)
+allNotebooks.forEach(nb => {
+  const relPath = path.join('notebook', nb.id, 'index.html');
+  const html = renderNotebookPage(nb, ctx);
+  writeHtml(relPath, html);
+  generatedRoutes.push({
+    url: `https://www.minhadecisaocerta.com.br/notebook/${nb.id}`,
+    relPath: relPath.replace(/\\/g, '/'),
+    priority: '0.85',
+    changefreq: 'weekly'
+  });
+});
+
+// 4m. Gerar páginas estáticas de Duelos de Notebooks (/comparar-notebook/<id-a>-vs-<id-b>)
+notebookDuelsIndex.forEach(duel => {
+  const relPath = path.join('comparar-notebook', duel.slug, 'index.html');
+  const html = renderNotebookDuelPage(duel, ctx);
+  writeHtml(relPath, html);
+  generatedRoutes.push({
+    url: `https://www.minhadecisaocerta.com.br/comparar-notebook/${duel.slug}`,
+    relPath: relPath.replace(/\\/g, '/'),
+    priority: '0.80',
+    changefreq: 'weekly'
+  });
+});
+
 // 5. Gerar hubs e Radar de Ofertas /ofertas
 writeHtml('fichas-celulares.html', renderHubFichasPage(ctx));
 writeHtml('fichas-tvs.html', renderHubTvsPage(ctx));
@@ -407,6 +459,7 @@ writeHtml('fichas-bicicletas.html', renderHubBikesPage(ctx));
 writeHtml('fichas-lava-e-seca.html', renderHubWashersPage(ctx));
 writeHtml('fichas-airfryers.html', renderHubAirFryersPage(ctx));
 writeHtml('fichas-geladeiras.html', renderHubFridgesPage(ctx));
+writeHtml('fichas-notebooks.html', renderHubNotebooksPage(ctx));
 writeHtml('ofertas.html', renderRadarOfertasPage(ctx));
 
 // 6. Salvar manifesto de rotas geradas (usado pelo generate_sitemap.js)
@@ -426,6 +479,8 @@ fs.writeFileSync(
     airfryerDuelsCount: airfryerDuelsIndex.length,
     fridgesCount: allFridges.length,
     fridgeDuelsCount: fridgeDuelsIndex.length,
+    notebooksCount: allNotebooks.length,
+    notebookDuelsCount: notebookDuelsIndex.length,
     routes: generatedRoutes
   }, null, 2) + '\n',
   'utf8'
@@ -434,4 +489,4 @@ fs.writeFileSync(
 // 7. Regenerar sitemap.xml automaticamente
 execFileSync(process.execPath, [path.join(ROOT, 'generate_sitemap.js')], { stdio: 'inherit' });
 
-console.log(`\n🚀 Build concluído: ${allPhones.length} celulares + ${allTvs.length} TVs + ${allBikes.length} bicicletas + ${allWashers.length} lava e seca/lavadoras + ${allAirFryers.length} Air Fryers + ${allFridges.length} geladeiras (${generatedRoutes.length} páginas geradas + hubs + /ofertas).`);
+console.log(`\n🚀 Build concluído: ${allPhones.length} celulares + ${allNotebooks.length} notebooks + ${allTvs.length} TVs + ${allBikes.length} bicicletas + ${allWashers.length} lava e seca/lavadoras + ${allAirFryers.length} Air Fryers + ${allFridges.length} geladeiras (${generatedRoutes.length} páginas geradas + hubs + /ofertas).`);

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T16:38:11.456Z",
+  "generatedAt": "2026-12-24T16:54:23.848Z",
   "phonesCount": 40,
   "duelsCount": 30,
   "tvsCount": 25,
@@ -12,6 +12,8 @@
   "airfryerDuelsCount": 18,
   "fridgesCount": 17,
   "fridgeDuelsCount": 16,
+  "notebooksCount": 18,
+  "notebookDuelsCount": 18,
   "routes": [
     {
       "url": "https://www.minhadecisaocerta.com.br/celular/galaxy-a06-5g",
@@ -1492,6 +1494,222 @@
     {
       "url": "https://www.minhadecisaocerta.com.br/comparar-geladeira/consul-crb36mb-297l-vs-electrolux-tf38-320l",
       "relPath": "comparar-geladeira/consul-crb36mb-297l-vs-electrolux-tf38-320l/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/notebook/lenovo-loq-irx9-rtx3050",
+      "relPath": "notebook/lenovo-loq-irx9-rtx3050/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/notebook/apple-macbook-air-m4-16gb",
+      "relPath": "notebook/apple-macbook-air-m4-16gb/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/notebook/macbook-air-m1",
+      "relPath": "notebook/macbook-air-m1/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/notebook/samsung-galaxy-book4-i7",
+      "relPath": "notebook/samsung-galaxy-book4-i7/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/notebook/asus-vivobook",
+      "relPath": "notebook/asus-vivobook/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/notebook/lenovo-thinkpad-e14",
+      "relPath": "notebook/lenovo-thinkpad-e14/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/notebook/acer-aspire-go-15-i7-16gb",
+      "relPath": "notebook/acer-aspire-go-15-i7-16gb/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/notebook/asus-vivobook-15-i5-16gb",
+      "relPath": "notebook/asus-vivobook-15-i5-16gb/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/notebook/vaio-fe16-ryzen7-16gb",
+      "relPath": "notebook/vaio-fe16-ryzen7-16gb/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/notebook/dell-inspiron-15-i5-16gb-1tb",
+      "relPath": "notebook/dell-inspiron-15-i5-16gb-1tb/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/notebook/samsung-galaxy-book4-i5",
+      "relPath": "notebook/samsung-galaxy-book4-i5/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/notebook/dell-inspiron-15-i5-8gb",
+      "relPath": "notebook/dell-inspiron-15-i5-8gb/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/notebook/acer-aspire-go-15-i5",
+      "relPath": "notebook/acer-aspire-go-15-i5/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/notebook/vaio-fe16-ryzen5",
+      "relPath": "notebook/vaio-fe16-ryzen5/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/notebook/acer-aspire-5",
+      "relPath": "notebook/acer-aspire-5/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/notebook/lenovo-ideapad-slim-3-core3",
+      "relPath": "notebook/lenovo-ideapad-slim-3-core3/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/notebook/samsung-galaxy-book3-i3",
+      "relPath": "notebook/samsung-galaxy-book3-i3/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/notebook/asus-vivobook-go-15",
+      "relPath": "notebook/asus-vivobook-go-15/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-notebook/lenovo-loq-irx9-rtx3050-vs-acer-aspire-go-15-i7-16gb",
+      "relPath": "comparar-notebook/lenovo-loq-irx9-rtx3050-vs-acer-aspire-go-15-i7-16gb/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-notebook/lenovo-loq-irx9-rtx3050-vs-asus-vivobook",
+      "relPath": "comparar-notebook/lenovo-loq-irx9-rtx3050-vs-asus-vivobook/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-notebook/macbook-air-m1-vs-apple-macbook-air-m4-16gb",
+      "relPath": "comparar-notebook/macbook-air-m1-vs-apple-macbook-air-m4-16gb/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-notebook/macbook-air-m1-vs-samsung-galaxy-book4-i7",
+      "relPath": "comparar-notebook/macbook-air-m1-vs-samsung-galaxy-book4-i7/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-notebook/macbook-air-m1-vs-dell-inspiron-15-i5-16gb-1tb",
+      "relPath": "comparar-notebook/macbook-air-m1-vs-dell-inspiron-15-i5-16gb-1tb/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-notebook/asus-vivobook-vs-samsung-galaxy-book4-i7",
+      "relPath": "comparar-notebook/asus-vivobook-vs-samsung-galaxy-book4-i7/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-notebook/asus-vivobook-vs-lenovo-thinkpad-e14",
+      "relPath": "comparar-notebook/asus-vivobook-vs-lenovo-thinkpad-e14/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-notebook/dell-inspiron-15-i5-16gb-1tb-vs-vaio-fe16-ryzen7-16gb",
+      "relPath": "comparar-notebook/dell-inspiron-15-i5-16gb-1tb-vs-vaio-fe16-ryzen7-16gb/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-notebook/dell-inspiron-15-i5-16gb-1tb-vs-asus-vivobook-15-i5-16gb",
+      "relPath": "comparar-notebook/dell-inspiron-15-i5-16gb-1tb-vs-asus-vivobook-15-i5-16gb/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-notebook/dell-inspiron-15-i5-8gb-vs-samsung-galaxy-book4-i5",
+      "relPath": "comparar-notebook/dell-inspiron-15-i5-8gb-vs-samsung-galaxy-book4-i5/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-notebook/dell-inspiron-15-i5-8gb-vs-acer-aspire-go-15-i5",
+      "relPath": "comparar-notebook/dell-inspiron-15-i5-8gb-vs-acer-aspire-go-15-i5/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-notebook/vaio-fe16-ryzen5-vs-dell-inspiron-15-i5-8gb",
+      "relPath": "comparar-notebook/vaio-fe16-ryzen5-vs-dell-inspiron-15-i5-8gb/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-notebook/acer-aspire-5-vs-lenovo-ideapad-slim-3-core3",
+      "relPath": "comparar-notebook/acer-aspire-5-vs-lenovo-ideapad-slim-3-core3/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-notebook/acer-aspire-5-vs-samsung-galaxy-book3-i3",
+      "relPath": "comparar-notebook/acer-aspire-5-vs-samsung-galaxy-book3-i3/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-notebook/acer-aspire-5-vs-acer-aspire-go-15-i5",
+      "relPath": "comparar-notebook/acer-aspire-5-vs-acer-aspire-go-15-i5/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-notebook/acer-aspire-5-vs-asus-vivobook-go-15",
+      "relPath": "comparar-notebook/acer-aspire-5-vs-asus-vivobook-go-15/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-notebook/lenovo-ideapad-slim-3-core3-vs-samsung-galaxy-book3-i3",
+      "relPath": "comparar-notebook/lenovo-ideapad-slim-3-core3-vs-samsung-galaxy-book3-i3/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-notebook/samsung-galaxy-book3-i3-vs-asus-vivobook-go-15",
+      "relPath": "comparar-notebook/samsung-galaxy-book3-i3-vs-asus-vivobook-go-15/index.html",
       "priority": "0.80",
       "changefreq": "weekly"
     }
