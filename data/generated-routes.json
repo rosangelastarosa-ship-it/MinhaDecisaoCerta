@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T16:31:24.738Z",
+  "generatedAt": "2026-12-24T16:38:11.456Z",
   "phonesCount": 40,
   "duelsCount": 30,
   "tvsCount": 25,
@@ -10,6 +10,8 @@
   "washerDuelsCount": 15,
   "airfryersCount": 19,
   "airfryerDuelsCount": 18,
+  "fridgesCount": 17,
+  "fridgeDuelsCount": 16,
   "routes": [
     {
       "url": "https://www.minhadecisaocerta.com.br/celular/galaxy-a06-5g",
@@ -1292,6 +1294,204 @@
     {
       "url": "https://www.minhadecisaocerta.com.br/comparar-airfryer/mondial-af-36-bi-3-6l-vs-gaabor-af20m-mini-1-4l",
       "relPath": "comparar-airfryer/mondial-af-36-bi-3-6l-vs-gaabor-af20m-mini-1-4l/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/geladeira/electrolux-im8s-590l",
+      "relPath": "geladeira/electrolux-im8s-590l/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/geladeira/brastemp-bro85mk-559l",
+      "relPath": "geladeira/brastemp-bro85mk-559l/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/geladeira/philco-eco-inverter-513l",
+      "relPath": "geladeira/philco-eco-inverter-513l/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/geladeira/electrolux-ib51s-490l",
+      "relPath": "geladeira/electrolux-ib51s-490l/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/geladeira/electrolux-im7s-480l",
+      "relPath": "geladeira/electrolux-im7s-480l/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/geladeira/panasonic-bb64pv2xc-475l",
+      "relPath": "geladeira/panasonic-bb64pv2xc-475l/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/geladeira/philco-prf535id-434l",
+      "relPath": "geladeira/philco-prf535id-434l/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/geladeira/midea-duplex-394l-inverter",
+      "relPath": "geladeira/midea-duplex-394l-inverter/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/geladeira/panasonic-nr-bt41pd1xb-387l",
+      "relPath": "geladeira/panasonic-nr-bt41pd1xb-387l/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/geladeira/electrolux-tf70-431l",
+      "relPath": "geladeira/electrolux-tf70-431l/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/geladeira/brastemp-brm52mb-415l",
+      "relPath": "geladeira/brastemp-brm52mb-415l/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/geladeira/brastemp-brm46mb-385l",
+      "relPath": "geladeira/brastemp-brm46mb-385l/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/geladeira/consul-crm44mk-377l",
+      "relPath": "geladeira/consul-crm44mk-377l/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/geladeira/consul-crm40mb-333l",
+      "relPath": "geladeira/consul-crm40mb-333l/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/geladeira/electrolux-tf38-320l",
+      "relPath": "geladeira/electrolux-tf38-320l/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/geladeira/esmaltec-rcd38pro-306l",
+      "relPath": "geladeira/esmaltec-rcd38pro-306l/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/geladeira/consul-crb36mb-297l",
+      "relPath": "geladeira/consul-crb36mb-297l/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-geladeira/midea-duplex-394l-inverter-vs-electrolux-tf70-431l",
+      "relPath": "comparar-geladeira/midea-duplex-394l-inverter-vs-electrolux-tf70-431l/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-geladeira/midea-duplex-394l-inverter-vs-brastemp-brm46mb-385l",
+      "relPath": "comparar-geladeira/midea-duplex-394l-inverter-vs-brastemp-brm46mb-385l/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-geladeira/midea-duplex-394l-inverter-vs-panasonic-nr-bt41pd1xb-387l",
+      "relPath": "comparar-geladeira/midea-duplex-394l-inverter-vs-panasonic-nr-bt41pd1xb-387l/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-geladeira/midea-duplex-394l-inverter-vs-consul-crm44mk-377l",
+      "relPath": "comparar-geladeira/midea-duplex-394l-inverter-vs-consul-crm44mk-377l/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-geladeira/panasonic-nr-bt41pd1xb-387l-vs-consul-crm44mk-377l",
+      "relPath": "comparar-geladeira/panasonic-nr-bt41pd1xb-387l-vs-consul-crm44mk-377l/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-geladeira/electrolux-tf70-431l-vs-brastemp-brm52mb-415l",
+      "relPath": "comparar-geladeira/electrolux-tf70-431l-vs-brastemp-brm52mb-415l/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-geladeira/brastemp-brm52mb-415l-vs-brastemp-brm46mb-385l",
+      "relPath": "comparar-geladeira/brastemp-brm52mb-415l-vs-brastemp-brm46mb-385l/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-geladeira/panasonic-bb64pv2xc-475l-vs-electrolux-ib51s-490l",
+      "relPath": "comparar-geladeira/panasonic-bb64pv2xc-475l-vs-electrolux-ib51s-490l/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-geladeira/electrolux-ib51s-490l-vs-philco-prf535id-434l",
+      "relPath": "comparar-geladeira/electrolux-ib51s-490l-vs-philco-prf535id-434l/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-geladeira/electrolux-ib51s-490l-vs-electrolux-im7s-480l",
+      "relPath": "comparar-geladeira/electrolux-ib51s-490l-vs-electrolux-im7s-480l/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-geladeira/electrolux-im8s-590l-vs-brastemp-bro85mk-559l",
+      "relPath": "comparar-geladeira/electrolux-im8s-590l-vs-brastemp-bro85mk-559l/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-geladeira/electrolux-im7s-480l-vs-philco-eco-inverter-513l",
+      "relPath": "comparar-geladeira/electrolux-im7s-480l-vs-philco-eco-inverter-513l/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-geladeira/philco-eco-inverter-513l-vs-philco-prf535id-434l",
+      "relPath": "comparar-geladeira/philco-eco-inverter-513l-vs-philco-prf535id-434l/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-geladeira/electrolux-tf38-320l-vs-consul-crm40mb-333l",
+      "relPath": "comparar-geladeira/electrolux-tf38-320l-vs-consul-crm40mb-333l/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-geladeira/consul-crb36mb-297l-vs-esmaltec-rcd38pro-306l",
+      "relPath": "comparar-geladeira/consul-crb36mb-297l-vs-esmaltec-rcd38pro-306l/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-geladeira/consul-crb36mb-297l-vs-electrolux-tf38-320l",
+      "relPath": "comparar-geladeira/consul-crb36mb-297l-vs-electrolux-tf38-320l/index.html",
       "priority": "0.80",
       "changefreq": "weekly"
     }

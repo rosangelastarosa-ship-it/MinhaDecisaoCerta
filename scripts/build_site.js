@@ -24,6 +24,7 @@ execFileSync(process.execPath, [path.join(__dirname, 'build_tvs_bundle.js')], { 
 execFileSync(process.execPath, [path.join(__dirname, 'build_bicicletas_bundle.js')], { stdio: 'inherit' });
 execFileSync(process.execPath, [path.join(__dirname, 'build_lavadoras_bundle.js')], { stdio: 'inherit' });
 execFileSync(process.execPath, [path.join(__dirname, 'build_airfryers_bundle.js')], { stdio: 'inherit' });
+execFileSync(process.execPath, [path.join(__dirname, 'build_geladeiras_bundle.js')], { stdio: 'inherit' });
 
 // 1b. Garantir base inicial de histórico de preços (sem inventar histórico passado)
 const historyJsonPath = path.join(ROOT, 'data', 'price-history.json');
@@ -37,6 +38,7 @@ const tvCatalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'tvs.json')
 const bikeCatalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'bicicletas.json'), 'utf8'));
 const washerCatalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'lavadoras.json'), 'utf8'));
 const airfryerCatalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'airfryers.json'), 'utf8'));
+const fridgeCatalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'geladeiras.json'), 'utf8'));
 const app = require(path.join(ROOT, 'app.js'));
 const { renderPhonePage } = require(path.join(ROOT, 'templates', 'ficha-celular.js'));
 const { renderDuelPage } = require(path.join(ROOT, 'templates', 'duelo-celular.js'));
@@ -54,6 +56,9 @@ const { renderHubWashersPage } = require(path.join(ROOT, 'templates', 'hub-lavad
 const { renderAirFryerPage } = require(path.join(ROOT, 'templates', 'ficha-airfryer.js'));
 const { renderAirFryerDuelPage } = require(path.join(ROOT, 'templates', 'duelo-airfryer.js'));
 const { renderHubAirFryersPage } = require(path.join(ROOT, 'templates', 'hub-airfryers.js'));
+const { renderFridgePage } = require(path.join(ROOT, 'templates', 'ficha-geladeira.js'));
+const { renderFridgeDuelPage } = require(path.join(ROOT, 'templates', 'duelo-geladeira.js'));
+const { renderHubFridgesPage } = require(path.join(ROOT, 'templates', 'hub-geladeiras.js'));
 
 const allPhones = app.productsOf('celulares');
 const byId = new Map(allPhones.map(p => [p.id, p]));
@@ -69,6 +74,9 @@ const washerById = new Map(allWashers.map(w => [w.id, w]));
 
 const allAirFryers = app.productsOf('airfryers');
 const airfryerById = new Map(allAirFryers.map(af => [af.id, af]));
+
+const allFridges = fridgeCatalog.fridges || [];
+const fridgeById = new Map(allFridges.map(fr => [fr.id, fr]));
 
 // 2. Duelos de alta intenção de busca no Brasil (popularDuels + cruzamentos estratégicos por faixa)
 const EXTRA_DUEL_PAIRS = [
@@ -190,6 +198,21 @@ const seenAirFryerPairs = new Set();
 });
 const airfryerDuelSlugSet = new Set(airfryerDuelsIndex.map(d => d.slug));
 
+// 2f. Duelos de Geladeiras
+const fridgeDuelsIndex = [];
+const seenFridgePairs = new Set();
+(fridgeCatalog.popularDuels || []).forEach(pair => {
+  if (!Array.isArray(pair) || pair.length < 2) return;
+  const a = fridgeById.get(pair[0]);
+  const b = fridgeById.get(pair[1]);
+  if (!a || !b || a.id === b.id) return;
+  const key = [a.id, b.id].sort().join('::');
+  if (seenFridgePairs.has(key)) return;
+  seenFridgePairs.add(key);
+  fridgeDuelsIndex.push({ slug: `${a.id}-vs-${b.id}`, a, b });
+});
+const fridgeDuelSlugSet = new Set(fridgeDuelsIndex.map(d => d.slug));
+
 const ctx = {
   app,
   allPhones,
@@ -207,6 +230,9 @@ const ctx = {
   allAirFryers,
   airfryerDuelsIndex,
   airfryerDuelSlugSet,
+  allFridges,
+  fridgeDuelsIndex,
+  fridgeDuelSlugSet,
   priceHistoryDb
 };
 
@@ -348,12 +374,39 @@ airfryerDuelsIndex.forEach(duel => {
   });
 });
 
+// 4j. Gerar páginas de Ficha Técnica de Geladeiras (/geladeira/<id>)
+allFridges.forEach(fr => {
+  const relPath = path.join('geladeira', fr.id, 'index.html');
+  const html = renderFridgePage(fr, ctx);
+  writeHtml(relPath, html);
+  generatedRoutes.push({
+    url: `https://www.minhadecisaocerta.com.br/geladeira/${fr.id}`,
+    relPath: relPath.replace(/\\/g, '/'),
+    priority: '0.85',
+    changefreq: 'weekly'
+  });
+});
+
+// 4k. Gerar páginas estáticas de Duelos de Geladeiras (/comparar-geladeira/<id-a>-vs-<id-b>)
+fridgeDuelsIndex.forEach(duel => {
+  const relPath = path.join('comparar-geladeira', duel.slug, 'index.html');
+  const html = renderFridgeDuelPage(duel, ctx);
+  writeHtml(relPath, html);
+  generatedRoutes.push({
+    url: `https://www.minhadecisaocerta.com.br/comparar-geladeira/${duel.slug}`,
+    relPath: relPath.replace(/\\/g, '/'),
+    priority: '0.80',
+    changefreq: 'weekly'
+  });
+});
+
 // 5. Gerar hubs e Radar de Ofertas /ofertas
 writeHtml('fichas-celulares.html', renderHubFichasPage(ctx));
 writeHtml('fichas-tvs.html', renderHubTvsPage(ctx));
 writeHtml('fichas-bicicletas.html', renderHubBikesPage(ctx));
 writeHtml('fichas-lava-e-seca.html', renderHubWashersPage(ctx));
 writeHtml('fichas-airfryers.html', renderHubAirFryersPage(ctx));
+writeHtml('fichas-geladeiras.html', renderHubFridgesPage(ctx));
 writeHtml('ofertas.html', renderRadarOfertasPage(ctx));
 
 // 6. Salvar manifesto de rotas geradas (usado pelo generate_sitemap.js)
@@ -371,6 +424,8 @@ fs.writeFileSync(
     washerDuelsCount: washerDuelsIndex.length,
     airfryersCount: allAirFryers.length,
     airfryerDuelsCount: airfryerDuelsIndex.length,
+    fridgesCount: allFridges.length,
+    fridgeDuelsCount: fridgeDuelsIndex.length,
     routes: generatedRoutes
   }, null, 2) + '\n',
   'utf8'
@@ -379,4 +434,4 @@ fs.writeFileSync(
 // 7. Regenerar sitemap.xml automaticamente
 execFileSync(process.execPath, [path.join(ROOT, 'generate_sitemap.js')], { stdio: 'inherit' });
 
-console.log(`\n🚀 Build concluído: ${allPhones.length} celulares + ${allTvs.length} TVs + ${allBikes.length} bicicletas + ${allWashers.length} lava e seca/lavadoras + ${allAirFryers.length} Air Fryers (${generatedRoutes.length} páginas geradas + hubs + /ofertas).`);
+console.log(`\n🚀 Build concluído: ${allPhones.length} celulares + ${allTvs.length} TVs + ${allBikes.length} bicicletas + ${allWashers.length} lava e seca/lavadoras + ${allAirFryers.length} Air Fryers + ${allFridges.length} geladeiras (${generatedRoutes.length} páginas geradas + hubs + /ofertas).`);

@@ -9,10 +9,11 @@
     "bundle:bicicletas": "node scripts/build_bicicletas_bundle.js",
     "bundle:lavadoras": "node scripts/build_lavadoras_bundle.js",
     "bundle:airfryers": "node scripts/build_airfryers_bundle.js",
+    "bundle:geladeiras": "node scripts/build_geladeiras_bundle.js",
     "monitor:prices": "node scripts/monitor_prices.js",
     "monitor:seed": "node scripts/monitor_prices.js --seed",
     "build:site": "node scripts/build_site.js",
     "sitemap": "node generate_sitemap.js",
-    "test": "node scripts/test-comparador.js && node scripts/test-templates.js && node scripts/test-price-monitor.js && node scripts/test-tvs.js && node scripts/test-bicicletas.js && node scripts/test-lavadoras.js && node scripts/test-airfryers.js"
+    "test": "node scripts/test-comparador.js && node scripts/test-templates.js && node scripts/test-price-monitor.js && node scripts/test-tvs.js && node scripts/test-bicicletas.js && node scripts/test-lavadoras.js && node scripts/test-airfryers.js && node scripts/test-geladeiras.js"
   }
 }
