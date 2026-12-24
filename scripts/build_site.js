@@ -18,8 +18,9 @@ const { execFileSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..');
 
-// 1. Validar JSON e atualizar data/celulares.js
+// 1. Validar JSONs e atualizar data/celulares.js e data/tvs.js
 execFileSync(process.execPath, [path.join(__dirname, 'build_celulares_bundle.js')], { stdio: 'inherit' });
+execFileSync(process.execPath, [path.join(__dirname, 'build_tvs_bundle.js')], { stdio: 'inherit' });
 
 // 1b. Garantir base inicial de histórico de preços (sem inventar histórico passado)
 const historyJsonPath = path.join(ROOT, 'data', 'price-history.json');
@@ -29,14 +30,21 @@ if (!fs.existsSync(historyJsonPath)) {
 const priceHistoryDb = JSON.parse(fs.readFileSync(historyJsonPath, 'utf8'));
 
 const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'celulares.json'), 'utf8'));
+const tvCatalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'tvs.json'), 'utf8'));
 const app = require(path.join(ROOT, 'app.js'));
 const { renderPhonePage } = require(path.join(ROOT, 'templates', 'ficha-celular.js'));
 const { renderDuelPage } = require(path.join(ROOT, 'templates', 'duelo-celular.js'));
 const { renderHubFichasPage } = require(path.join(ROOT, 'templates', 'hub-fichas.js'));
 const { renderRadarOfertasPage } = require(path.join(ROOT, 'templates', 'radar-ofertas.js'));
+const { renderTvPage } = require(path.join(ROOT, 'templates', 'ficha-tv.js'));
+const { renderTvDuelPage } = require(path.join(ROOT, 'templates', 'duelo-tv.js'));
+const { renderHubTvsPage } = require(path.join(ROOT, 'templates', 'hub-tvs.js'));
 
 const allPhones = app.productsOf('celulares');
 const byId = new Map(allPhones.map(p => [p.id, p]));
+
+const allTvs = app.productsOf('tvs');
+const tvById = new Map(allTvs.map(t => [t.id, t]));
 
 // 2. Duelos de alta intenção de busca no Brasil (popularDuels + cruzamentos estratégicos por faixa)
 const EXTRA_DUEL_PAIRS = [
@@ -98,11 +106,29 @@ EXTRA_DUEL_PAIRS.forEach(([a, b]) => addDuel(a, b));
 const finalDuels = duelsIndex.slice(0, 30);
 const duelSlugSet = new Set(finalDuels.map(d => d.slug));
 
+// 2b. Duelos de Smart TVs
+const tvDuelsIndex = [];
+const seenTvPairs = new Set();
+(tvCatalog.popularDuels || []).forEach(pair => {
+  if (!Array.isArray(pair) || pair.length < 2) return;
+  const a = tvById.get(pair[0]);
+  const b = tvById.get(pair[1]);
+  if (!a || !b || a.id === b.id) return;
+  const key = [a.id, b.id].sort().join('::');
+  if (seenTvPairs.has(key)) return;
+  seenTvPairs.add(key);
+  tvDuelsIndex.push({ slug: `${a.id}-vs-${b.id}`, a, b });
+});
+const tvDuelSlugSet = new Set(tvDuelsIndex.map(d => d.slug));
+
 const ctx = {
   app,
   allPhones,
   duelsIndex: finalDuels,
   duelSlugSet,
+  allTvs,
+  tvDuelsIndex,
+  tvDuelSlugSet,
   priceHistoryDb
 };
 
@@ -140,8 +166,35 @@ finalDuels.forEach(duel => {
   });
 });
 
-// 5. Gerar hub /fichas-celulares e Radar de Ofertas /ofertas
+// 4b. Gerar 25 páginas de Ficha Técnica de Smart TVs (/tv/<id>)
+allTvs.forEach(tv => {
+  const relPath = path.join('tv', tv.id, 'index.html');
+  const html = renderTvPage(tv, ctx);
+  writeHtml(relPath, html);
+  generatedRoutes.push({
+    url: `https://www.minhadecisaocerta.com.br/tv/${tv.id}`,
+    relPath: relPath.replace(/\\/g, '/'),
+    priority: '0.85',
+    changefreq: 'weekly'
+  });
+});
+
+// 4c. Gerar 20 páginas estáticas de Duelos de TVs (/comparar-tv/<id-a>-vs-<id-b>)
+tvDuelsIndex.forEach(duel => {
+  const relPath = path.join('comparar-tv', duel.slug, 'index.html');
+  const html = renderTvDuelPage(duel, ctx);
+  writeHtml(relPath, html);
+  generatedRoutes.push({
+    url: `https://www.minhadecisaocerta.com.br/comparar-tv/${duel.slug}`,
+    relPath: relPath.replace(/\\/g, '/'),
+    priority: '0.80',
+    changefreq: 'weekly'
+  });
+});
+
+// 5. Gerar hubs /fichas-celulares, /fichas-tvs e Radar de Ofertas /ofertas
 writeHtml('fichas-celulares.html', renderHubFichasPage(ctx));
+writeHtml('fichas-tvs.html', renderHubTvsPage(ctx));
 writeHtml('ofertas.html', renderRadarOfertasPage(ctx));
 
 // 6. Salvar manifesto de rotas geradas (usado pelo generate_sitemap.js)
@@ -151,6 +204,8 @@ fs.writeFileSync(
     generatedAt: new Date().toISOString(),
     phonesCount: allPhones.length,
     duelsCount: finalDuels.length,
+    tvsCount: allTvs.length,
+    tvDuelsCount: tvDuelsIndex.length,
     routes: generatedRoutes
   }, null, 2) + '\n',
   'utf8'
@@ -159,4 +214,4 @@ fs.writeFileSync(
 // 7. Regenerar sitemap.xml automaticamente
 execFileSync(process.execPath, [path.join(ROOT, 'generate_sitemap.js')], { stdio: 'inherit' });
 
-console.log(`\n🚀 Build concluído: ${allPhones.length} fichas técnicas + ${finalDuels.length} duelos indexáveis + /fichas-celulares + /ofertas.`);
+console.log(`\n🚀 Build concluído: ${allPhones.length} fichas celulares + ${finalDuels.length} duelos celulares + ${allTvs.length} fichas TVs + ${tvDuelsIndex.length} duelos TVs + /fichas-celulares + /fichas-tvs + /ofertas.`);

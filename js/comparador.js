@@ -24,6 +24,20 @@ var CELULARES_CATALOG = (function loadCelularesCatalog() {
   return { phones: [], popularDuels: [] };
 })();
 
+var TVS_CATALOG = (function loadTvsCatalog() {
+  if (typeof window !== 'undefined' && window.MDC_TVS) {
+    return window.MDC_TVS;
+  }
+  if (typeof require === 'function') {
+    try {
+      return require('./data/tvs.json');
+    } catch (e) {
+      return { tvs: [], popularDuels: [] };
+    }
+  }
+  return { tvs: [], popularDuels: [] };
+})();
+
 var CATEGORIES = [
   { id: 'celulares', label: 'Celulares', guide: 'https://www.minhadecisaocerta.com.br/celulares' },
   { id: 'notebooks', label: 'Notebooks', guide: 'https://www.minhadecisaocerta.com.br/notebooks' },
@@ -69,32 +83,6 @@ var OTHER_PRODUCTS = [
       processador: { text: 'Ryzen 7' },
       ram: { text: '16 GB', num: 16 }, tela: { text: 'OLED' },
       bateria: { text: '—' }, armazenamento: { text: '—' }
-    }
-  },
-
-  /* ---------------- TVs de 50" (preços de 26/10/2026) ---------------- */
-  {
-    id: 'semp-s42', cat: 'tvs', name: 'SEMP S42 50" Full HD',
-    exactModel: ['s42'],
-    rating: null, ratingText: null,
-    price: 1793.97, store: 'Magazine Luiza (Pix)', priceDate: '26/10/2026',
-    img: 'img/tv-semp.jpg', tag: 'Menor preço em 50"',
-    specs: {
-      resolucao: { text: 'Full HD', num: 1080 },
-      tamanho: { text: '50"', num: 50 },
-      recursos: { text: 'Smart TV' }
-    }
-  },
-  {
-    id: 'philips-50pug7300', cat: 'tvs', name: 'Philips 50PUG7300 4K',
-    exactModel: ['7300'],
-    rating: null, ratingText: null,
-    price: 1899.00, store: 'Mercado Livre', priceDate: '26/10/2026',
-    img: 'img/tv-philips.jpg', tag: '4K com comando de voz',
-    specs: {
-      resolucao: { text: '4K UHD', num: 2160 },
-      tamanho: { text: '50"', num: 50 },
-      recursos: { text: 'Comando de voz • Bluetooth' }
     }
   },
 
@@ -205,7 +193,36 @@ function computePhoneScores(phone, priceOverride) {
   };
 }
 
-/* Inicializa lista unificada PRODUCTS com notas calculadas nos celulares */
+function computeTvScores(tv, priceOverride) {
+  if (!tv || !tv.specs) return null;
+  var sp = tv.specs;
+  var num = function (k, fb) { return (sp[k] && typeof sp[k].score === 'number') ? sp[k].score : fb; };
+
+  var imagem = round1(clamp((num('resolucao', 75) * 0.25 + num('painel', 75) * 0.50 + num('hdr', 72) * 0.25) / 10, 4.0, 9.9));
+  var games  = round1(clamp((num('taxaHz', 60) * 0.50 + num('gamer', 62) * 0.35 + num('hdmi', 75) * 0.15) / 10, 4.0, 9.9));
+  var som    = round1(clamp(num('som', 72) / 10, 4.0, 9.8));
+  var sistema = round1(clamp((num('sistema', 80) * 0.65 + num('recursos', 78) * 0.35) / 10, 4.0, 9.8));
+
+  var geral = round1(clamp(
+    imagem * 0.42 + games * 0.22 + sistema * 0.20 + som * 0.16,
+    4.5, 9.8
+  ));
+
+  var price = Number(priceOverride || tv.price || 2200);
+  var expected = 5.6 + 3.5 * Math.log10(Math.max(price, 900) / 1050);
+  var custoBeneficio = round1(clamp(7.8 + (geral - expected) * 1.15, 5.5, 9.6));
+
+  return {
+    geral: geral,
+    custoBeneficio: custoBeneficio,
+    imagem: imagem,
+    games: games,
+    som: som,
+    sistema: sistema
+  };
+}
+
+/* Inicializa lista unificada PRODUCTS com notas calculadas nos celulares e TVs */
 var PHONE_PRODUCTS = (CELULARES_CATALOG.phones || []).map(function (p) {
   var copy = JSON.parse(JSON.stringify(p));
   copy.scores = computePhoneScores(copy);
@@ -213,9 +230,16 @@ var PHONE_PRODUCTS = (CELULARES_CATALOG.phones || []).map(function (p) {
   return copy;
 });
 
-var PRODUCTS = PHONE_PRODUCTS.concat(OTHER_PRODUCTS);
+var TV_PRODUCTS = (TVS_CATALOG.tvs || []).map(function (t) {
+  var copy = JSON.parse(JSON.stringify(t));
+  copy.scores = computeTvScores(copy);
+  copy.rating = copy.scores ? copy.scores.geral : (copy.rating || null);
+  return copy;
+});
 
-/* Linhas da tabela por categoria (com agrupamento em Celulares). */
+var PRODUCTS = PHONE_PRODUCTS.concat(TV_PRODUCTS).concat(OTHER_PRODUCTS);
+
+/* Linhas da tabela por categoria (com agrupamento em Celulares e TVs). */
 var SPEC_ROWS = {
   celulares: [
     { key: 'price', label: 'Preço', better: 'low', group: 'Resumo & Preço' },
@@ -244,10 +268,19 @@ var SPEC_ROWS = {
     { key: 'armazenamento', label: 'Armazenamento', better: 'high' }
   ],
   tvs: [
-    { key: 'price', label: 'Preço', better: 'low' },
-    { key: 'resolucao', label: 'Resolução', better: 'high' },
-    { key: 'tamanho', label: 'Tamanho', better: null },
-    { key: 'recursos', label: 'Recursos', better: null }
+    { key: 'price', label: 'Preço', better: 'low', group: 'Resumo & Preço' },
+    { key: 'scoreGeral', label: 'Nota Geral MDC', better: 'high', group: 'Resumo & Preço' },
+    { key: 'scoreCB', label: 'Custo-Benefício', better: 'high', group: 'Resumo & Preço' },
+    { key: 'tamanho', label: 'Tamanho & Distância', better: null, group: 'Tela & Imagem' },
+    { key: 'resolucao', label: 'Resolução', better: 'high', group: 'Tela & Imagem' },
+    { key: 'painel', label: 'Tecnologia de Painel', better: 'high', group: 'Tela & Imagem' },
+    { key: 'hdr', label: 'HDR & Contraste', better: 'high', group: 'Tela & Imagem' },
+    { key: 'taxaHz', label: 'Taxa de Atualização', better: 'high', group: 'Games & Fluidez' },
+    { key: 'gamer', label: 'Recursos Gamer', better: 'high', group: 'Games & Fluidez' },
+    { key: 'som', label: 'Áudio & Potência', better: 'high', group: 'Som & Conexões' },
+    { key: 'hdmi', label: 'Entradas HDMI / USB', better: 'high', group: 'Som & Conexões' },
+    { key: 'sistema', label: 'Sistema Smart', better: 'high', group: 'Sistema & Recursos' },
+    { key: 'recursos', label: 'Destaques', better: null, group: 'Sistema & Recursos' }
   ],
   airfryers: [
     { key: 'price', label: 'Preço', better: 'low' },
@@ -274,8 +307,11 @@ var PROFILES = {
     { label: '🖥️ Performance no Windows', product: 'asus-vivobook', reason: 'O ASUS Vivobook (Ryzen 7) tem 16 GB de RAM e tela OLED — o mais potente com Windows do grupo.' }
   ],
   tvs: [
-    { label: '💰 Menor preço', product: 'semp-s42', reason: 'A SEMP S42 de 50" Full HD foi a TV 50" mais barata que encontramos: R$ 1.793,97 no Pix (26/10/2026).' },
-    { label: '✨ Melhor imagem 4K', product: 'philips-50pug7300', reason: 'A Philips 50PUG7300 é 4K, com comando de voz e Bluetooth, por R$ 1.899,00 (26/10/2026).' }
+    { label: '🏆 Melhor Mini LED 144Hz', product: 'tcl-55c6k', reason: 'A TCL 55" C6K QD-Mini LED combina brilho alto, local dimming, 144Hz, HDMI 2.1 e som Onkyo 2.1 com subwoofer.' },
+    { label: '💰 50" 4K mais barata', product: 'philips-50pug7300', reason: 'A Philips 50PUG7300 entrega 4K UHD, Dolby Vision, Dolby Atmos e Google TV abaixo de R$ 1.900.' },
+    { label: '📺 Melhor 50" QLED', product: 'tcl-50p7l', reason: 'A TCL 50P7L QLED entrega painel HVA de ótimo contraste, Dolby Vision/Atmos e Google TV completo.' },
+    { label: '👵 Mais fácil para idosos', product: 'aoc-43s5155', reason: 'A AOC 43" Roku TV tem menu gigante, direto e super simples — ideal para idosos e quem quer praticidade.' },
+    { label: '🎬 Cinema OLED definitivo', product: 'lg-48-oled-c5', reason: 'A LG OLED evo C5 entrega preto absoluto, Dolby Vision, 144Hz e 4× HDMI 2.1 para filmes e games.' }
   ],
   airfryers: [
     { label: '👨‍👩‍👧‍👦 Família grande', product: 'mondial-afon-12l', reason: 'A Mondial AFON-12L-BI é oven de 12 litros — cabe a refeição da família inteira — por R$ 521,55.' },
@@ -285,7 +321,7 @@ var PROFILES = {
 };
 
 var CATEGORY_NOTES = {
-  tvs: '📺 Por enquanto são 2 TVs de 50" com preço verificado. Em breve: Samsung 50DU7700 4K — o preço ainda será confirmado na loja antes de entrar no duelo.'
+  tvs: '📺 25 Smart TVs reais no Brasil (32" a 75": LED, QLED, QNED, QD-Mini LED e OLED) com notas MDC por Imagem, Games, Som e Sistema. Veja também nossa central completa em /fichas-tvs!'
 };
 
 /* ------------------------------------------------------------------ */
@@ -479,9 +515,11 @@ function productsOf(cat) {
 }
 
 function getEffectiveScores(p) {
-  if (!p || p.cat !== 'celulares') return null;
+  if (!p) return null;
   var eff = effectivePrice(p);
-  return computePhoneScores(p, eff.price);
+  if (p.cat === 'celulares') return computePhoneScores(p, eff.price);
+  if (p.cat === 'tvs') return computeTvScores(p, eff.price);
+  return null;
 }
 
 function filterPhones(phones, filters) {
@@ -559,11 +597,14 @@ function rowValue(product, row) {
   }
   if (row.key === 'rating') {
     if (product.rating == null) return { text: '—' };
-    var scale = (product.cat === 'notebooks' || product.cat === 'celulares') ? ' / 10' : ' / 5';
+    var scale = (product.cat === 'notebooks' || product.cat === 'celulares' || product.cat === 'tvs') ? ' / 10' : ' / 5';
     return { text: String(product.rating).replace('.', ',') + scale, num: product.rating };
   }
   var spec = product.specs[row.key];
   if (!spec) return { text: '—' };
+  if (spec.num == null && typeof spec.score === 'number') {
+    return { text: spec.text, num: spec.score };
+  }
   return spec;
 }
 
@@ -1203,6 +1244,14 @@ function renderProducts() {
         specBtn.textContent = '📋 Ver ficha';
         specBtn.addEventListener('click', function () { openSpecModal(p.id); });
         actionsRow.appendChild(specBtn);
+      } else if (p.cat === 'tvs') {
+        var tvSpecLink = document.createElement('a');
+        tvSpecLink.className = 'spec-open-btn';
+        tvSpecLink.href = '/tv/' + p.id;
+        tvSpecLink.textContent = '📋 Ver ficha';
+        tvSpecLink.style.textDecoration = 'none';
+        tvSpecLink.style.textAlign = 'center';
+        actionsRow.appendChild(tvSpecLink);
       }
 
       var saved = wishlist.hasOwnProperty(p.id);
@@ -1217,9 +1266,9 @@ function renderProducts() {
       var pinLink = document.createElement('a');
       pinLink.className = 'card-pin-btn';
       pinLink.href = buildPinterestPinUrl(
-        p.cat === 'celulares' ? ('/celular/' + p.id) : ('/comparador?cat=' + p.cat + '&ids=' + p.id),
+        p.cat === 'celulares' ? ('/celular/' + p.id) : (p.cat === 'tvs' ? ('/tv/' + p.id) : ('/comparador?cat=' + p.cat + '&ids=' + p.id)),
         p.img || '/img/pins/pin_03_mdc_top5_celulares.jpg',
-        p.name + ' — ' + formatBRL(effectivePrice(p)) + ' • Compare no Minha Decisão Certa'
+        p.name + ' — ' + formatBRL(effectivePrice(p).price) + ' • Compare no Minha Decisão Certa'
       );
       pinLink.target = '_blank';
       pinLink.rel = 'nofollow noopener noreferrer';
@@ -1334,21 +1383,30 @@ function renderCompareTray() {
 function renderScoreboard(selected) {
   var sb = el('duel-scoreboard');
   if (!sb) return;
-  if (state.cat !== 'celulares') {
+  if (state.cat !== 'celulares' && state.cat !== 'tvs') {
     sb.hidden = true;
     sb.innerHTML = '';
     return;
   }
 
-  var metrics = [
-    { key: 'geral', label: '⭐ Nota Geral' },
-    { key: 'custoBeneficio', label: '🏆 Custo-Benefício' },
-    { key: 'tela', label: '📱 Tela' },
-    { key: 'desempenho', label: '⚡ Desempenho' },
-    { key: 'camera', label: '📸 Câmera' },
-    { key: 'bateria', label: '🔋 Bateria' },
-    { key: 'extras', label: '🛡️ Proteção & Suporte' }
-  ];
+  var metrics = state.cat === 'tvs'
+    ? [
+        { key: 'geral', label: '⭐ Nota Geral' },
+        { key: 'custoBeneficio', label: '🏆 Custo-Benefício' },
+        { key: 'imagem', label: '📺 Imagem & Painel' },
+        { key: 'games', label: '🎮 Games & Hz' },
+        { key: 'som', label: '🔊 Som' },
+        { key: 'sistema', label: '📲 Sistema Smart' }
+      ]
+    : [
+        { key: 'geral', label: '⭐ Nota Geral' },
+        { key: 'custoBeneficio', label: '🏆 Custo-Benefício' },
+        { key: 'tela', label: '📱 Tela' },
+        { key: 'desempenho', label: '⚡ Desempenho' },
+        { key: 'camera', label: '📸 Câmera' },
+        { key: 'bateria', label: '🔋 Bateria' },
+        { key: 'extras', label: '🛡️ Proteção & Suporte' }
+      ];
 
   var html = '<p class="scoreboard-title">📊 Placar Técnico MDC (0 a 10) <small>Calculado a partir da ficha técnica oficial</small></p><div class="scoreboard-grid">';
   metrics.forEach(function (m) {
@@ -2547,6 +2605,8 @@ if (typeof module !== 'undefined' && module.exports) {
     PROFILES: PROFILES,
     QUIZ: QUIZ,
     computePhoneScores: computePhoneScores,
+    computeTvScores: computeTvScores,
+    TVS_CATALOG: TVS_CATALOG,
     filterPhones: filterPhones,
     formatBRL: formatBRL,
     fmtScore: fmtScore,

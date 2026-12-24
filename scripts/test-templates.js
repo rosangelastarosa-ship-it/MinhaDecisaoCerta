@@ -20,10 +20,11 @@ function test(name, fn) {
   console.log('✓ ' + name);
 }
 
-test('Manifesto contém 40 fichas técnicas e 30 duelos estáticos', () => {
+test('Manifesto contém 40 fichas técnicas e 30 duelos estáticos de celulares (+ TVs)', () => {
   assert.strictEqual(manifest.phonesCount, catalog.phones.length);
   assert.strictEqual(manifest.duelsCount, 30);
-  assert.strictEqual(manifest.routes.length, catalog.phones.length + 30);
+  const expectedTotal = manifest.phonesCount + manifest.duelsCount + (manifest.tvsCount || 0) + (manifest.tvDuelsCount || 0);
+  assert.strictEqual(manifest.routes.length, expectedTotal);
 });
 
 test('Todas as 40 páginas /celular/<id>/index.html existem e têm SEO + JSON-LD válidos', () => {

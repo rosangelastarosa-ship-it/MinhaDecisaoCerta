@@ -1,7 +1,9 @@
 {
-  "generatedAt": "2026-12-23T23:42:52.889Z",
+  "generatedAt": "2026-12-24T15:35:34.011Z",
   "phonesCount": 40,
   "duelsCount": 30,
+  "tvsCount": 25,
+  "tvDuelsCount": 20,
   "routes": [
     {
       "url": "https://www.minhadecisaocerta.com.br/celular/galaxy-a06-5g",
@@ -420,6 +422,276 @@
     {
       "url": "https://www.minhadecisaocerta.com.br/comparar/galaxy-s26-vs-galaxy-s25",
       "relPath": "comparar/galaxy-s26-vs-galaxy-s25/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/tv/tcl-32s5k",
+      "relPath": "tv/tcl-32s5k/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/tv/hisense-40a4nv",
+      "relPath": "tv/hisense-40a4nv/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/tv/aoc-43s5155",
+      "relPath": "tv/aoc-43s5155/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/tv/semp-s42",
+      "relPath": "tv/semp-s42/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/tv/philips-50pug7300",
+      "relPath": "tv/philips-50pug7300/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/tv/lg-43au801",
+      "relPath": "tv/lg-43au801/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/tv/samsung-ls43f",
+      "relPath": "tv/samsung-ls43f/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/tv/hisense-43a4nv",
+      "relPath": "tv/hisense-43a4nv/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/tv/lg-43nu850",
+      "relPath": "tv/lg-43nu850/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/tv/philco-p50vik",
+      "relPath": "tv/philco-p50vik/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/tv/philco-p50cra",
+      "relPath": "tv/philco-p50cra/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/tv/hisense-50q6qv",
+      "relPath": "tv/hisense-50q6qv/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/tv/samsung-50u8600f",
+      "relPath": "tv/samsung-50u8600f/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/tv/samsung-50du8000",
+      "relPath": "tv/samsung-50du8000/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/tv/tcl-50p7l",
+      "relPath": "tv/tcl-50p7l/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/tv/lg-55qned73",
+      "relPath": "tv/lg-55qned73/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/tv/samsung-50q7f",
+      "relPath": "tv/samsung-50q7f/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/tv/tcl-55p7k",
+      "relPath": "tv/tcl-55p7k/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/tv/tcl-55c6k",
+      "relPath": "tv/tcl-55c6k/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/tv/philips-55pug8100",
+      "relPath": "tv/philips-55pug8100/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/tv/samsung-43-the-frame",
+      "relPath": "tv/samsung-43-the-frame/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/tv/lg-75ua85",
+      "relPath": "tv/lg-75ua85/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/tv/samsung-55s85f",
+      "relPath": "tv/samsung-55s85f/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/tv/philips-65pug8929",
+      "relPath": "tv/philips-65pug8929/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/tv/lg-48-oled-c5",
+      "relPath": "tv/lg-48-oled-c5/index.html",
+      "priority": "0.85",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-tv/tcl-50p7l-vs-samsung-50du8000",
+      "relPath": "comparar-tv/tcl-50p7l-vs-samsung-50du8000/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-tv/philco-p50cra-vs-philco-p50vik",
+      "relPath": "comparar-tv/philco-p50cra-vs-philco-p50vik/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-tv/tcl-55c6k-vs-samsung-55s85f",
+      "relPath": "comparar-tv/tcl-55c6k-vs-samsung-55s85f/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-tv/tcl-55c6k-vs-lg-55qned73",
+      "relPath": "comparar-tv/tcl-55c6k-vs-lg-55qned73/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-tv/tcl-55c6k-vs-tcl-55p7k",
+      "relPath": "comparar-tv/tcl-55c6k-vs-tcl-55p7k/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-tv/samsung-50u8600f-vs-samsung-50du8000",
+      "relPath": "comparar-tv/samsung-50u8600f-vs-samsung-50du8000/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-tv/samsung-50q7f-vs-tcl-50p7l",
+      "relPath": "comparar-tv/samsung-50q7f-vs-tcl-50p7l/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-tv/hisense-50q6qv-vs-tcl-50p7l",
+      "relPath": "comparar-tv/hisense-50q6qv-vs-tcl-50p7l/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-tv/hisense-50q6qv-vs-philco-p50cra",
+      "relPath": "comparar-tv/hisense-50q6qv-vs-philco-p50cra/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-tv/lg-43au801-vs-lg-43nu850",
+      "relPath": "comparar-tv/lg-43au801-vs-lg-43nu850/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-tv/lg-43au801-vs-samsung-ls43f",
+      "relPath": "comparar-tv/lg-43au801-vs-samsung-ls43f/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-tv/lg-48-oled-c5-vs-samsung-55s85f",
+      "relPath": "comparar-tv/lg-48-oled-c5-vs-samsung-55s85f/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-tv/philips-55pug8100-vs-tcl-55c6k",
+      "relPath": "comparar-tv/philips-55pug8100-vs-tcl-55c6k/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-tv/philips-65pug8929-vs-lg-75ua85",
+      "relPath": "comparar-tv/philips-65pug8929-vs-lg-75ua85/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-tv/samsung-43-the-frame-vs-lg-43nu850",
+      "relPath": "comparar-tv/samsung-43-the-frame-vs-lg-43nu850/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-tv/tcl-32s5k-vs-hisense-40a4nv",
+      "relPath": "comparar-tv/tcl-32s5k-vs-hisense-40a4nv/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-tv/aoc-43s5155-vs-hisense-43a4nv",
+      "relPath": "comparar-tv/aoc-43s5155-vs-hisense-43a4nv/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-tv/philips-50pug7300-vs-philco-p50vik",
+      "relPath": "comparar-tv/philips-50pug7300-vs-philco-p50vik/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-tv/samsung-50u8600f-vs-philco-p50cra",
+      "relPath": "comparar-tv/samsung-50u8600f-vs-philco-p50cra/index.html",
+      "priority": "0.80",
+      "changefreq": "weekly"
+    },
+    {
+      "url": "https://www.minhadecisaocerta.com.br/comparar-tv/lg-55qned73-vs-tcl-55p7k",
+      "relPath": "comparar-tv/lg-55qned73-vs-tcl-55p7k/index.html",
       "priority": "0.80",
       "changefreq": "weekly"
     }
