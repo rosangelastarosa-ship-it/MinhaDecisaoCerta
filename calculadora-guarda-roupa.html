@@ -290,49 +290,52 @@
         </div>
       </div>
 
-      <!-- RESULTADOS -->
+      <!-- RESULTADOS (pré-renderizados para cenário padrão: parede 240cm, corredor 125cm, teto 260cm, casal) -->
       <div class="calc-card">
         <div class="result-banner ok" id="resBanner">
-          <div class="result-kicker" id="resKicker">DIAGNÓSTICO DE PORTA</div>
+          <div class="result-kicker" id="resKicker">✅ MELHOR APROVEITAMENTO DE ESPAÇO</div>
           <div class="result-main" id="resMain">Porta de Correr Recomendada</div>
-          <p class="result-sub" id="resSub">Carregando cálculo...</p>
+          <p class="result-sub" id="resSub">A porta de correr deixa 69 cm livres para circular. Porta de abrir até funciona, mas com a porta aberta sobram apenas 33 cm até a cama (um pouco apertado).</p>
         </div>
 
         <div class="kpi-grid">
           <div class="kpi-box">
             <div class="kpi-label">Largura ideal do móvel</div>
-            <div class="kpi-num" id="kpiLargura">200 a 230 cm</div>
-            <div class="kpi-note" id="kpiLarguraNote">Máximo seguro: 230 cm</div>
+            <div class="kpi-num" id="kpiLargura">180 a 230 cm</div>
+            <div class="kpi-note" id="kpiLarguraNote">Limite seguro da parede: 230 cm (já com 10 cm de folga)</div>
           </div>
           <div class="kpi-box">
             <div class="kpi-label">Altura máxima segura</div>
             <div class="kpi-num" id="kpiAltura">Até 245 cm</div>
-            <div class="kpi-note" id="kpiAlturaNote">Com 15 cm de folga no teto</div>
+            <div class="kpi-note" id="kpiAlturaNote">Folga de 15 cm para montagem</div>
           </div>
           <div class="kpi-box">
             <div class="kpi-label">Configuração sugerida</div>
             <div class="kpi-num" id="kpiPortas">3 portas de correr</div>
-            <div class="kpi-note" id="kpiGavetas">Mínimo 4 a 6 gavetas internas</div>
+            <div class="kpi-note" id="kpiGavetas">Mínimo 4 a 6 gavetas</div>
           </div>
           <div class="kpi-box">
             <div class="kpi-label">Corredor livre pós-móvel</div>
             <div class="kpi-num" id="kpiCorredor">69 cm</div>
-            <div class="kpi-note" id="kpiCorredorNote">Considerando 56 cm de profundidade</div>
+            <div class="kpi-note" id="kpiCorredorNote">Considerando 56 cm de profundidade do móvel</div>
           </div>
         </div>
 
         <div class="space-viz">
           <strong style="font-size:0.86rem;color:#0f172a;">📏 Simulação do corredor entre parede e cama:</strong>
-          <div class="space-bar" id="spaceBar"></div>
-          <div id="spaceLegend" style="font-size:0.8rem;color:#475569;line-height:1.45;"></div>
+          <div class="space-bar" id="spaceBar"><div class="seg-wardrobe" style="width:45%">Móvel Correr 56cm</div><div class="seg-free" style="width:55%">Corredor livre 69cm</div></div>
+          <div id="spaceLegend" style="font-size:0.8rem;color:#475569;line-height:1.45;">No modo porta de correr, não há avanço de porta para fora — os 69 cm ficam 100% livres para circular.</div>
         </div>
 
-        <div class="alert-note" id="alertBox"></div>
+        <div class="alert-note" id="alertBox">💡 Dica de ouro antes de comprar: confirme se o elevador ou a escada do prédio comporta caixas de <strong>230 cm</strong> de comprimento e dê preferência a <strong>trilho inferior em alumínio</strong> (correr) e <strong>corrediças telescópicas</strong>.</div>
 
         <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:1rem;">
           <strong style="display:block;font-size:0.93rem;color:#0f172a;margin-bottom:0.35rem;" id="ctaHeading">🛒 Modelos compatíveis com as suas medidas:</strong>
           <p style="margin:0;font-size:0.85rem;color:#475569;" id="ctaDesc">Confira opções filtradas já no padrão ideal para o seu quarto (preços podem variar na loja):</p>
-          <div class="cta-stack" id="ctaButtons"></div>
+          <div class="cta-stack" id="ctaButtons">
+            <a href="https://www.amazon.com.br/s?k=guarda-roupa+casal+porta+de+correr+espelho+Madesa+Reno+Lyon+Kappesberg&amp;tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" class="btn-amz"><i class="fab fa-amazon"></i> Ver Porta de Correr com Espelho na Amazon ↗</a>
+            <a href="https://www.amazon.com.br/s?k=guarda-roupa+casal+6+portas+Madesa+Santos+Andira+Lopas&amp;tag=rosangelaba0b-20" target="_blank" rel="nofollow sponsored noopener noreferrer" class="btn-amz"><i class="fab fa-amazon"></i> Ver Guarda-Roupas 6 Portas na Amazon ↗</a>
+          </div>
         </div>
       </div>
     </div>
