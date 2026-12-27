@@ -353,7 +353,18 @@ async function queryMercadoLivreBestOffer(product) {
 }
 
 /**
- * Recalcula estatísticas de 30 e 90 dias a partir do array de histórico ordenado por data.
+ * Identifica se um ponto do histórico é uma coleta real comparável (exclui referências de mercado).
+ */
+function isComparablePoint(pt) {
+  if (!pt || !pt.date || !(Number(pt.price) > 0)) return false;
+  const src = String(pt.source || '').trim().toLowerCase();
+  return Boolean(src) && src !== 'referencia';
+}
+
+/**
+ * Recalcula estatísticas reais desde o início do monitoramento usando apenas coletas comparáveis.
+ * Referências de mercado (source === 'referencia') são identificadas separadamente e excluídas
+ * de médias, mínimos e máximos. Para 1 única coleta, retorna apenas o preço coletado (sem min/avg/max).
  * Função pura (exportada para testes).
  */
 function computeHistoryStats(history, todayStr) {
@@ -362,61 +373,119 @@ function computeHistoryStats(history, todayStr) {
     .slice()
     .sort((a, b) => String(a.date).localeCompare(String(b.date)));
 
-  if (sorted.length === 0) {
-    return {
-      currentPrice: null,
-      currentStore: null,
-      currentUrl: null,
-      lastChecked: null,
-      min30d: null,
-      max30d: null,
-      avg30d: null,
-      min90d: null,
-      max90d: null,
-      isLowest30d: false,
-      dropPctFromMax: 0,
-      dropPctFromAvg: 0,
-      pointsCount: 0
-    };
-  }
+  const empty = {
+    currentPrice: null,
+    currentStore: null,
+    currentSource: null,
+    currentUrl: null,
+    lastChecked: null,
+    isReferenceOnly: false,
+    comparableCount: 0,
+    monitoringStartDate: null,
+    minObserved: null,
+    minObservedDate: null,
+    maxObserved: null,
+    avgObserved: null,
+    min30d: null,
+    max30d: null,
+    avg30d: null,
+    min90d: null,
+    max90d: null,
+    isLowestObserved: false,
+    isLowest30d: false,
+    dropPctFromMax: 0,
+    dropPctFromAvg: 0,
+    pointsCount: 0,
+    referenceDate: null
+  };
+
+  if (sorted.length === 0) return empty;
 
   const refDate = new Date((todayStr || sorted[sorted.length - 1].date) + 'T12:00:00Z');
-  const cutoff30 = new Date(refDate.getTime() - 30 * 86400000).toISOString().slice(0, 10);
   const cutoff90 = new Date(refDate.getTime() - RETENTION_DAYS * 86400000).toISOString().slice(0, 10);
-
   const window90 = sorted.filter(pt => pt.date >= cutoff90);
-  const window30 = window90.filter(pt => pt.date >= cutoff30);
-  const active30 = window30.length ? window30 : window90;
+  const activePool = window90.length ? window90 : sorted;
 
-  const latest = window90[window90.length - 1] || sorted[sorted.length - 1];
-  const prices30 = active30.map(pt => Number(pt.price));
-  const prices90 = window90.map(pt => Number(pt.price));
+  const comparable = activePool.filter(isComparablePoint);
+  const references = activePool.filter(pt => !isComparablePoint(pt));
+  const latestRef = references.length ? references[references.length - 1] : null;
 
-  const min30d = round2(Math.min(...prices30));
-  const max30d = round2(Math.max(...prices30));
-  const avg30d = round2(prices30.reduce((s, v) => s + v, 0) / prices30.length);
-  const min90d = round2(Math.min(...prices90));
-  const max90d = round2(Math.max(...prices90));
+  // Caso 1: apenas referência de mercado (nenhuma coleta comparável ainda)
+  if (comparable.length === 0) {
+    return Object.assign({}, empty, {
+      currentPrice: latestRef ? round2(latestRef.price) : null,
+      currentStore: (latestRef && latestRef.store) || 'Referência de mercado',
+      currentSource: 'referencia',
+      currentUrl: null,
+      lastChecked: latestRef ? latestRef.date : null,
+      isReferenceOnly: true,
+      comparableCount: 0,
+      pointsCount: 0,
+      referenceDate: latestRef ? latestRef.date : null
+    });
+  }
 
+  const latest = comparable[comparable.length - 1];
   const currentPrice = round2(latest.price);
-  const dropPctFromMax = max30d > 0 ? Math.max(0, Math.round(((max30d - currentPrice) / max30d) * 100)) : 0;
-  const dropPctFromAvg = avg30d > 0 ? Math.round(((avg30d - currentPrice) / avg30d) * 100) : 0;
-  const isLowest30d = active30.length >= 2 && currentPrice <= min30d && max30d > min30d;
+  const monitoringStartDate = comparable[0].date;
+
+  // Caso 2: uma única coleta comparável -> exibe apenas o preço coletado (sem min/média/máx)
+  if (comparable.length === 1) {
+    return Object.assign({}, empty, {
+      currentPrice,
+      currentStore: latest.store || null,
+      currentSource: latest.source || null,
+      currentUrl: latest.url || null,
+      lastChecked: latest.date,
+      isReferenceOnly: false,
+      comparableCount: 1,
+      monitoringStartDate,
+      pointsCount: 1,
+      referenceDate: latestRef ? latestRef.date : null
+    });
+  }
+
+  // Caso 3: 2+ coletas comparáveis -> calcula menor, média e maior desde o início real do monitoramento
+  const prices = comparable.map(pt => round2(pt.price));
+  const minObserved = round2(Math.min(...prices));
+  const maxObserved = round2(Math.max(...prices));
+  const avgObserved = round2(prices.reduce((s, v) => s + v, 0) / prices.length);
+
+  let minObservedDate = comparable[0].date;
+  for (const pt of comparable) {
+    if (round2(pt.price) <= minObserved) {
+      minObservedDate = pt.date;
+    }
+  }
+
+  const dropPctFromMax = maxObserved > 0 ? Math.max(0, Math.round(((maxObserved - currentPrice) / maxObserved) * 100)) : 0;
+  const dropPctFromAvg = avgObserved > 0 ? Math.round(((avgObserved - currentPrice) / avgObserved) * 100) : 0;
+  const isLowestObserved = currentPrice <= minObserved && maxObserved > minObserved;
 
   return {
     currentPrice,
     currentStore: latest.store || null,
+    currentSource: latest.source || null,
     currentUrl: latest.url || null,
     lastChecked: latest.date,
-    min30d,
-    max30d,
-    avg30d,
-    min90d,
-    max90d,
-    isLowest30d,
+    isReferenceOnly: false,
+    comparableCount: comparable.length,
+    monitoringStartDate,
+    minObserved,
+    minObservedDate,
+    maxObserved,
+    avgObserved,
+    min30d: minObserved,
+    max30d: maxObserved,
+    avg30d: avgObserved,
+    min90d: minObserved,
+    max90d: maxObserved,
+    isLowestObserved,
+    isLowest30d: isLowestObserved,
     dropPctFromMax,
     dropPctFromAvg,
-    pointsCount: window90.length
+    pointsCount: comparable.length,
+    referenceDate: latestRef ? latestRef.date : null
   };
 }
 
@@ -449,10 +518,15 @@ function upsertDailyPoint(history, point, retentionDays) {
 function buildRadarDeals(historyDb, catalogPhones) {
   const byId = new Map((catalogPhones || []).map(p => [p.id, p]));
   const items = [];
+  let globalStartDate = null;
+
   Object.keys(historyDb.products || {}).forEach(id => {
     const rec = historyDb.products[id];
     const phone = byId.get(id);
     if (!phone || !rec || !(rec.currentPrice > 0)) return;
+    if (rec.monitoringStartDate && (!globalStartDate || rec.monitoringStartDate < globalStartDate)) {
+      globalStartDate = rec.monitoringStartDate;
+    }
     items.push({
       id,
       name: phone.name,
@@ -461,30 +535,48 @@ function buildRadarDeals(historyDb, catalogPhones) {
       price: rec.currentPrice,
       referencePrice: phone.price,
       store: rec.currentStore || phone.store,
+      source: rec.currentSource || (rec.isReferenceOnly ? 'referencia' : null),
       url: rec.currentUrl || null,
       lastChecked: rec.lastChecked,
-      min30d: rec.min30d,
-      max30d: rec.max30d,
-      avg30d: rec.avg30d,
-      isLowest30d: rec.isLowest30d,
-      dropPctFromMax: rec.dropPctFromMax,
-      dropPctFromAvg: rec.dropPctFromAvg,
-      pointsCount: rec.pointsCount
+      isReferenceOnly: Boolean(rec.isReferenceOnly),
+      comparableCount: Number(rec.comparableCount || 0),
+      monitoringStartDate: rec.monitoringStartDate || null,
+      minObserved: rec.minObserved != null ? rec.minObserved : null,
+      minObservedDate: rec.minObservedDate || null,
+      maxObserved: rec.maxObserved != null ? rec.maxObserved : null,
+      avgObserved: rec.avgObserved != null ? rec.avgObserved : null,
+      min30d: rec.min30d != null ? rec.min30d : null,
+      max30d: rec.max30d != null ? rec.max30d : null,
+      avg30d: rec.avg30d != null ? rec.avg30d : null,
+      isLowestObserved: Boolean(rec.isLowestObserved),
+      isLowest30d: Boolean(rec.isLowest30d),
+      dropPctFromMax: Number(rec.dropPctFromMax || 0),
+      dropPctFromAvg: Number(rec.dropPctFromAvg || 0),
+      pointsCount: Number(rec.pointsCount || 0)
     });
   });
 
-  // Ordena priorizando: menor preço 30d -> maior queda % -> menor preço
+  // Ordena priorizando: menor preço observado (2+ coletas) -> maior queda % -> coletas comparáveis -> referência
   items.sort((a, b) => {
-    if (b.isLowest30d !== a.isLowest30d) return b.isLowest30d ? 1 : -1;
+    if (b.isLowestObserved !== a.isLowestObserved) return b.isLowestObserved ? 1 : -1;
     if (b.dropPctFromMax !== a.dropPctFromMax) return b.dropPctFromMax - a.dropPctFromMax;
-    if (b.dropPctFromAvg !== a.dropPctFromAvg) return b.dropPctFromAvg - a.dropPctFromAvg;
+    if (a.isReferenceOnly !== b.isReferenceOnly) return a.isReferenceOnly ? 1 : -1;
+    if (b.comparableCount !== a.comparableCount) return b.comparableCount - a.comparableCount;
     return a.price - b.price;
   });
 
+  const lowestObservedCount = items.filter(x => x.isLowestObserved).length;
+  const comparableModelsCount = items.filter(x => !x.isReferenceOnly && x.comparableCount > 0).length;
+  const referenceOnlyCount = items.filter(x => x.isReferenceOnly).length;
+
   return {
     updatedAt: historyDb.updatedAt,
+    monitoringStartDate: globalStartDate,
     totalMonitored: items.length,
-    lowest30dCount: items.filter(x => x.isLowest30d).length,
+    comparableModelsCount,
+    referenceOnlyCount,
+    lowestObservedCount,
+    lowest30dCount: lowestObservedCount,
     deals: items
   };
 }
@@ -593,6 +685,7 @@ if (require.main === module) {
 module.exports = {
   isValidOfferTitle,
   isPriceSane,
+  isComparablePoint,
   buildShopeeQueries,
   computeHistoryStats,
   upsertDailyPoint,

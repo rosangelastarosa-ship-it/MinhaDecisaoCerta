@@ -1007,6 +1007,11 @@ function getPriceHistoryRecord(productId) {
   return null;
 }
 
+function fmtShortDateIso(isoDate) {
+  if (!isoDate || isoDate.length < 10) return isoDate || '';
+  return isoDate.slice(8, 10) + '/' + isoDate.slice(5, 7);
+}
+
 function effectivePrice(p) {
   var live = state.live[p.id];
   if (live && live.price && live.price > 0) {
@@ -1014,18 +1019,21 @@ function effectivePrice(p) {
   }
   var hist = getPriceHistoryRecord(p.id);
   if (hist && hist.currentPrice && hist.currentPrice > 0) {
-    return { price: hist.currentPrice, source: (hist.currentStore || p.store || 'Guia') + ' • ' + (hist.lastChecked || p.priceDate || 'Dez/2026') };
+    var isRef = Boolean(hist.isReferenceOnly || Number(hist.comparableCount || 0) === 0);
+    var prefix = isRef ? 'Referência de mercado' : (hist.currentStore || p.store || 'Guia');
+    return { price: hist.currentPrice, source: prefix + ' • ' + (hist.lastChecked || p.priceDate || 'Dez/2026') };
   }
-  return { price: (p && p.price && p.price > 0) ? p.price : 0, source: (p.store || 'Guia') + ' • ' + (p.priceDate || 'Dez/2026') };
+  return { price: (p && p.price && p.price > 0) ? p.price : 0, source: (p.store || 'Referência de mercado') + ' • ' + (p.priceDate || 'Dez/2026') };
 }
 
 function priceHtml(p) {
   var live = state.live[p.id];
   var hist = getPriceHistoryRecord(p.id);
   var histBadge = '';
-  if (hist && hist.isLowest30d) {
-    histBadge = '<span class="live-badge">🔥 Menor 30d</span>';
-  } else if (hist && hist.dropPctFromMax >= 5) {
+  var compCount = hist ? Number(hist.comparableCount || 0) : 0;
+  if (hist && !hist.isReferenceOnly && compCount >= 2 && hist.isLowestObserved) {
+    histBadge = '<span class="live-badge">🔥 Menor desde ' + fmtShortDateIso(hist.monitoringStartDate) + '</span>';
+  } else if (hist && !hist.isReferenceOnly && compCount >= 2 && hist.dropPctFromMax >= 5) {
     histBadge = '<span class="live-badge">📉 -' + hist.dropPctFromMax + '%</span>';
   }
   if (live && live.price && live.price > 0) {
@@ -1660,10 +1668,22 @@ function openSpecModal(productId) {
 
   var histRec = getPriceHistoryRecord(p.id);
   if (histRec) {
+    var compCount = Number(histRec.comparableCount || 0);
+    var isRefOnly = Boolean(histRec.isReferenceOnly || compCount === 0);
+    var histSummary = '';
+    if (isRefOnly) {
+      histSummary = '📌 <strong>Referência de mercado:</strong> ' + formatBRL(histRec.currentPrice) + ' (sem coleta comparável; excluída de médias e mínimos)';
+    } else if (compCount === 1) {
+      histSummary = '📍 <strong>Preço coletado (1 coleta em ' + fmtShortDateIso(histRec.lastChecked) + '):</strong> ' + formatBRL(histRec.currentPrice);
+    } else {
+      histSummary = '📈 <strong>Histórico (' + compCount + ' coletas desde ' + fmtShortDateIso(histRec.monitoringStartDate) + '):</strong> Menor ' +
+        formatBRL(histRec.minObserved) + ' (em ' + fmtShortDateIso(histRec.minObservedDate) + ') · Média ' + formatBRL(histRec.avgObserved) +
+        ' · Máx ' + formatBRL(histRec.maxObserved) +
+        (histRec.isLowestObserved ? ' · <strong style="color:#15803d;">🔥 Menor preço monitorado!</strong>' : '');
+    }
     html += '<div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:10px 12px;margin-bottom:14px;font-size:.86rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;">' +
-      '<span>📈 <strong>Histórico 30d:</strong> Mín ' + formatBRL(histRec.min30d) + ' · Média ' + formatBRL(histRec.avg30d) + ' · Máx ' + formatBRL(histRec.max30d) +
-      (histRec.isLowest30d ? ' · <strong style="color:#15803d;">🔥 Menor preço 30d!</strong>' : '') + '</span>' +
-      '<a href="/celular/' + escapeHtml(p.id) + '#historico-preco" style="font-weight:700;color:#1e40af;">Ver gráfico →</a>' +
+      '<span>' + histSummary + '</span>' +
+      '<a href="/celular/' + escapeHtml(p.id) + '#historico-preco" style="font-weight:700;color:#1e40af;">Ver histórico →</a>' +
     '</div>';
   }
 

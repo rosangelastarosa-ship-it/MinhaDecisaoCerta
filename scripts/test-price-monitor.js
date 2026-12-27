@@ -72,30 +72,61 @@ test('upsertDailyPoint mantém 1 ponto por dia e respeita retenção de 90 dias'
   assert.strictEqual(hist[1].store, 'Shopee');
 });
 
-test('computeHistoryStats detecta menor preço em 30 dias e queda percentual', () => {
+test('computeHistoryStats calcula menor desde o início real, exclui referências e trata 1 coleta', () => {
+  // 1) 2+ coletas comparáveis + referência de mercado misturada (referência deve ser excluída de min/avg/max)
   const hist = [
-    { date: '2026-12-01', price: 2500, store: 'Shopee' },
-    { date: '2026-12-10', price: 2350, store: 'Mercado Livre' },
-    { date: '2026-12-23', price: 2000, store: 'Shopee' }
+    { date: '2026-12-20', price: 1500, store: 'Faixa de mercado', source: 'referencia' },
+    { date: '2026-12-23', price: 2500, store: 'Shopee', source: 'shopee-api' },
+    { date: '2026-12-24', price: 2350, store: 'Mercado Livre', source: 'mercadolivre-api' },
+    { date: '2026-12-25', price: 2000, store: 'Shopee', source: 'shopee-api' }
   ];
-  const stats = monitor.computeHistoryStats(hist, '2026-12-23');
+  const stats = monitor.computeHistoryStats(hist, '2026-12-25');
   assert.strictEqual(stats.currentPrice, 2000);
-  assert.strictEqual(stats.min30d, 2000);
-  assert.strictEqual(stats.max30d, 2500);
-  assert.strictEqual(stats.isLowest30d, true);
+  assert.strictEqual(stats.comparableCount, 3);
+  assert.strictEqual(stats.monitoringStartDate, '2026-12-23');
+  assert.strictEqual(stats.minObserved, 2000, 'Referência de R$ 1.500 NÃO pode entrar no mínimo');
+  assert.strictEqual(stats.minObservedDate, '2026-12-25');
+  assert.strictEqual(stats.maxObserved, 2500);
+  assert.strictEqual(stats.isLowestObserved, true);
   assert.strictEqual(stats.dropPctFromMax, 20);
+
+  // 2) Apenas 1 coleta comparável -> mostra apenas o preço coletado (sem min/avg/max)
+  const oneStats = monitor.computeHistoryStats([
+    { date: '2026-12-23', price: 1800, store: 'Faixa de mercado', source: 'referencia' },
+    { date: '2026-12-24', price: 2100, store: 'Shopee', source: 'shopee-api' }
+  ], '2026-12-25');
+  assert.strictEqual(oneStats.comparableCount, 1);
+  assert.strictEqual(oneStats.currentPrice, 2100);
+  assert.strictEqual(oneStats.minObserved, null);
+  assert.strictEqual(oneStats.avgObserved, null);
+  assert.strictEqual(oneStats.isLowestObserved, false);
+
+  // 3) Apenas referência de mercado -> identificada separadamente e excluída de médias/mínimos
+  const refStats = monitor.computeHistoryStats([
+    { date: '2026-12-23', price: 799, store: 'Faixa de mercado', source: 'referencia' }
+  ], '2026-12-25');
+  assert.strictEqual(refStats.isReferenceOnly, true);
+  assert.strictEqual(refStats.comparableCount, 0);
+  assert.strictEqual(refStats.minObserved, null);
+  assert.strictEqual(refStats.avgObserved, null);
+  assert.strictEqual(refStats.isLowestObserved, false);
 });
 
-test('Gráfico SVG renderiza linha, área e pontos com 2+ registros e aviso honesto com 1 registro', () => {
+test('Gráfico SVG renderiza apenas coletas comparáveis (2+) e ignora referências', () => {
   const svg = chart.renderPriceHistorySvg([
-    { date: '2026-12-10', price: 2400, store: 'Shopee' },
-    { date: '2026-12-17', price: 2299, store: 'Mercado Livre' },
-    { date: '2026-12-23', price: 2149, store: 'Shopee' }
+    { date: '2026-12-09', price: 1500, store: 'Faixa de mercado', source: 'referencia' },
+    { date: '2026-12-10', price: 2400, store: 'Shopee', source: 'shopee-api' },
+    { date: '2026-12-17', price: 2299, store: 'Mercado Livre', source: 'mercadolivre-api' },
+    { date: '2026-12-23', price: 2149, store: 'Shopee', source: 'shopee-api' }
   ]);
   assert(svg.includes('<svg') && svg.includes('<path') && svg.includes('<circle'));
-  assert(svg.includes('23/12') && svg.includes('10/12'));
+  assert(svg.includes('23/12') && svg.includes('10/12') && !svg.includes('09/12'));
 
-  assert.strictEqual(chart.renderPriceHistorySvg([{ date: '2026-12-23', price: 2299 }]), '');
+  assert.strictEqual(chart.renderPriceHistorySvg([{ date: '2026-12-23', price: 2299, source: 'shopee-api' }]), '');
+  assert.strictEqual(chart.renderPriceHistorySvg([
+    { date: '2026-12-23', price: 2299, source: 'referencia' },
+    { date: '2026-12-24', price: 2199, source: 'shopee-api' }
+  ]), '');
 });
 
 test('Arquivos gerados data/price-history.json, data/price-history.js, data/ofertas-radar.json e ofertas.html existem e estão íntegros', () => {

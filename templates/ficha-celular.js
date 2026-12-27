@@ -250,7 +250,7 @@ function renderPhonePage(phone, ctx) {
       offers: {
         '@type': 'Offer',
         priceCurrency: 'BRL',
-        price: Number(phone.price).toFixed(2),
+        price: Number(effectivePrice).toFixed(2),
         availability: 'https://schema.org/InStock',
         url: `${SITE_URL}${canonicalPath}`
       }
