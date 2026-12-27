@@ -5,7 +5,7 @@
         http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
   <url>
     <loc>https://www.minhadecisaocerta.com.br/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -262,6 +262,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.minhadecisaocerta.com.br/artigo-ces-2027-tvs-notebooks-vale-esperar</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.minhadecisaocerta.com.br/artigo-climatizador-ou-ventilador-silencioso</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
@@ -300,6 +306,12 @@
   <url>
     <loc>https://www.minhadecisaocerta.com.br/artigo-fogao-mesa-de-vidro-ou-inox</loc>
     <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.minhadecisaocerta.com.br/artigo-galaxy-a18-vs-galaxy-a17-vale-esperar-2027</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -407,7 +419,7 @@
   </url>
   <url>
     <loc>https://www.minhadecisaocerta.com.br/artigo-iphone-17e-vs-iphone-16e</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -473,7 +485,7 @@
   </url>
   <url>
     <loc>https://www.minhadecisaocerta.com.br/artigo-melhor-ar-condicionado-inverter</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -503,7 +515,7 @@
   </url>
   <url>
     <loc>https://www.minhadecisaocerta.com.br/artigo-melhor-celular-para-idosos</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -527,7 +539,7 @@
   </url>
   <url>
     <loc>https://www.minhadecisaocerta.com.br/artigo-melhor-freezer-2027</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -617,7 +629,7 @@
   </url>
   <url>
     <loc>https://www.minhadecisaocerta.com.br/artigo-notebook-acer-e-bom-para-estudar</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -653,7 +665,7 @@
   </url>
   <url>
     <loc>https://www.minhadecisaocerta.com.br/artigo-poco-x8-pro-vs-poco-f8-pro</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -755,7 +767,7 @@
   </url>
   <url>
     <loc>https://www.minhadecisaocerta.com.br/artigo-volta-as-aulas-2027-notebook-tablet</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
