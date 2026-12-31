@@ -13,6 +13,29 @@ function shortName(name) {
   return String(name || '').replace(/ \(.*?\)$/, '').trim();
 }
 
+function buildPhoneSeoTitle(phone) {
+  const sn = shortName(phone.name);
+  const full = String(phone.name || '');
+  if (/iPhone/i.test(full)) {
+    const clean = full.replace(/^Apple\s+/i, '');
+    const t = `${clean}: Ficha Técnica, Bateria e Preço 2027`;
+    if (t.length <= 60) return t;
+  }
+  const t1 = `${sn}: Ficha Técnica, Câmera e Preço 2027`;
+  if (t1.length <= 60) return t1;
+  const t2 = `${sn}: Ficha Técnica e Preço (2027)`;
+  if (t2.length <= 60) return t2;
+  return `${sn}: Ficha Técnica e Preço`;
+}
+
+function buildPhoneSeoDescription(phone, scores) {
+  const base = `Ficha técnica completa do ${phone.name}: ${phone.specs.processador.text}, câmera ${phone.specs.camera.text}, bateria ${phone.specs.bateria.text}, prós, contras e nota ${fmtScore(scores.geral)}/10.`;
+  if (base.length <= 160) return base;
+  const compact = `Ficha técnica do ${shortName(phone.name)}: ${phone.specs.processador.text}, bateria ${phone.specs.bateria.text}, câmeras, prós, contras e preço em 2027.`;
+  if (compact.length <= 160) return compact;
+  return compact.slice(0, 157).replace(/\s+\S*$/, '') + '...';
+}
+
 function buildFaqItems(phone, scores) {
   const f = phone.flags || {};
   const name = shortName(phone.name);
@@ -30,7 +53,7 @@ function buildFaqItems(phone, scores) {
       a: `O ${name} traz bateria de ${phone.specs.bateria.text} com carregamento de ${phone.specs.carregamento.text}, atingindo nota ${fmtScore(scores.bateria)}/10 no quesito Bateria & Recarga do MDC.`
     },
     {
-      q: `O ${name} vale a pena em 2026 pelo preço atual?`,
+      q: `O ${name} vale a pena em 2027 pelo preço atual?`,
       a: `Na faixa de referência de ${formatBRL(phone.price)} (${phone.priceDate}), o ${name} alcança Nota Geral MDC de ${fmtScore(scores.geral)}/10 e índice de Custo-Benefício ${fmtScore(scores.custoBeneficio)}/10. ${phone.tag}.`
     }
   ];
@@ -267,8 +290,8 @@ function renderPhonePage(phone, ctx) {
   ];
 
   return renderPage({
-    title: `${phone.name}: Ficha Técnica, Nota ${fmtScore(scores.geral)}/10 e Preço | Minha Decisão Certa`,
-    description: `Ficha técnica completa do ${phone.name}: tela ${phone.specs.tela.text}, ${phone.specs.processador.text}, câmera ${phone.specs.camera.text}, bateria ${phone.specs.bateria.text}, prós, contras e nota MDC ${fmtScore(scores.geral)}/10.`,
+    title: buildPhoneSeoTitle(phone),
+    description: buildPhoneSeoDescription(phone, scores),
     canonicalPath,
     ogImage: phone.img || 'img/capas/capa-galaxy-a57-vs-a56-vs-a37.jpg',
     activeNav: 'fichas',
