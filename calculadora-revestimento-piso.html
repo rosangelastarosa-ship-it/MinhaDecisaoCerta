@@ -228,6 +228,11 @@
       font-weight: 700; font-size: 0.8rem; padding: 0.6rem 0.7rem; border-radius: 8px; text-decoration: none;
     }
     .btn-ml:hover { background: #fde047; }
+    .btn-shopee {
+      flex: 1 1 130px; text-align: center; background: #ea580c; color: #ffffff;
+      font-weight: 700; font-size: 0.8rem; padding: 0.6rem 0.7rem; border-radius: 8px; text-decoration: none;
+    }
+    .btn-shopee:hover { background: #c2410c; }
 
     /* Orçamentos salvos */
     .saved-section { margin-top: 2rem; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 16px; padding: 1.35rem 1.5rem; }
@@ -498,7 +503,7 @@
     <!-- Produtos relacionados e consulta de preços nas lojas -->
     <section class="offers-section" aria-labelledby="offers-piso-h">
       <h2 id="offers-piso-h" style="font-size: 1.25rem; font-weight: 800; color: #0f172a; margin: 0 0 0.35rem;">🛒 Itens relacionados para <span id="offers-rev-name">Piso vinílico autocolante</span></h2>
-      <p style="font-size: 0.88rem; color: #475569; margin: 0;">Consulte preços atualizados nas lojas para o revestimento e os insumos de preparo. Os botões da Amazon utilizam nosso link de afiliado oficial (sem custo extra para você).</p>
+      <p style="font-size: 0.88rem; color: #475569; margin: 0;">Consulte preços atualizados nas lojas para o revestimento e os insumos de preparo. Os botões da Amazon e da Shopee utilizam nossos links de afiliado oficiais (sem custo extra para você).</p>
       <div id="offers-grid" class="offers-grid"></div>
     </section>
 
@@ -637,7 +642,7 @@
           rend: 5.0, precoEmb: 480, instM2: 110,
           link: '/artigo-granito-liquido-para-piso-vale-a-pena',
           itens: [
-            { nome: 'Kit granito líquido / resina + quartzo para piso', desc: 'Verifique se o kit inclui primer, quartzo e selador final.', q: 'resina epoxi quartzo piso granito liquido' },
+            { nome: 'Kit granito líquido / resina + quartzo para piso', desc: 'Verifique se o kit inclui primer, quartzo e selador final.', q: 'resina epoxi quartzo piso granito liquido', shopee: 'https://s.shopee.com.br/2Lb05UvddT', shopeeLabel: 'Ver Kit 11 kg na Shopee ↗' },
             { nome: 'Primer promotor de aderência epóxi', desc: 'Indispensável após abertura de porosidade na cerâmica.', q: 'primer epoxi aderencia piso' },
             { nome: 'EPIs obrigatórios (luvas nitrílicas, óculos, respirador)', desc: 'Proteção essencial durante a mistura A+B e cura.', q: 'respirador vapores organicos luva nitrilica' }
           ]
@@ -647,7 +652,7 @@
           rend: 5.0, precoEmb: 450, instM2: 110,
           link: '/artigo-granito-liquido-ou-porcelanato-liquido',
           itens: [
-            { nome: 'Resina epóxi ou PU autonivelante para piso', desc: 'Para áreas com sol direto, verifique proteção UV na ficha técnica.', q: 'resina epoxi autonivelante piso porcelanato liquido' },
+            { nome: 'Kit Porcelanato Líquido bicomponente (Resina + Endurecedor)', desc: 'Ex.: kit 3 kg Petra Colors para ambientes internos residenciais (tecnologia UV). Confira o rendimento em m² no anúncio.', q: 'resina epoxi autonivelante piso porcelanato liquido', shopee: 'https://s.shopee.com.br/2qXOem6Gjm', shopeeLabel: 'Ver Kit Petra Colors 3 kg na Shopee ↗' },
             { nome: 'Rolo fura-bolhas e sapato de pregos', desc: 'Acessórios técnicos para evitar bolhas na cura da resina.', q: 'rolo fura bolhas epoxi' },
             { nome: 'EPIs (luvas nitrílicas, óculos e respirador)', desc: 'Mantenha ventilação cruzada constante na aplicação.', q: 'respirador vapores organicos oculos protecao' }
           ]
@@ -769,9 +774,13 @@
         p.itens.forEach(item => {
           const card = document.createElement('article');
           card.className = 'offer-card';
+          const shopeeBtn = item.shopee
+            ? '<a class="btn-shopee" href="' + item.shopee + '" target="_blank" rel="nofollow sponsored noopener noreferrer" data-store="shopee" data-item="' + item.nome + '">' + (item.shopeeLabel || 'Ver na Shopee ↗') + '</a>'
+            : '';
           card.innerHTML =
             '<div><h3>' + item.nome + '</h3><p>' + item.desc + '</p></div>' +
             '<div class="store-btns">' +
+              shopeeBtn +
               '<a class="btn-amz" href="' + amzSearchUrl(item.q) + '" target="_blank" rel="nofollow sponsored noopener noreferrer" data-store="amazon" data-item="' + item.nome + '">Consultar na Amazon ↗</a>' +
               '<a class="btn-ml" href="' + mlSearchUrl(item.q) + '" target="_blank" rel="noopener noreferrer" data-store="mercadolivre" data-item="' + item.nome + '">Mercado Livre ↗</a>' +
             '</div>';
